@@ -1,227 +1,738 @@
-/* Título USG — resumos da semana 2 (07 a 13/12/2026): útero, miométrio, miomas, adenomiose e colo. Autoria: Sofia. */
+/* TUSGO — aulas da semana 2 (07 a 13/12/2026): técnica, útero, MUSA, miomas, adenomiose, sarcoma e colo.
+   Versão expandida (06/12/2026): explicações completas, significado dos conceitos, exemplos e figuras. Autoria: Sofia. */
 (function () {
   const C = (data, tempo, html) => { window.CONTEUDO[data] = { tempo, html }; };
-  const FIGO_SVG = `<div class="fig"><svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="11" font-weight="700">
-<path d="M40 75 C40 20 120 15 200 30 C260 40 330 20 340 50 C350 80 300 85 260 95 C200 110 230 140 140 140 C70 140 40 120 40 75 Z" fill="#6f7883"/>
-<path d="M90 78 C90 58 140 55 200 62 C250 68 300 60 315 66 C300 76 250 80 200 88 C150 96 90 98 90 78 Z" fill="#c9ced6"/>
-<path d="M110 78 C130 70 200 70 300 67" stroke="#fff" stroke-width="2.5" fill="none"/>
-<g fill="#fff" stroke="#26323f" stroke-width="1.2"><circle cx="150" cy="75" r="9"/><circle cx="125" cy="92" r="9"/><circle cx="150" cy="104" r="9"/><circle cx="178" cy="114" r="9"/><circle cx="78" cy="98" r="9"/><circle cx="70" cy="45" r="9"/><circle cx="100" cy="25" r="9"/><circle cx="160" cy="14" r="9"/><circle cx="135" cy="36" r="15"/></g>
-<g fill="#26323f" text-anchor="middle"><text x="150" y="79">0</text><text x="125" y="96">1</text><text x="150" y="108">2</text><text x="178" y="118">3</text><text x="78" y="102">4</text><text x="70" y="49">6</text><text x="100" y="29">5</text><text x="160" y="18">7</text><text x="135" y="40" font-size="9">2–5</text></g></svg>
-<div class="cap">Classificação FIGO dos miomas (esquema).</div></div>`;
+  const A = window.AULA, K = A.cor;
+  const { fig, par, t, rot, seta, cota, circ, elip, ret, tela, caixa, exemplo, pense, resumo, lead } = A;
 
-  /* ---------- 07/12 ---------- */
-  C("2026-12-07", "15 min", `
-<h3>Técnica do exame pélvico</h3>
-<table><tr><th></th><th>Transabdominal</th><th>Transvaginal</th></tr>
-<tr><td>Bexiga</td><td><b>cheia</b> (janela acústica)</td><td><b>vazia</b></td></tr>
-<tr><td>Frequência</td><td>2–6 MHz (convexo)</td><td>5–9 MHz (endocavitário)</td></tr>
-<tr><td>Vantagem</td><td>visão panorâmica, massas grandes</td><td>resolução, endométrio, ovários, Doppler</td></tr>
-<tr><td>Limite</td><td>obesidade, retroversão</td><td>campo pequeno; massas que sobem ao abdome</td></tr></table>
-<p>As vias se complementam: útero miomatoso grande → comece pela abdominal.</p>
+  /* útero em corte sagital (esquema): fundo à direita, colo à esquerda; s = escala */
+  const utero = (x, y, s = 1, o = {}) => {
+    const p = `M${x} ${y} C${x} ${y - 30 * s} ${x + 60 * s} ${y - 52 * s} ${x + 140 * s} ${y - 50 * s} C${x + 210 * s} ${y - 48 * s} ${x + 240 * s} ${y - 20 * s} ${x + 240 * s} ${y} C${x + 240 * s} ${y + 20 * s} ${x + 210 * s} ${y + 48 * s} ${x + 140 * s} ${y + 50 * s} C${x + 60 * s} ${y + 52 * s} ${x} ${y + 30 * s} ${x} ${y}Z`;
+    const colo = `M${x - 70 * s} ${y - 18 * s} L${x + 10 * s} ${y - 26 * s} L${x + 10 * s} ${y + 26 * s} L${x - 70 * s} ${y + 18 * s}Z`;
+    const endo = `M${x + 40 * s} ${y} C${x + 90 * s} ${y - 14 * s} ${x + 170 * s} ${y - 16 * s} ${x + 205 * s} ${y} C${x + 170 * s} ${y + 16 * s} ${x + 90 * s} ${y + 14 * s} ${x + 40 * s} ${y}Z`;
+    return `<path d="${colo}" fill="${o.colo || K.colo}"/><path d="${p}" fill="${o.mio || K.mio}"/>` + (o.semEndo ? "" : `<path d="${endo}" fill="${K.endo}" stroke="${K.mio2}" stroke-width="1"/><line x1="${x - 66 * s}" y1="${y}" x2="${x + 40 * s}" y2="${y}" stroke="${K.endoL}" stroke-width="${2 * s}"/>`);
+  };
 
-<h3>Posição e medidas</h3>
+  /* ======================================================================
+     07/12 — Técnica do exame pélvico e anatomia do útero
+     ====================================================================== */
+  const F_JANELA = par(
+    fig(300, 220, ret(0, 0, 300, 220, "none") +
+      `<path d="M20 200 Q150 230 280 200 L280 215 L20 215Z" fill="${K.osso}"/>` +
+      elip(120, 95, 70, 42, K.bex, `stroke="#8fc3e3"`) + t(120, 99, "bexiga cheia", { ali: "middle", tam: 12 }) +
+      `<path d="M150 150 C150 135 175 125 205 126 C235 127 250 138 250 152 C250 166 235 176 205 177 C175 178 150 168 150 150Z" fill="${K.mio}"/>` + t(205, 194, "útero", { ali: "middle", tam: 12 }) +
+      [[60, 24], [100, 22], [150, 26], [205, 30], [250, 34]].map(([x, y]) => elip(x, y, 18, 9, K.alca)).join("") + t(286, 64, "alças empurradas", { tam: 11, cor: K.fraco, ali: "end" }) +
+      `<path d="M120 8 L95 165 M120 8 L145 165 M120 8 L120 165" stroke="${K.ouro}" stroke-width="1.6" opacity=".8"/>` + circ(120, 8, 6, K.verde) +
+      t(288, 18, "1 · bexiga cheia", { neg: true, tam: 12, ali: "end" }),
+      "A urina não tem gás: o som atravessa a bexiga e chega ao útero."),
+    fig(300, 220,
+      `<path d="M20 200 Q150 230 280 200 L280 215 L20 215Z" fill="${K.osso}"/>` +
+      elip(120, 150, 22, 10, K.bex) +
+      `<path d="M150 150 C150 135 175 125 205 126 C235 127 250 138 250 152 C250 166 235 176 205 177 C175 178 150 168 150 150Z" fill="${K.mio}"/>` +
+      [[80, 80], [125, 70], [170, 86], [215, 74], [110, 110], [160, 112]].map(([x, y]) => elip(x, y, 22, 12, K.alca) + circ(x, y - 2, 5, "#fff", `stroke="#bbb"`)).join("") +
+      `<path d="M120 8 L100 64 M120 8 L140 64 M120 8 L120 60" stroke="${K.ouro}" stroke-width="1.6"/>` + circ(120, 8, 6, K.verde) +
+      `<path d="M98 70 L60 200 L180 200 L142 70Z" fill="#000" opacity=".18"/>` + t(118, 190, "sombra do gás", { ali: "middle", tam: 11, cor: K.alerta }) +
+      t(288, 50, "2 · bexiga vazia", { neg: true, tam: 12, ali: "end" }),
+      "Alças com gás ficam na frente e refletem quase todo o som: o útero some.")
+  );
+  const F_ORIENT = fig(520, 230,
+    tela(20, 20, 260, 190, A.setor(130, 6, 180, .62) +
+      `<path d="M70 120 C70 100 100 88 140 88 C180 88 205 102 205 122 C205 142 180 156 140 156 C100 156 70 142 70 120Z" fill="#6f6f6f"/><path d="M90 122 Q140 110 195 120 Q140 132 90 122Z" fill="#c4c4c4"/>` +
+      elip(52, 50, 30, 16, "#050505", `stroke="#666"`), "TV · corte sagital") +
+    rot(300, 40, 150, 28, "topo da tela = perto do transdutor") +
+    rot(300, 80, 70, 70, "bexiga (anterior)") +
+    rot(300, 120, 205, 140, "útero") +
+    rot(300, 160, 150, 200, "fundo da tela = profundo") +
+    t(300, 196, "Na convenção mais usada, a esquerda", { tam: 12, cor: K.fraco }) + t(300, 212, "da tela é anterior. Confira o marcador.", { tam: 12, cor: K.fraco }),
+    "Como ler a imagem transvaginal sagital.");
+  const F_POSICAO = fig(540, 200,
+    /* AVF */
+    `<g transform="translate(20 30)">` + ret(0, 110, 160, 8, K.linha, 'rx="4"') + t(80, 140, "vagina", { ali: "middle", tam: 11, cor: K.fraco }) +
+    `<path d="M40 110 L70 70" stroke="${K.colo}" stroke-width="20" stroke-linecap="round"/>` + `<path d="M70 70 Q90 30 140 30" stroke="${K.mio}" stroke-width="30" stroke-linecap="round" fill="none"/>` + elip(130, 92, 26, 14, K.bex) + t(130, 96, "bexiga", { ali: "middle", tam: 10 }) +
+    t(80, 160, "Anteversoflexão (AVF)", { ali: "middle", neg: true, tam: 12 }) + t(80, 0, "corpo dobrado para a frente", { ali: "middle", tam: 11, cor: K.fraco }) + `</g>` +
+    /* RVF */
+    `<g transform="translate(200 30)">` + ret(0, 110, 160, 8, K.linha, 'rx="4"') +
+    `<path d="M40 110 L70 70" stroke="${K.colo}" stroke-width="20" stroke-linecap="round"/>` + `<path d="M70 70 Q60 30 10 30" stroke="${K.mio}" stroke-width="30" stroke-linecap="round" fill="none"/>` + elip(130, 92, 26, 14, K.bex) + t(130, 96, "bexiga", { ali: "middle", tam: 10 }) +
+    t(80, 160, "Retroversoflexão (RVF)", { ali: "middle", neg: true, tam: 12 }) + t(80, 0, "corpo para trás (sacro)", { ali: "middle", tam: 11, cor: K.fraco }) + `</g>` +
+    /* ângulos */
+    `<g transform="translate(380 30)">` + `<path d="M20 120 L70 70 L130 40" stroke="${K.txt}" stroke-width="2" fill="none"/><path d="M20 120 L120 120" stroke="${K.linha}" stroke-width="2" stroke-dasharray="4 3"/>` +
+    t(26, 140, "eixo da vagina", { tam: 11, cor: K.fraco }) + t(76, 98, "colo", { tam: 11 }) + t(100, 50, "corpo", { tam: 11 }) +
+    `<path d="M48 120 A28 28 0 0 0 40 100" stroke="${K.verde}" stroke-width="2" fill="none"/>` + t(4, 108, "versão", { tam: 11, cor: K.verde, neg: true }) +
+    `<path d="M86 62 A20 20 0 0 1 92 78" stroke="${K.ouro}" stroke-width="2" fill="none"/>` + t(96, 76, "flexão", { tam: 11, cor: K.ouro, neg: true }) + `</g>`,
+    "Versão = ângulo entre colo e vagina. Flexão = ângulo entre corpo e colo.");
+  const F_MEDIDAS = fig(540, 210,
+    utero(90, 100, .9) + cota(30, 156, 305, 156, "") + t(150, 176, "comprimento (fundo → orifício externo)", { tam: 12, cor: K.verde, neg: true }) +
+    cota(240, 54, 240, 146, "AP") + t(24, 22, "Sagital: comprimento e AP", { neg: true }) +
+    `<g transform="translate(360 30)">` + elip(80, 70, 70, 45, K.mio) + elip(80, 70, 24, 10, K.endo) + cota(10, 128, 150, 128, "largura") + t(0, -8, "Transversal: largura", { neg: true }) + `</g>`,
+    "As três medidas do útero. O endométrio é medido à parte.");
+  const F_IDADE = fig(540, 190,
+    [[30, "pré-púbere", "colo ≥ corpo · tubular", 26, 22, 44], [210, "adulta (menacme)", "corpo 2–3 × colo · 'pera'", 30, 44, 62], [390, "pós-menopausa", "pequeno, atrófico", 24, 24, 40]].map(([x, nome, obs, cl, cr, cw]) =>
+      `<g transform="translate(${x} 10)">` + ret(10, 70 - cl / 2, 44, cl, K.colo, 'rx="8"') + elip(54 + cw, 70, cw, cr, K.mio) + t(32, 70 + cl / 2 + 16, "colo", { ali: "middle", tam: 10, cor: K.fraco }) + t(54 + cw, 75, "corpo", { ali: "middle", tam: 10 }) +
+      t(95, 150, nome, { ali: "middle", neg: true, tam: 12 }) + t(95, 168, obs, { ali: "middle", tam: 11, cor: K.fraco }) + `</g>`).join(""),
+    "A relação corpo/colo muda com os hormônios: na infância o colo predomina.");
+  const F_COMPART = fig(540, 220,
+    `<path d="M470 30 Q520 120 470 210" stroke="${K.osso}" stroke-width="22" fill="none"/>` + t(498, 120, "sacro", { tam: 11, cor: K.fraco, ali: "middle" }) +
+    `<path d="M60 40 L60 200" stroke="${K.osso}" stroke-width="16"/>` + t(60, 214, "púbis", { tam: 11, cor: K.fraco, ali: "middle" }) +
+    elip(130, 150, 50, 36, K.bex) + t(130, 154, "bexiga", { ali: "middle", tam: 12 }) +
+    `<path d="M300 185 L268 130" stroke="${K.colo}" stroke-width="22" stroke-linecap="round"/><path d="M268 130 Q250 80 196 86" stroke="${K.mio}" stroke-width="40" stroke-linecap="round" fill="none"/>` + t(250, 62, "útero (AVF)", { ali: "middle", tam: 12 }) +
+    `<path d="M420 60 Q440 140 400 205" stroke="${K.alca}" stroke-width="26" fill="none" stroke-linecap="round"/>` + t(452, 200, "reto", { tam: 12 }) +
+    `<path d="M318 168 Q345 190 375 166" stroke="${K.agua}" stroke-width="10" fill="none"/>` + rot(250, 210, 345, 182, "fundo de saco (Douglas)") +
+    `<line x1="185" y1="30" x2="185" y2="205" stroke="${K.verde}" stroke-dasharray="5 4"/><line x1="380" y1="30" x2="380" y2="205" stroke="${K.verde}" stroke-dasharray="5 4"/>` +
+    t(110, 26, "ANTERIOR", { neg: true, cor: K.verde, ali: "middle", tam: 12 }) + t(282, 26, "MÉDIO", { neg: true, cor: K.verde, ali: "middle", tam: 12 }) + t(430, 26, "POSTERIOR", { neg: true, cor: K.verde, ali: "middle", tam: 12 }),
+    "Compartimentos da pelve em corte sagital: a bexiga é anterior; útero e anexos, médio; Douglas e reto, posterior.");
+  const F_VASOS = fig(540, 240,
+    `<path d="M150 60 C150 20 390 20 390 60 L390 150 C390 190 330 200 270 200 C210 200 150 190 150 150Z" fill="${K.mio}"/>` +
+    `<path d="M200 70 C200 50 340 50 340 70 L330 140 C320 165 220 165 210 140Z" fill="${K.endo}"/>` +
+    `<path d="M30 185 C80 185 110 170 150 165" stroke="${K.art}" stroke-width="5" fill="none"/>` + t(18, 176, "a. uterina", { cor: K.art, neg: true, tam: 12 }) +
+    `<path d="M40 215 C90 200 120 190 160 215" stroke="#7aa6d6" stroke-width="7" fill="none"/>` + t(24, 232, "ureter (passa por baixo)", { cor: "#2f5fb3", tam: 12 }) +
+    `<path d="M150 165 C152 120 165 70 205 40 M150 165 C190 190 300 200 380 165 C392 120 385 70 340 40" stroke="${K.art}" stroke-width="3" fill="none"/>` +
+    [[175, 120], [200, 172], [260, 186], [320, 180], [375, 120], [360, 70], [190, 70]].map(([x, y]) => `<line x1="${x}" y1="${y}" x2="${x + (270 - x) * .22}" y2="${y + (110 - y) * .22}" stroke="${K.art}" stroke-width="2"/>`).join("") +
+    [[214, 96], [326, 96], [240, 150], [300, 150]].map(([x, y]) => `<path d="M${x} ${y} q4 -4 0 -8 q-4 -4 0 -8" stroke="${K.art}" stroke-width="1.6" fill="none"/>`).join("") +
+    rot(430, 50, 352, 52, "arqueadas", { cor: K.art }) + rot(430, 90, 368, 110, "radiais", { cor: K.art }) + rot(430, 130, 322, 100, "espiraladas", { cor: K.art }),
+    "Caminho do sangue: uterina → arqueadas → radiais → basais/espiraladas.");
+
+  C("2026-12-07", "40 min", `
+${lead("Antes de reconhecer doenças, é preciso saber <b>obter</b> e <b>ler</b> uma boa imagem da pelve. Hoje você vai entender por que existem duas vias de exame, como se orientar na tela, como o útero se posiciona e se mede, e por onde passam os vasos. São conceitos simples, mas que caem em quase toda prova e sustentam o resto do curso.")}
+
+<h3>1. Duas vias de exame: por que uma não basta</h3>
+<p>O ultrassom precisa de um caminho livre até o órgão — a <b>janela acústica</b>. Na pelve, o grande inimigo é o <b>gás das alças intestinais</b>: o ar reflete quase todo o som (lembre da semana 1: diferença enorme de impedância), formando sombra e escondendo o que está atrás.</p>
+${F_JANELA}
+<h4>Via transabdominal (TA)</h4>
+<p>Feita com o transdutor convexo sobre o abdome inferior, com a <b>bexiga cheia</b>. A bexiga cheia funciona como uma "janela de água": empurra as alças para cima e, como a urina não tem gás nem estruturas, deixa o som passar quase sem perder energia. Usa <b>baixa frequência (2–6 MHz)</b> porque o útero está longe do transdutor — e frequência baixa penetra mais.</p>
+<p><b>Quando é melhor:</b> visão panorâmica, útero grande (miomatoso), massas que sobem para o abdome, crianças e mulheres virgens.</p>
+<h4>Via transvaginal (TV)</h4>
+<p>O transdutor endocavitário fica a poucos centímetros do útero e dos ovários, com a <b>bexiga vazia</b> (bexiga cheia, aqui, só atrapalha: empurra o útero para longe). Como a distância é curta, dá para usar <b>frequência alta (5–9 MHz)</b> — e frequência alta significa <b>melhor resolução</b>.</p>
+<p><b>Quando é melhor:</b> endométrio, ovários, folículos, Doppler, gestação inicial, detalhes finos. <b>Limite:</b> o campo de visão é pequeno — uma massa que sobe ao abdome pode "fugir" do campo.</p>
+${exemplo("Exemplo prático", "Mulher com útero miomatoso de 16 cm. Pela TV você vê só um pedaço do útero. Comece pela <b>via abdominal</b> para ver o tamanho e a posição de todos os nódulos; depois use a TV para o endométrio e os ovários. <b>As vias se complementam.</b>")}
+
+<h3>2. Como se orientar na tela</h3>
+<p>Na TV, o transdutor fica no <b>topo da imagem</b>: o que está em cima está perto da vagina; o que está embaixo está mais profundo. No corte sagital, a convenção mais usada coloca o lado <b>anterior (bexiga) à esquerda</b> da tela. Sempre confirme pelo marcador do transdutor — e procure a bexiga como referência.</p>
+${F_ORIENT}
+
+<h3>3. Posição do útero: versão e flexão</h3>
+<p>Duas palavras descrevem a posição, e a prova gosta de confundi-las:</p>
 <ul>
-<li><b>Versão</b> = colo em relação à vagina; <b>flexão</b> = corpo em relação ao colo. O mais comum: anteversoflexão (AVF).</li>
-<li>Medidas: comprimento e AP no <b>sagital</b>; largura no <b>transversal</b>. <b>Volume = C × L × AP × 0,523.</b></li>
-<li>O tamanho varia com idade e <b>paridade</b> (multíparas maiores); compare com exames anteriores.</li>
-<li><b>Relação corpo/colo</b>: pré-púbere ≈1:1 (colo igual ou maior, útero tubular); adulta ≈2:1–3:1; pós-menopausa: atrofia.</li>
+<li><b>Versão</b>: o ângulo entre o <b>colo e a vagina</b>. "Anteversão" = o colo aponta para a frente.</li>
+<li><b>Flexão</b>: o ângulo entre o <b>corpo e o colo</b>. "Anteflexão" = o corpo se dobra para a frente, sobre a bexiga.</li>
 </ul>
+${F_POSICAO}
+<p>A posição mais comum é a <b>anteversoflexão (AVF)</b>. A <b>retroversoflexão (RVF)</b>, com o fundo voltado para o sacro, é uma variação normal em muitas mulheres — mas, se o útero estiver <b>fixo</b> para trás (não se move com o transdutor), pense em aderências por endometriose. Útero "em posição intermediária" fica alinhado com o feixe, e o fundo aparece mais distante e menos nítido.</p>
+${pense("Na TV sagital, o fundo uterino aponta para o lado oposto ao da bexiga, em direção ao sacro. Qual é a posição?", "Retroversão (ou retroversoflexão). Na anteversão, o fundo aponta para a bexiga.")}
 
-<h3>Compartimentos pélvicos</h3>
-<table><tr><th>Anterior</th><th>Médio</th><th>Posterior</th></tr>
-<tr><td>bexiga, espaço vesicouterino</td><td>útero, anexos</td><td>Douglas, uterossacros, septo retovaginal, reto/retossigmoide</td></tr></table>
-<div class="box prova"><b class="t">Na prova (2022)</b>Alternativa errada: “útero e bexiga localizam-se no compartimento médio” (a bexiga é anterior). Relação corpo/colo muda com a puberdade.</div>
+<h3>4. Como medir o útero (e calcular o volume)</h3>
+${F_MEDIDAS}
+<ul>
+<li><b>Comprimento</b>: no corte sagital, do fundo ao orifício externo do colo (alguns serviços medem corpo e colo separadamente).</li>
+<li><b>Diâmetro anteroposterior (AP)</b>: no mesmo corte sagital, perpendicular ao comprimento, na parte mais espessa.</li>
+<li><b>Largura (transverso)</b>: no corte transversal, na altura dos cornos.</li>
+</ul>
+<p>O <b>volume</b> é estimado como o de uma elipse: <b>C × L × AP × 0,523</b>. O número 0,523 é π/6 — a fração do "paralelepípedo" que uma elipse ocupa.</p>
+${exemplo("Faça a conta", "Útero de 8 × 5 × 4 cm → 8 × 5 × 4 = 160 → 160 × 0,523 = <b>≈ 84 cm³</b>. Um útero adulto de nulípara costuma ter algo entre 50 e 90 cm³; multíparas têm úteros maiores.")}
+<p>O tamanho normal varia com a <b>idade</b>, a <b>paridade</b> (quem teve filhos tem útero maior) e a fase hormonal. Por isso, comparar com exames anteriores é mais útil que decorar números.</p>
 
-<h3>Vascularização</h3>
-<p>Artéria uterina (ilíaca interna) → chega no <b>istmo</b> e <b>cruza por cima do ureter</b> (“a água passa debaixo da ponte”, ≈1,5–2 cm do colo) → <b>arqueadas</b> (miométrio externo) → <b>radiais</b> → <b>basais e espiraladas</b> (endométrio).</p>
-<ul><li><b>Veias arqueadas</b> dilatadas no terço externo = normal (Doppler mostra fluxo; não chamar de cisto).</li>
-<li><b>Arqueadas calcificadas</b> em idosas/diabéticas = aterosclerose, sem significado.</li></ul>
+<h3>5. A relação corpo/colo conta a "idade hormonal" do útero</h3>
+${F_IDADE}
+<p>O corpo uterino cresce com o estrogênio. Antes da puberdade, sem estrogênio, o <b>colo é igual ou maior que o corpo</b> (útero tubular, relação ≈ 1:1). Depois da puberdade, o corpo cresce e fica <b>2 a 3 vezes maior que o colo</b> (formato de pera). Na pós-menopausa, todo o útero atrofia.</p>
+<p>Isso tem uso prático: numa menina de 6 anos com corpo uterino maior que o colo e endométrio visível, há estímulo estrogênico — pense em <b>puberdade precoce</b>. Exceção: a recém-nascida, que ainda tem útero estimulado pelos hormônios maternos por algumas semanas.</p>
 
-<h3>3D coronal</h3>
-<p>Único plano que mostra ao mesmo tempo a <b>cavidade</b> e o <b>contorno externo do fundo</b>: malformações müllerianas, posição do DIU, miomas que tocam a cavidade.</p>
-<p class="ref muted small">Leitura: Rumack (ginecologia); Ceccato & Brock, <i>Ultrassonografia Ginecológica e Obstétrica</i> (2024), capítulo de anatomia/técnica.</p>`);
+<h3>6. Compartimentos da pelve</h3>
+${F_COMPART}
+<p>A pelve feminina é dividida em três compartimentos, e essa divisão volta forte na endometriose (semana 6):</p>
+<ul>
+<li><b>Anterior</b>: bexiga e espaço vesicouterino.</li>
+<li><b>Médio</b>: útero, ovários e tubas.</li>
+<li><b>Posterior</b>: fundo de saco de Douglas, ligamentos uterossacros, septo retovaginal, reto e retossigmoide.</li>
+</ul>
+${caixa("prova", "Na prova (2022)", "Alternativa errada: “útero e bexiga localizam-se no compartimento médio”. A bexiga é <b>anterior</b>. Também caiu que a relação corpo/colo muda com a puberdade.")}
 
-  /* ---------- 08/12 ---------- */
-  C("2026-12-08", "15 min", `
-<h3>MUSA em uma frase</h3>
-<p><b>Morphological Uterus Sonographic Assessment</b> (Van den Bosch, UOG 2015): dicionário para descrever o <b>miométrio</b> e suas lesões. Não é escore de risco.</p>
-<div class="box dica"><b class="t">Os 4 consensos do edital</b>MUSA = miométrio · IETA = endométrio · IOTA (e O-RADS) = anexos · IDEA = endometriose.</div>
-
-<h3>O que descrever (roteiro MUSA)</h3>
+<h3>7. Vascularização: o caminho do sangue</h3>
+${F_VASOS}
+<p>A <b>artéria uterina</b> nasce da ilíaca interna, chega ao útero na altura do <b>istmo</b> e, no caminho, <b>cruza por cima do ureter</b>, a cerca de 1,5–2 cm do colo. O mnemônico clássico: <i>"a água passa debaixo da ponte"</i> (água = ureter; ponte = artéria). Isso importa na cirurgia (risco de lesar o ureter) e cai na prova.</p>
+<p>Dentro do útero, os ramos seguem uma ordem fixa, de fora para dentro:</p>
 <ol>
-<li><b>Útero</b>: 3 diâmetros; paredes <b>simétricas ou assimétricas</b> (medir anterior e posterior no sagital); ecogenicidade homogênea ou não.</li>
-<li><b>Lesão</b>: bem ou mal definida; número (1–4 exato; &gt;4 estimar e detalhar as relevantes); localização; <b>sítio FIGO</b>; tamanho.</li>
-<li><b>Forma e ecogenicidade</b>: oval, lobulada, irregular; uniforme (hipo/iso/hiper) ou não uniforme (mista, áreas ecogênicas, áreas císticas).</li>
-<li><b>Sombras</b>: de borda, internas, <b>em leque</b>.</li>
-<li><b>Outros</b>: cistos, ilhas hiperecogênicas, linhas e brotos subendometriais.</li>
-<li><b>Zona juncional</b>: regular, irregular, interrompida, não visível.</li>
-<li><b>Vascularização</b>: padrão (circunferencial, translesional, ausente) + <b>escore de cor 1–4</b>.</li>
+<li><b>Arqueadas</b> — correm em círculo no terço externo do miométrio;</li>
+<li><b>Radiais</b> — atravessam o miométrio em direção à cavidade;</li>
+<li><b>Basais e espiraladas</b> — irrigam o endométrio (as espiraladas são as que mudam com o ciclo).</li>
 </ol>
+<p>Duas armadilhas de imagem:</p>
+<ul>
+<li><b>Veias arqueadas dilatadas</b> no terço externo aparecem como pequenas áreas anecoicas — ao Doppler, há fluxo. Não são cistos nem adenomiose.</li>
+<li><b>Artérias arqueadas calcificadas</b> (pontos/linhas brilhantes na periferia) em idosas e diabéticas = aterosclerose, sem importância clínica.</li>
+</ul>
 
-<h3>Mioma × adenomiose pelos termos MUSA</h3>
+<h3>8. O 3D coronal</h3>
+<p>O útero é visto, na rotina, em cortes sagitais e transversais. O <b>plano coronal</b> (como se olhássemos o útero de frente, cortado ao meio entre parede anterior e posterior) quase nunca é obtido em 2D, mas o ultrassom <b>3D</b> reconstrói esse plano a partir de um volume.</p>
+<p>É o único plano que mostra <b>ao mesmo tempo a cavidade e o contorno externo do fundo</b>. Por isso é essencial para: malformações müllerianas (septado × bicorno, semana 7), posição do DIU (semana 6) e miomas que tocam a cavidade.</p>
+
+${pense("Por que a via transvaginal mostra melhor o endométrio do que a abdominal?", "Porque o transdutor fica perto do útero, permitindo frequência alta (mais resolução), e não há alças nem parede abdominal no caminho do som.")}
+${pense("Útero de 7 × 4 × 3 cm: qual o volume aproximado?", "7 × 4 × 3 = 84; 84 × 0,523 ≈ <b>44 cm³</b>.")}
+${resumo([
+  "TA: bexiga cheia (janela), baixa frequência, visão panorâmica. TV: bexiga vazia, alta frequência, melhor resolução, campo pequeno.",
+  "Versão = colo × vagina; flexão = corpo × colo. AVF é o mais comum; RVF fixa sugere aderências.",
+  "Volume = C × L × AP × 0,523.",
+  "Corpo/colo: pré-púbere ≈ 1:1; adulta 2–3:1; pós-menopausa: atrofia.",
+  "Bexiga = compartimento anterior; útero/anexos = médio; Douglas/reto = posterior.",
+  "Uterina cruza por cima do ureter; arqueadas → radiais → espiraladas. Veias arqueadas dilatadas são normais.",
+  "3D coronal: cavidade + contorno externo do fundo no mesmo plano."
+])}
+<p class="ref muted small">Leitura: Rumack, <i>Diagnostic Ultrasound</i> (ginecologia — anatomia e técnica); Ceccato & Brock, <i>Ultrassonografia Ginecológica e Obstétrica</i> (2024).</p>`);
+
+  /* ======================================================================
+     08/12 — MUSA: a linguagem do miométrio
+     ====================================================================== */
+  const quadroCor = (x, n, rot_) => `<g transform="translate(${x} 34)"><rect width="110" height="110" rx="8" fill="#000"/>` + circ(55, 55, 30, "#6a6a6a") +
+    [[], [[50, 26, 8]], [[34, 34, 10], [74, 40, 10], [56, 84, 9]], [[30, 40, 12], [80, 36, 12], [56, 86, 12], [52, 50, 10], [66, 64, 10], [40, 66, 10]]][n - 1].map(([cx, cy, r]) => `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r * .55}" fill="#e0362c" opacity=".9"/>`).join("") +
+    `</g>` + t(x + 55, 166, "escore " + n, { ali: "middle", neg: true }) + t(x + 55, 182, rot_, { ali: "middle", tam: 11, cor: K.fraco });
+  const F_ESCORE = fig(520, 200, t(14, 22, "Escore de cor (subjetivo): quanto fluxo a lesão tem", { neg: true, tam: 12 }) +
+    quadroCor(14, 1, "sem fluxo") + quadroCor(140, 2, "mínimo") + quadroCor(266, 3, "moderado") + quadroCor(392, 4, "abundante"),
+    "O mesmo escore é usado no IOTA/O-RADS para os ovários.");
+  const F_SOMBRAS = fig(540, 220,
+    tela(14, 14, 160, 170, ret(0, 0, 160, 170, "#2a2a2a") + circ(80, 70, 34, "#555", `stroke="#9a9a9a" stroke-width="2"`) + `<path d="M46 74 L40 170 L52 170 L50 76Z M114 74 L120 170 L108 170 L110 76Z" fill="#000" opacity=".85"/>`, "sombras de borda") +
+    tela(190, 14, 160, 170, ret(0, 0, 160, 170, "#2a2a2a") + circ(80, 70, 34, "#555") + `<path d="M64 80 L58 170 L72 170 L70 82Z M88 84 L86 170 L98 170 L94 86Z" fill="#000" opacity=".85"/>` + circ(70, 66, 5, "#e8e8e8") + circ(92, 70, 4, "#e8e8e8"), "sombras internas") +
+    tela(366, 14, 160, 170, ret(0, 0, 160, 170, "#2a2a2a") + Array.from({ length: 9 }, (_, k) => `<path d="M${20 + k * 14} 40 L${16 + k * 14} 170 L${22 + k * 14} 170 L${24 + k * 14} 40Z" fill="#000" opacity=".8"/>`).join(""), "sombras em leque") +
+    t(94, 204, "curva da cápsula desvia o som", { ali: "middle", tam: 11, cor: K.fraco }) + t(270, 204, "calcificação/fibrose interna", { ali: "middle", tam: 11, cor: K.fraco }) + t(446, 204, "faixas finas e paralelas", { ali: "middle", tam: 11, cor: K.fraco }),
+    "Os três tipos de sombra descritos pelo MUSA.");
+  const F_ZJ = par(
+    fig(260, 170, `<path d="M20 85 C20 30 240 30 240 85 C240 140 20 140 20 85Z" fill="${K.mio}"/>` + `<path d="M50 85 C50 55 210 55 210 85 C210 115 50 115 50 85Z" fill="#7d5a54" opacity=".55"/>` + `<path d="M62 85 C62 64 198 64 198 85 C198 106 62 106 62 85Z" fill="${K.endo}"/>` +
+      rot(150, 22, 130, 38, "miométrio externo") + rot(150, 160, 120, 110, "zona juncional") + rot(40, 160, 110, 90, "endométrio"), "Normal: halo fino, regular e contínuo."),
+    fig(260, 170, `<path d="M20 85 C20 30 240 30 240 85 C240 140 20 140 20 85Z" fill="${K.mio}"/>` + `<path d="M50 85 C60 50 90 70 110 54 C140 66 170 46 210 85 C190 110 160 126 130 112 C100 130 70 110 50 85Z" fill="#7d5a54" opacity=".55"/>` + `<path d="M62 85 C62 64 198 64 198 85 C198 106 62 106 62 85Z" fill="${K.endo}"/>` +
+      `<path d="M150 64 L150 50" stroke="${K.endo}" stroke-width="6"/>` + rot(150, 24, 150, 52, "interrompida") + rot(30, 160, 90, 112, "espessa e irregular"), "Adenomiose: halo irregular, espesso ou interrompido.")
+  );
+  const F_MIOxADENO = par(
+    fig(260, 190, `<path d="M20 95 C20 30 240 30 240 95 C240 160 20 160 20 95Z" fill="${K.mio}"/>` + circ(130, 95, 44, K.mioma, `stroke="#fff" stroke-width="2.5"`) +
+      `<path d="M86 95 a44 44 0 0 1 88 0 M90 112 a44 44 0 0 0 80 0" stroke="${K.art}" stroke-width="3" fill="none"/>` + t(130, 99, "mioma", { ali: "middle", cor: "#fff", neg: true }) +
+      t(130, 180, "borda nítida · vasos em volta", { ali: "middle", tam: 12, neg: true }), "Empurra o tecido e cria uma pseudocápsula com vasos ao redor (circunferencial)."),
+    fig(260, 190, `<path d="M20 95 C20 30 240 30 240 95 C240 160 20 160 20 95Z" fill="${K.mio}"/>` + `<ellipse cx="130" cy="95" rx="80" ry="46" fill="${K.mio2}" opacity=".7"/>` +
+      [70, 105, 140, 175].map(x => `<line x1="${x}" y1="52" x2="${x + 6}" y2="140" stroke="${K.art}" stroke-width="3"/>`).join("") + circ(100, 80, 5, "#3a2a28") + circ(158, 108, 4, "#3a2a28") +
+      t(130, 180, "borda mal definida · vasos atravessam", { ali: "middle", tam: 12, neg: true }), "Infiltra o músculo sem cápsula: os vasos normais seguem passando por dentro (translesional).")
+  );
+  const F_PAREDES = fig(520, 170, utero(150, 85, .9) + cota(276, 40, 276, 78, "") + cota(276, 92, 276, 132, "") + t(286, 62, "anterior 14 mm", { tam: 12, cor: K.verde, neg: true }) + t(286, 116, "posterior 26 mm", { tam: 12, cor: K.alerta, neg: true }) +
+    t(20, 22, "Paredes assimétricas: meça anterior e posterior no sagital", { neg: true, tam: 12 }), "Assimetria sem nódulo definido é um sinal indireto de adenomiose.");
+
+  C("2026-12-08", "40 min", `
+${lead("Imagine dez ultrassonografistas descrevendo o mesmo útero com palavras diferentes: um diz \"heterogêneo\", outro \"com nódulos\", outro \"aspecto de adenomiose\". Ninguém consegue comparar exames nem fazer pesquisa assim. O <b>MUSA</b> resolveu isso: é um <b>dicionário padronizado</b> para descrever o miométrio. Hoje você aprende o que cada termo significa e por que ele aparece no ultrassom.")}
+
+<h3>1. O que é o MUSA (e o que ele não é)</h3>
+<p><b>MUSA</b> = <i>Morphological Uterus Sonographic Assessment</i>, consenso internacional publicado por Van den Bosch e colaboradores (UOG 2015) e revisado para adenomiose em 2022. Ele define <b>termos e definições</b> — não dá diagnóstico automático nem escore de risco. O diagnóstico vem da interpretação dos achados descritos.</p>
+${caixa("dica", "Os 4 consensos do edital (guarde a dupla órgão–consenso)", "<b>MUSA</b> = miométrio · <b>IETA</b> = endométrio · <b>IOTA</b> (e O-RADS) = ovários/anexos · <b>IDEA</b> = endometriose profunda.")}
+
+<h3>2. O útero como um todo</h3>
+<p>Primeiro descreva o órgão: as <b>três medidas</b>, o <b>contorno</b> (regular ou lobulado) e se as <b>paredes são simétricas</b>. Para isso, meça a espessura da parede anterior e da posterior no corte sagital.</p>
+${F_PAREDES}
+<p>Por que isso importa? Um mioma deforma o contorno onde ele cresce; a adenomiose, que infiltra difusamente, deixa o útero <b>globoso</b> (arredondado), com uma parede mais grossa que a outra, mas <b>de contorno regular</b>.</p>
+
+<h3>3. Descrevendo uma lesão</h3>
+<p>Para cada lesão, o MUSA pede:</p>
+<ul>
+<li><b>Bem ou mal definida</b> — dá para traçar a borda inteira? Isso separa, logo de saída, a maioria dos miomas (bem definidos) da adenomiose (mal definida).</li>
+<li><b>Número e localização</b> (anterior, posterior, fundo, lateral) e <b>sítio FIGO</b> (aula de amanhã).</li>
+<li><b>Tamanho</b>: três diâmetros.</li>
+<li><b>Ecogenicidade</b>: uniforme (hipo, iso ou hiperecogênica em relação ao miométrio) ou não uniforme (mista, com áreas císticas ou ecogênicas).</li>
+<li><b>Sombras</b>, <b>cistos</b>, <b>ilhas hiperecogênicas</b>, <b>linhas e brotos subendometriais</b>.</li>
+<li><b>Vascularização</b>: padrão e escore de cor.</li>
+</ul>
+
+<h3>4. As sombras: por que aparecem</h3>
+${F_SOMBRAS}
+<ul>
+<li><b>Sombras de borda</b>: o mioma tem uma superfície curva e lisa. Quando o feixe bate tangente a essa curva, ele sofre <b>refração</b> e se desvia — atrás das bordas laterais surge uma faixa escura. É típico de nódulo bem delimitado (mioma).</li>
+<li><b>Sombras internas</b>: nascem de <b>calcificações</b> ou fibrose densa dentro da lesão, que refletem e atenuam o som. Comuns em miomas antigos.</li>
+<li><b>Sombras em leque</b> (<i>fan-shaped</i>, "persiana"): várias faixas finas, escuras e paralelas, alternadas com faixas claras. Correspondem à mistura de músculo hipertrofiado com focos de endométrio — típicas da <b>adenomiose</b>.</li>
+</ul>
+
+<h3>5. A zona juncional</h3>
+<p>Entre o endométrio e o miométrio "comum" existe uma camada interna do miométrio, mais compacta, que aparece como um <b>halo hipoecoico</b> fino ao redor do endométrio: é a <b>zona juncional (ZJ)</b>. Ela é a fronteira por onde o endométrio invade o músculo na adenomiose.</p>
+${F_ZJ}
+<p>Descreve-se a ZJ como <b>regular</b>, <b>irregular</b>, <b>interrompida</b> ou <b>não visível</b>. Ela é vista melhor no <b>3D coronal</b>. ZJ irregular ou interrompida são sinais de adenomiose.</p>
+
+<h3>6. Vascularização: padrão e escore de cor</h3>
+<p>Com o Doppler colorido (ou power), descrevemos duas coisas:</p>
+<ol>
+<li><b>Padrão</b>: <b>circunferencial</b> (vasos contornando a lesão), <b>translesional</b> (vasos atravessando a lesão como se ela não estivesse lá), intralesional ou ausente.</li>
+<li><b>Escore de cor</b>, de 1 a 4, uma impressão de <b>quanto</b> fluxo existe:</li>
+</ol>
+${F_ESCORE}
+<p>Para o escore ser confiável, o aparelho precisa estar ajustado para <b>fluxo lento</b> (escala baixa, filtro baixo, ganho logo abaixo do ruído). Um Doppler mal ajustado faz qualquer lesão parecer "sem fluxo".</p>
+
+<h3>7. Mioma × adenomiose: a lógica por trás das diferenças</h3>
+<p>Entender a <b>biologia</b> torna desnecessário decorar a tabela:</p>
+<ul>
+<li>O <b>mioma</b> é um tumor benigno de músculo liso que cresce como uma bola. Ao crescer, <b>empurra</b> o miométrio ao redor, que se comprime e forma uma <b>pseudocápsula</b> por onde correm os vasos. Resultado: borda nítida, sombras de borda e <b>vasos circunferenciais</b>.</li>
+<li>A <b>adenomiose</b> é endométrio <b>dentro</b> do músculo. Ele infiltra, sem cápsula, e o músculo ao redor engrossa. Os vasos normais do miométrio continuam passando por ali. Resultado: borda mal definida, sombras em leque, cistos, e <b>vasos translesionais</b>.</li>
+</ul>
+${F_MIOxADENO}
 <table><tr><th></th><th>Mioma</th><th>Adenomiose</th></tr>
-<tr><td>Borda</td><td><b>bem definida</b> (pseudocápsula)</td><td><b>mal definida</b></td></tr>
-<tr><td>Forma</td><td>redonda/oval, pode deformar contorno</td><td>útero globoso, contorno regular</td></tr>
-<tr><td>Sombras</td><td>de borda e internas</td><td><b>em leque</b> (cortina)</td></tr>
-<tr><td>Vasos</td><td><b>circunferenciais</b></td><td><b>translesionais</b></td></tr>
-<tr><td>Outros</td><td>calcificação, degeneração</td><td>cistos, ilhas hiperecogênicas, linhas/brotos, ZJ irregular</td></tr></table>
-<div class="fig"><svg viewBox="0 0 520 130" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="13">
-<rect x="10" y="10" width="230" height="100" rx="12" fill="#8d96a3"/><circle cx="125" cy="60" r="34" fill="#5f6873" stroke="#fff" stroke-width="2"/>
-<g stroke="#e5322d" stroke-width="2.5" fill="none"><path d="M91 60 a34 34 0 0 1 68 0"/><path d="M95 75 a34 34 0 0 0 60 0"/></g>
-<text x="125" y="125" text-anchor="middle">mioma: vasos em volta</text>
-<rect x="280" y="10" width="230" height="100" rx="12" fill="#8d96a3"/><ellipse cx="395" cy="60" rx="70" ry="38" fill="#7b8490"/>
-<g stroke="#e5322d" stroke-width="2.5"><line x1="360" y1="25" x2="365" y2="95"/><line x1="395" y1="22" x2="395" y2="98"/><line x1="430" y1="25" x2="425" y2="95"/></g>
-<circle cx="380" cy="55" r="4" fill="#111"/><circle cx="410" cy="70" r="3" fill="#111"/>
-<text x="395" y="125" text-anchor="middle">adenomiose: vasos atravessam</text></svg></div>
-<div class="box prova"><b class="t">Na prova</b>2022: “padrão vascular do adenomioma é periférico” — errado (periférico = mioma). 2018: “diferencial mioma × adenomioma pela localização e ecogenicidade” — errado (é por borda e vasos).</div>
-<p class="ref muted small">Leitura: Van den Bosch et al. MUSA, UOG 2015;46:284-98 (as figuras do artigo são ótimas para revisar).</p>`);
+<tr><td>Borda</td><td><b>bem definida</b></td><td><b>mal definida</b></td></tr>
+<tr><td>Contorno do útero</td><td>pode ficar lobulado</td><td>globoso, mas regular</td></tr>
+<tr><td>Sombras</td><td>de borda e internas</td><td>em leque</td></tr>
+<tr><td>Vasos</td><td>circunferenciais</td><td>translesionais</td></tr>
+<tr><td>Outros</td><td>calcificações, degenerações</td><td>cistos, ilhas hiperecogênicas, linhas/brotos, ZJ irregular</td></tr></table>
+${exemplo("Exemplo de descrição pelo MUSA", "“Útero em AVF, 9,2 × 5,8 × 6,1 cm, contorno lobulado, paredes simétricas. Nódulo bem definido na parede anterior, intramural (FIGO 4), 3,2 × 2,9 × 3,0 cm, hipoecogênico uniforme, com sombras de borda, vascularização circunferencial, escore de cor 2. Zona juncional regular.” Repare: cada palavra corresponde a um termo definido.")}
+${caixa("prova", "Na prova", "2022: “o padrão vascular do adenomioma é periférico” — <b>errado</b> (periférico/circunferencial é do mioma). 2018: “o diferencial mioma × adenomioma é feito pela localização e ecogenicidade” — <b>errado</b> (é pela borda e pelo padrão vascular).")}
+${pense("Um nódulo tem vasos que o atravessam de ponta a ponta e borda difícil de traçar. Mioma ou adenomioma?", "Adenomioma (adenomiose focal): borda mal definida e vascularização translesional.")}
+${pense("Por que o Doppler mal ajustado pode levar a erro no escore de cor?", "Com escala (PRF) e filtro altos, fluxos lentos não aparecem; a lesão parece ter menos vasos do que tem e recebe escore baixo indevidamente.")}
+${resumo([
+  "MUSA é um vocabulário padronizado do miométrio, não um escore de risco.",
+  "Descreva útero (medidas, contorno, simetria das paredes), lesões (definição, local, FIGO, tamanho, ecogenicidade, sombras, cistos) e vascularização.",
+  "Sombras de borda = refração na cápsula (mioma); internas = calcificação; em leque = adenomiose.",
+  "Zona juncional = halo hipoecoico interno; irregular/interrompida sugere adenomiose.",
+  "Padrão vascular: circunferencial (mioma) × translesional (adenomiose); escore de cor 1–4.",
+])}
+<p class="ref muted small">Leitura: Van den Bosch et al., MUSA, UOG 2015;46:284-98 (as figuras do artigo são excelentes); Harmsen et al., UOG 2022;60:118-31.</p>`);
 
-  /* ---------- 09/12 ---------- */
-  C("2026-12-09", "20 min", `
-<h3>Classificação FIGO (PALM-COEIN)</h3>
-${FIGO_SVG}
-<table><tr><th>Tipo</th><th>Definição</th></tr>
-<tr><td colspan="2"><b>Submucosos</b></td></tr>
-<tr><td>0</td><td>pediculado, intracavitário</td></tr><tr><td>1</td><td>&lt; 50% intramural</td></tr><tr><td>2</td><td>≥ 50% intramural</td></tr>
-<tr><td colspan="2"><b>Outros</b></td></tr>
-<tr><td>3</td><td>toca o endométrio, 100% intramural</td></tr><tr><td>4</td><td>intramural</td></tr>
-<tr><td>5</td><td>subseroso ≥ 50% intramural</td></tr><tr><td>6</td><td>subseroso &lt; 50% intramural</td></tr><tr><td>7</td><td>subseroso pediculado</td></tr>
-<tr><td>8</td><td><b>outros: cervical, parasita, ligamento largo</b></td></tr>
-<tr><td>2–5</td><td>híbrido: 1º nº = relação com endométrio; 2º = com a serosa</td></tr></table>
-<div class="box dica"><b class="t">Truque</b>Pense pelo lado <b>intramural</b>: 70% na cavidade = 30% intramural = tipo 1.</div>
+  /* ======================================================================
+     09/12 — Miomas: classificação FIGO, degenerações e clínica
+     ====================================================================== */
+  const nod = (x, y, r, n, o = {}) => circ(x, y, r, o.cor || K.mioma, `stroke="#fff" stroke-width="2"`) + t(x, y + 5, n, { ali: "middle", neg: true, cor: "#fff", tam: o.tam || 13 });
+  const F_FIGO = fig(540, 300,
+    /* útero em corte coronal: corpo + cavidade triangular + colo */
+    `<path d="M120 60 C120 20 420 20 420 60 L410 190 C400 240 330 250 300 250 L300 290 L240 290 L240 250 C210 250 140 240 130 190Z" fill="${K.mio}"/>` +
+    `<path d="M190 70 L350 70 L290 200 L250 200Z" fill="${K.endo}" stroke="${K.mio2}"/>` + `<line x1="270" y1="200" x2="270" y2="290" stroke="${K.endoL}" stroke-width="3"/>` +
+    /* tipos */
+    `<line x1="270" y1="80" x2="270" y2="98" stroke="${K.mioma}" stroke-width="3"/>` + nod(270, 112, 15, "0") +
+    nod(222, 96, 18, "1") + nod(328, 118, 18, "2") +
+    nod(300, 170, 16, "3") + nod(215, 160, 16, "4") +
+    nod(396, 140, 20, "5") + nod(128, 120, 20, "6") +
+    `<line x1="230" y1="30" x2="220" y2="12" stroke="${K.mioma}" stroke-width="4"/>` + nod(214, 14, 12, "7", { tam: 11 }) +
+    nod(300, 270, 14, "8", { tam: 11 }) +
+    circ(372, 66, 24, K.mioma, `stroke="#fff" stroke-width="2"`) + t(372, 70, "2–5", { ali: "middle", neg: true, cor: "#fff", tam: 11 }) +
+    /* legenda lateral */
+    t(14, 30, "SUBMUCOSOS", { neg: true, cor: K.verde, tam: 11 }) + t(14, 46, "0 pediculado", { tam: 11 }) + t(14, 60, "1 < 50% intramural", { tam: 11 }) + t(14, 74, "2 ≥ 50% intramural", { tam: 11 }) +
+    t(14, 100, "OUTROS", { neg: true, cor: K.verde, tam: 11 }) + t(14, 196, "3 toca o endométrio", { tam: 11 }) + t(14, 210, "4 intramural", { tam: 11 }) +
+    t(14, 236, "SUBSEROSOS", { neg: true, cor: K.verde, tam: 11 }) + t(14, 250, "5 ≥ 50% intramural", { tam: 11 }) + t(14, 264, "6 < 50% intramural", { tam: 11 }) + t(14, 278, "7 pediculado", { tam: 11 }) +
+    t(440, 226, "8 = cervical,", { tam: 11 }) + t(440, 240, "parasita,", { tam: 11 }) + t(440, 254, "lig. largo", { tam: 11 }) + t(440, 40, "2–5 = híbrido:", { tam: 11 }) + t(440, 54, "toca cavidade", { tam: 11 }) + t(440, 68, "e serosa", { tam: 11 }),
+    "Classificação FIGO dos miomas (útero em corte coronal).");
+  const caixaF = (x, y, w, h, s, cor = K.verde) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#fff" stroke="${cor}" stroke-width="1.6"/>` + s.split("|").map((l, i, arr) => t(x + w / 2, y + h / 2 + 4 + (i - (arr.length - 1) / 2) * 15, l, { ali: "middle", tam: 12 })).join("");
+  const F_FLUXO = fig(540, 300,
+    caixaF(170, 12, 200, 40, "O mioma toca o endométrio?") +
+    seta(220, 52, 120, 84) + t(150, 70, "sim", { tam: 11, cor: K.verde, neg: true }) + seta(320, 52, 420, 84) + t(378, 70, "não", { tam: 11, cor: K.alerta, neg: true }) +
+    caixaF(20, 86, 200, 40, "Quanto dele está DENTRO|da cavidade?") +
+    caixaF(320, 86, 200, 40, "Toca a serosa?", K.alerta) +
+    caixaF(10, 150, 66, 54, "pediculado|→ 0") + caixaF(84, 150, 66, 54, "> 50%|→ 1") + caixaF(158, 150, 66, 54, "< 50%|→ 2") +
+    caixaF(84, 214, 140, 40, "0% (só encosta) → 3") +
+    `<path d="M120 126 L43 150 M120 126 L117 150 M120 126 L191 150 M150 126 L154 214" stroke="${K.linha}" stroke-width="1.4"/>` +
+    caixaF(300, 150, 70, 40, "não → 4", K.alerta) + `<path d="M420 126 L335 150 M420 126 L455 150" stroke="${K.linha}" stroke-width="1.4"/>` +
+    caixaF(400, 150, 130, 40, "sim: quanto FORA?", K.alerta) +
+    caixaF(380, 204, 50, 54, "< 50%|→ 5", K.alerta) + caixaF(434, 204, 50, 54, "> 50%|→ 6", K.alerta) + caixaF(488, 204, 46, 54, "pedic.|→ 7", K.alerta) +
+    `<path d="M465 190 L405 204 M465 190 L459 204 M465 190 L511 204" stroke="${K.linha}" stroke-width="1.4"/>` +
+    t(20, 284, "Fora do corpo uterino (colo, ligamento largo, parasita) → 8.  Toca cavidade E serosa → híbrido (ex.: 2–5).", { tam: 11.5, cor: K.fraco }),
+    "Um caminho de perguntas para classificar qualquer mioma.");
+  const exFIGO = (x, frac, titulo, tipo) => {
+    const r = 30, yb = 95, cy = yb - r + 2 * r * frac; // frac = fração do mioma que fica ACIMA da linha (dentro da cavidade)
+    return `<g transform="translate(${x} 20)">` + ret(0, yb, 160, 70, K.mio) + ret(0, 30, 160, yb - 30, K.endo) + `<line x1="0" y1="${yb}" x2="160" y2="${yb}" stroke="${K.mio2}" stroke-width="2"/>` +
+      circ(80, yb + r - 2 * r * frac, r, K.mioma, `stroke="#fff" stroke-width="2" opacity=".95"`) +
+      t(80, 22, titulo, { ali: "middle", tam: 12, neg: true }) + t(150, 46, "cavidade", { ali: "end", tam: 10, cor: K.fraco }) + t(150, 158, "miométrio", { ali: "end", tam: 10, cor: K.fraco }) +
+      t(80, 190, tipo, { ali: "middle", tam: 13, neg: true, cor: K.verde }) + `</g>`;
+  };
+  const F_EXFIGO = fig(540, 220, exFIGO(15, .7, "70% dentro da cavidade", "30% intramural → tipo 1") + exFIGO(190, .3, "30% dentro da cavidade", "70% intramural → tipo 2") + exFIGO(365, 0, "só encosta no endométrio", "100% intramural → tipo 3"),
+    "Treine pelo lado intramural: o que importa é quanto do nódulo está dentro do músculo.");
+  const telaMioma = (x, titulo, inner) => tela(x, 16, 124, 150, ret(0, 0, 124, 150, "#2a2a2a") + inner, titulo);
+  const F_DEGEN = fig(540, 200,
+    telaMioma(12, "típico", circ(62, 76, 34, "#555", `stroke="#8a8a8a" stroke-width="2"`) + `<path d="M28 80 L24 150 L34 150 L32 82Z M96 80 L100 150 L90 150 L92 82Z" fill="#000" opacity=".8"/>`) +
+    telaMioma(144, "hialina / cística", circ(62, 76, 34, "#5a5a5a") + elip(52, 70, 12, 9, "#141414") + elip(74, 88, 9, 7, "#141414") + elip(70, 62, 6, 5, "#141414")) +
+    telaMioma(276, "vermelha (gestação)", circ(62, 76, 34, "#6a6a6a") + elip(58, 74, 22, 18, "#8a8a8a") + elip(66, 82, 10, 8, "#3a3a3a") + t(62, 138, "dor + febre baixa", { ali: "middle", tam: 9, cor: "#ddd" })) +
+    telaMioma(408, "calcificada", `<path d="M30 76 A32 32 0 0 1 94 76" stroke="#f2f2f2" stroke-width="6" fill="none"/>` + `<path d="M30 80 L26 150 L98 150 L94 80Z" fill="#000" opacity=".85"/>`) +
+    t(74, 186, "sombras de borda", { ali: "middle", tam: 11, cor: K.fraco }) + t(206, 186, "áreas anecoicas", { ali: "middle", tam: 11, cor: K.fraco }) + t(338, 186, "heterogêneo, doloroso", { ali: "middle", tam: 11, cor: K.fraco }) + t(470, 186, "casca brilhante + sombra", { ali: "middle", tam: 11, cor: K.fraco }),
+    "Degenerações: o mioma muda de aspecto quando o sangue não acompanha o crescimento.");
+  const F_PONTE = fig(540, 200,
+    `<path d="M40 100 C40 40 230 40 230 100 C230 160 40 160 40 100Z" fill="${K.mio}"/>` + elip(135, 100, 50, 14, K.endo) +
+    circ(350, 110, 46, K.mioma) + `<path d="M228 92 C260 80 290 86 308 96 M228 110 C262 118 290 120 306 116" stroke="${K.art}" stroke-width="3" fill="none"/>` +
+    elip(470, 70, 34, 22, K.ovario) + circ(462, 66, 6, K.foliculo) + circ(478, 74, 5, K.foliculo) +
+    rot(250, 40, 266, 88, "ponte vascular útero → massa", { cor: K.art }) + t(350, 116, "mioma 7", { ali: "middle", neg: true, cor: "#fff" }) + t(470, 110, "ovário separado", { ali: "middle", tam: 12 }) + t(135, 170, "útero", { ali: "middle", tam: 12 }),
+    "Mioma pediculado (tipo 7) × tumor de ovário: procure os vasos que saem do útero e o ovário normal à parte.");
 
-<h3>Aspecto e evolução</h3>
+  C("2026-12-09", "45 min", `
+${lead("O mioma é o tumor mais comum da mulher: até 70% das mulheres terão algum até os 50 anos, e a maioria nunca terá sintomas. O que decide se um mioma causa problema não é só o tamanho — é <b>onde</b> ele está. Por isso existe a classificação FIGO, que você vai aprender a aplicar passo a passo. Também veremos por que os miomas mudam de aspecto (degenerações) e o que cada localização provoca.")}
+
+<h3>1. O que é um mioma</h3>
+<p>Leiomioma (ou mioma) é um tumor <b>benigno</b> formado por células de músculo liso e muito colágeno. Cresce estimulado pelos hormônios ovarianos — <b>estrogênio e também progesterona</b> — por isso:</p>
 <ul>
-<li>Nódulo bem definido, redondo/oval, hipo ou isoecoico, <b>sombras de borda e internas</b>, fluxo circunferencial.</li>
-<li><b>Degenerações</b>: <b>hialina (a mais comum)</b>, cística, <b>vermelha/rubra (gestação, dor aguda)</b>, calcificação (pós-menopausa), lipomatosa (rara).</li>
-<li>Hormônio-dependente (estrogênio <b>e progesterona</b>): cresce no menacme e no 1º trimestre; regride na menopausa.</li>
+<li>aparece e cresce durante a vida reprodutiva (menacme);</li>
+<li>pode crescer no 1º trimestre da gestação;</li>
+<li>tende a <b>regredir na menopausa</b>.</li>
+</ul>
+<p>No ultrassom, o mioma típico é um <b>nódulo bem definido</b>, redondo ou oval, hipo ou isoecoico em relação ao miométrio, com <b>sombras de borda</b> e muitas vezes <b>sombras internas</b>, e vasos ao redor (fluxo circunferencial) — os termos MUSA de ontem.</p>
+
+<h3>2. Classificação FIGO: a pergunta é "onde"</h3>
+<p>A FIGO (Federação Internacional de Ginecologia e Obstetrícia) numera os miomas de <b>0 a 8</b> conforme a relação com duas superfícies do útero: a <b>cavidade</b> (por dentro) e a <b>serosa</b> (por fora).</p>
+${F_FIGO}
+<ul>
+<li><b>Submucosos (0, 1, 2)</b>: projetam-se para dentro da cavidade. O <b>0</b> é pediculado e fica todo dentro; no <b>1</b>, a maior parte está dentro (menos de 50% no músculo); no <b>2</b>, a maior parte está no músculo (50% ou mais intramural).</li>
+<li><b>Intramurais (3, 4)</b>: o <b>3</b> é todo intramural mas <b>encosta</b> no endométrio; o <b>4</b> fica no meio do músculo, sem tocar nem a cavidade nem a serosa.</li>
+<li><b>Subserosos (5, 6, 7)</b>: projetam-se para fora. <b>5</b>: a maior parte ainda é intramural (≥ 50%); <b>6</b>: a maior parte está fora (&lt; 50% intramural); <b>7</b>: pediculado, preso por um "cabo".</li>
+<li><b>8</b>: fora do corpo uterino — <b>cervical</b>, no ligamento largo ou "parasita" (que se soltou e ganhou irrigação de outro órgão).</li>
+<li><b>Híbridos</b>: o mioma que vai da cavidade até a serosa recebe dois números, ligados por hífen. O primeiro descreve a relação com o endométrio; o segundo, com a serosa. Ex.: <b>2–5</b>.</li>
 </ul>
 
-<h3>Clínica × localização</h3>
-<table><tr><th>Tipo</th><th>Repercussão principal</th></tr>
-<tr><td>0–2</td><td><b>sangramento e infertilidade</b> (histeroscopia nos 0–1)</td></tr>
-<tr><td>3–4</td><td>sangramento/infertilidade se grandes ou distorcem a cavidade</td></tr>
-<tr><td>5–7</td><td>compressão (bexiga, reto), dor; tipo 7 pode torcer</td></tr>
-<tr><td>8 (cervical)</td><td>obstrução do canal, distocia</td></tr></table>
-<p><b>Mioma tipo 7 × tumor ovariano sólido</b>: procure a <b>ponte vascular</b> útero–massa e o ovário homolateral separado.</p>
-<div class="box prova"><b class="t">Na prova</b>2022: mioma cervical com componente subseroso = <b>FIGO 8</b>; “categorias 4 e 5 têm relação com infertilidade” (errado); “lipomatosa é a mais frequente” (errado); “progesterona inibe o crescimento” (errado). 2019: FIGO 6 de 4 cm assintomático → <b>controle periódico</b>.</div>
-<p class="ref muted small">Leitura: Munro et al. FIGO, IJGO 2011 e 2018; MUSA 2015.</p>`);
+<h3>3. Classificando passo a passo</h3>
+${F_FLUXO}
+<p>O truque é sempre raciocinar pela <b>fração intramural</b> (quanto do nódulo está dentro do músculo):</p>
+${F_EXFIGO}
+${exemplo("Três casos", "<ol><li>Nódulo de 2 cm com 80% dentro da cavidade e base larga → 20% intramural → <b>tipo 1</b>.</li><li>Nódulo de 4 cm que abaula a serosa, com 60% fora do contorno uterino → 40% intramural → <b>tipo 6</b>.</li><li>Nódulo de 6 cm que deforma a cavidade e também abaula a serosa → <b>híbrido</b> (por exemplo, 2–5).</li></ol>")}
+${pense("Um mioma tem 30% do volume dentro da cavidade. Qual o tipo?", "<b>Tipo 2</b>: 70% está no músculo (≥ 50% intramural).")}
 
-  /* ---------- 10/12 ---------- */
-  C("2026-12-10", "20 min", `
-<h3>Definição</h3>
-<p>Presença de <b>endométrio (glândulas e estroma) no miométrio</b>, com hipertrofia muscular reativa. Clínica: <b>dismenorreia, sangramento aumentado, útero aumentado e doloroso</b>, associação com infertilidade e com endometriose. Regride na menopausa.</p>
+<h3>4. Por que a localização muda tudo</h3>
+<table><tr><th>Tipo</th><th>O que costuma causar</th><th>Por quê</th></tr>
+<tr><td>0–2 (submucosos)</td><td><b>sangramento aumentado e infertilidade</b></td><td>deformam a cavidade e o endométrio sobre eles; atrapalham a implantação. Tipos 0–1 são retirados por <b>histeroscopia</b>.</td></tr>
+<tr><td>3–4 (intramurais)</td><td>sangramento/infertilidade se grandes</td><td>aumentam a cavidade e alteram a contração do músculo</td></tr>
+<tr><td>5–7 (subserosos)</td><td>compressão (bexiga, reto), peso, dor</td><td>crescem para fora; o <b>7</b> pode <b>torcer</b> no pedículo</td></tr>
+<tr><td>8 (cervical)</td><td>obstrução do canal, dificuldade no parto</td><td>ocupam o colo</td></tr></table>
+${exemplo("Na prática", "Mioma subseroso tipo 6 de 4 cm, em mulher assintomática → <b>controle periódico</b> (gabarito de 2019). Mioma tipo 1 de 2 cm em mulher com sangramento e infertilidade → candidato a <b>histeroscopia</b>.")}
 
-<h3>MUSA revisado (Harmsen, UOG 2022)</h3>
-<table><tr><th>Sinais DIRETOS (tecido endometrial visto)</th><th>Sinais INDIRETOS (consequências)</th></tr>
-<tr><td><ul><li><b>Cistos miometriais</b></li><li><b>Ilhas hiperecogênicas</b></li><li><b>Linhas e brotos ecogênicos subendometriais</b></li></ul></td>
-<td><ul><li>Útero globoso</li><li>Espessamento assimétrico das paredes</li><li>Sombra em leque</li><li>Vascularização translesional</li><li>ZJ irregular</li><li>ZJ interrompida</li></ul></td></tr></table>
-<div class="box dica"><b class="t">Para decorar</b><b>3 diretos</b> (cistos, ilhas, linhas/brotos) e <b>6 indiretos</b>. Os diretos são os mais específicos; sinais indiretos isolados (como só o leque) sustentam menos o diagnóstico.</div>
-<div class="fig"><svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="12">
-<path d="M60 75 C60 20 200 10 330 30 C420 45 470 55 470 75 C470 95 420 105 330 120 C200 140 60 130 60 75 Z" fill="#8d96a3"/>
-<path d="M120 75 C150 62 300 60 420 72 C300 86 150 88 120 75 Z" fill="#e9e9e9"/>
-<g stroke="#fff" stroke-width="2"><line x1="200" y1="66" x2="196" y2="50"/><line x1="240" y1="66" x2="242" y2="48"/><line x1="280" y1="84" x2="282" y2="100"/></g>
-<circle cx="320" cy="50" r="5" fill="#111"/><circle cx="170" cy="100" r="4" fill="#111"/>
-<ellipse cx="360" cy="100" rx="9" ry="6" fill="#d6dbe2"/>
-<text x="196" y="40" text-anchor="middle" fill="#0e6b75" font-weight="700">linhas/brotos</text>
-<text x="330" y="22" fill="#0e6b75" font-weight="700">cisto</text>
-<text x="375" y="128" fill="#0e6b75" font-weight="700">ilha hiperecogênica</text>
-<text x="70" y="145" fill="#26323f">parede posterior mais espessa = assimetria (indireto)</text></svg></div>
-
-<h3>Como descrever (além dos sinais)</h3>
+<h3>5. Degenerações: quando o sangue não acompanha</h3>
+<p>Um mioma que cresce depressa pode ficar maior do que sua irrigação consegue nutrir. As células do centro sofrem e o tecido se transforma — é a <b>degeneração</b>. Ela muda o aspecto no ultrassom:</p>
+${F_DEGEN}
 <ul>
-<li><b>Localização</b>: anterior, posterior, fundo, lateral.</li>
-<li><b>Tipo</b>: <b>interna</b> (a partir da ZJ) × <b>externa</b> (a partir da serosa — associada à endometriose profunda posterior).</li>
-<li><b>Padrão</b>: difusa, focal, <b>adenomioma</b> (focal com hipertrofia muscular, mal definido).</li>
-<li>Presença de cistos, número de camadas acometidas, <b>extensão</b> (proporção do miométrio).</li>
+<li><b>Hialina — a mais comum.</b> O tecido é substituído por material hialino; o nódulo fica heterogêneo e menos ecogênico em algumas áreas.</li>
+<li><b>Cística</b> — evolução da hialina: áreas liquefeitas viram espaços anecoicos.</li>
+<li><b>Vermelha (rubra)</b> — infarto hemorrágico, típico da <b>gestação</b> (o mioma cresce rápido com os hormônios). A gestante tem <b>dor aguda localizada sobre o mioma</b>, às vezes febre baixa. Trata-se com analgesia.</li>
+<li><b>Calcificação</b> — miomas antigos, sobretudo na pós-menopausa: borda ou focos brilhantes com sombra densa.</li>
+<li><b>Lipomatosa</b> — rara: área muito ecogênica de gordura.</li>
 </ul>
-<p><b>RM</b>: zona juncional ≥ <b>12 mm</b> = critério clássico (&lt; 8 mm improvável). No 3D, irregularidade e interrupção da ZJ.</p>
-<div class="box cuidado"><b class="t">Não confunda</b>Sliding sign negativo = obliteração do Douglas (endometriose), não adenomiose. Adenomiose típica: útero aumentado <b>de contorno regular</b>; não desloca a cavidade como massa.</div>
-<div class="box prova"><b class="t">Na prova</b>2018: “estrias ecogênicas e cistos miometriais são as características mais associadas” (certa). 2022: contorno uterino geralmente regular (certa); padrão periférico, cistos subserosos e “menopausa não altera” (erradas). 2019: “aumento da ZJ e perda da interface” correlaciona com sangramento.</div>
-<p class="ref muted small">Leitura: Harmsen et al., UOG 2022;60:118-31 (MUSA revisado); Van den Bosch, UOG 2015.</p>`);
+${caixa("cuidado", "Não confunda", "Degeneração não é malignização. Um mioma degenerado pode ficar heterogêneo e com áreas císticas, mas isso, sozinho, não significa sarcoma (aula de 11/12).")}
 
-  /* ---------- 11/12 ---------- */
-  C("2026-12-11", "15 min", `
-<h3>Quando pensar em sarcoma</h3>
-<p>Sarcoma uterino é <b>raro</b>, mas é a preocupação diante de um “mioma diferente”, sobretudo na <b>pós-menopausa</b>.</p>
+<h3>6. Mioma pediculado ou tumor de ovário?</h3>
+<p>O mioma tipo 7 fica ao lado do útero e pode parecer uma massa sólida do ovário. Duas pistas resolvem:</p>
+${F_PONTE}
+<ol><li>O <b>sinal da ponte vascular</b>: ao Doppler, vasos saem do miométrio e entram na massa.</li>
+<li>O <b>ovário do mesmo lado é visto separado e normal</b>.</li></ol>
+${caixa("prova", "Na prova", "2022: mioma cervical com componente subseroso = <b>FIGO 8</b>; “categorias 4 e 5 têm relação com infertilidade” (errado); “a degeneração lipomatosa é a mais frequente” (errado — é a hialina); “a progesterona inibe o crescimento” (errado). 2019: mioma FIGO 6 de 4 cm, assintomático → controle periódico.")}
+${pense("Gestante de 18 semanas com dor intensa sobre um mioma conhecido, que agora está heterogêneo. Qual a hipótese?", "<b>Degeneração vermelha (rubra)</b> — infarto hemorrágico do mioma na gestação. Conduta: analgesia e observação.")}
+${resumo([
+  "Mioma = tumor benigno de músculo liso, dependente de estrogênio e progesterona; regride na menopausa.",
+  "FIGO: 0–2 submucosos; 3–4 intramurais (3 encosta no endométrio); 5–7 subserosos; 8 cervical/parasita/ligamento largo; híbrido = dois números.",
+  "Classifique pela fração intramural: 1 = menos de 50% no músculo; 2 = 50% ou mais.",
+  "Submucosos → sangramento e infertilidade; subserosos → compressão; 7 pode torcer.",
+  "Degeneração hialina é a mais comum; vermelha é a da gestação (dor); calcificação é da pós-menopausa.",
+  "Mioma 7 × massa ovariana: ponte vascular e ovário separado."
+])}
+<p class="ref muted small">Leitura: Munro et al., FIGO, IJGO 2011 e 2018; Van den Bosch et al., MUSA 2015.</p>`);
+
+  /* ======================================================================
+     10/12 — Adenomiose
+     ====================================================================== */
+  const camadas = (x, titulo, extra) => `<g transform="translate(${x} 30)"><rect width="160" height="150" rx="6" fill="${K.mio}"/>` + ret(0, 0, 160, 30, K.endo) + ret(0, 30, 160, 16, "#7d5a54", 'opacity=".5"') +
+    t(80, 18, "endométrio", { ali: "middle", tam: 10 }) + t(80, 42, "zona juncional", { ali: "middle", tam: 9, cor: "#fff" }) + t(80, 140, "miométrio externo", { ali: "middle", tam: 10, cor: K.fraco }) + extra + `</g>` + t(x + 80, 200, titulo, { ali: "middle", neg: true, tam: 12 });
+  const F_OQUE = fig(540, 215,
+    camadas(14, "normal", "") +
+    camadas(190, "adenomiose interna", [[40, 64], [70, 80], [110, 70], [130, 96], [60, 100]].map(([x, y]) => elip(x, y, 9, 6, K.endo, `stroke="${K.mio2}"`)).join("") + `<path d="M40 46 L42 58 M110 46 L108 62" stroke="${K.endo}" stroke-width="5"/>`) +
+    camadas(366, "adenomiose externa", [[60, 96], [90, 88], [120, 100]].map(([x, y]) => elip(x, y, 9, 6, K.endo, `stroke="${K.mio2}"`)).join("") + `<rect x="40" y="112" width="90" height="12" rx="6" fill="#7d5a54"/>` + t(85, 136, "nódulo de endometriose", { ali: "middle", tam: 9, cor: K.alerta })),
+    "Interna: o endométrio invade a partir da zona juncional. Externa: parte da serosa, ligada à endometriose profunda.");
+  const ladrilho = (x, y, nome, inner, tipo) => `<g transform="translate(${x} ${y})"><rect width="160" height="92" rx="6" fill="#000"/>${inner}</g>` + t(x + 80, y + 108, nome, { ali: "middle", tam: 11.5, neg: true, cor: tipo === "d" ? K.verde : K.txt });
+  const FUND = `<rect x="6" y="6" width="148" height="80" rx="4" fill="#5a5a5a"/><path d="M14 46 Q80 30 146 46 Q80 60 14 46Z" fill="#a8a8a8"/>`;
+  const F_SINAIS = fig(540, 390,
+    t(14, 22, "SINAIS DIRETOS (o endométrio ectópico é visto)", { neg: true, cor: K.verde, tam: 12 }) +
+    ladrilho(14, 30, "cistos miometriais", FUND + circ(50, 68, 7, "#050505") + circ(110, 24, 6, "#050505") + circ(122, 70, 5, "#050505"), "d") +
+    ladrilho(190, 30, "ilhas hiperecogênicas", FUND + elip(44, 70, 10, 6, "#dcdcdc") + elip(118, 22, 9, 6, "#dcdcdc"), "d") +
+    ladrilho(366, 30, "linhas e brotos subendom.", FUND + [40, 70, 100, 124].map(x => `<line x1="${x}" y1="40" x2="${x + 3}" y2="22" stroke="#efefef" stroke-width="2.5"/>` + circ(x + 4, 20, 3, "#efefef")).join(""), "d") +
+    t(14, 162, "SINAIS INDIRETOS (consequências)", { neg: true, tam: 12 }) +
+    ladrilho(14, 170, "útero globoso", `<ellipse cx="80" cy="46" rx="62" ry="40" fill="#5a5a5a"/><path d="M30 46 Q80 34 130 46 Q80 58 30 46Z" fill="#a8a8a8"/>`) +
+    ladrilho(190, 170, "paredes assimétricas", `<path d="M10 40 Q80 20 150 40 L150 80 Q80 90 10 80Z" fill="#5a5a5a"/><path d="M14 36 Q80 28 146 36 Q80 44 14 36Z" fill="#a8a8a8"/>`) +
+    ladrilho(366, 170, "sombras em leque", FUND + Array.from({ length: 8 }, (_, k) => `<path d="M${30 + k * 14} 52 L${28 + k * 14} 90 L${33 + k * 14} 90 L${34 + k * 14} 52Z" fill="#000" opacity=".8"/>`).join("")) +
+    ladrilho(14, 280, "vasos translesionais", FUND + [50, 80, 110].map(x => `<line x1="${x}" y1="10" x2="${x + 4}" y2="84" stroke="#e0362c" stroke-width="3"/>`).join("")) +
+    ladrilho(190, 280, "zona juncional irregular", `<rect x="6" y="6" width="148" height="80" rx="4" fill="#5a5a5a"/><path d="M14 46 Q30 22 50 34 Q70 18 90 32 Q110 20 146 46 Q110 70 90 58 Q70 74 50 60 Q30 72 14 46Z" fill="#3a3a3a"/><path d="M22 46 Q80 34 138 46 Q80 58 22 46Z" fill="#a8a8a8"/>`) +
+    ladrilho(366, 280, "zona juncional interrompida", `<rect x="6" y="6" width="148" height="80" rx="4" fill="#5a5a5a"/><path d="M14 46 Q80 22 146 46 Q80 70 14 46Z" fill="#3a3a3a"/><path d="M22 46 Q80 34 138 46 Q80 58 22 46Z" fill="#a8a8a8"/><rect x="74" y="26" width="10" height="12" fill="#5a5a5a"/>`),
+    "MUSA revisado (2022): 3 sinais diretos e 6 indiretos.");
+  const F_PADRAO = fig(540, 180,
+    [[14, "difusa", `<ellipse cx="80" cy="70" rx="66" ry="42" fill="${K.mio2}"/>` + [[50, 60], [80, 86], [110, 58], [96, 76], [64, 82]].map(([x, y]) => circ(x, y, 4, K.endo)).join("")],
+     [190, "focal", `<ellipse cx="80" cy="70" rx="66" ry="42" fill="${K.mio}"/><ellipse cx="54" cy="76" rx="28" ry="22" fill="${K.mio2}"/>` + circ(48, 72, 4, K.endo) + circ(62, 82, 3, K.endo)],
+     [366, "adenomioma", `<ellipse cx="80" cy="70" rx="66" ry="42" fill="${K.mio}"/><ellipse cx="80" cy="70" rx="30" ry="24" fill="${K.mio2}" stroke="${K.mio2}" stroke-dasharray="3 3"/>` + circ(74, 66, 3, K.endo) + circ(88, 76, 3, K.endo)]].map(([x, n, inner]) =>
+      `<g transform="translate(${x} 12)"><rect width="160" height="130" rx="8" fill="${K.fundo}"/>${inner}</g>` + t(x + 80, 166, n, { ali: "middle", neg: true })).join(""),
+    "Difusa (espalhada), focal (uma região) e adenomioma (focal, com aspecto de nódulo mal definido).");
+
+  C("2026-12-10", "45 min", `
+${lead("Adenomiose é uma das causas mais frequentes de cólica menstrual forte e sangramento aumentado — e uma das mais subdiagnosticadas. Ela tem uma lógica simples: <b>o endométrio está onde não deveria, dentro do músculo</b>. Se você entender isso, todos os sinais de ultrassom passam a fazer sentido, em vez de serem uma lista para decorar.")}
+
+<h3>1. O que é adenomiose</h3>
+<p>Normalmente, o endométrio (a "mucosa" que descama na menstruação) fica restrito à superfície da cavidade. Na adenomiose, <b>glândulas e estroma endometriais aparecem no meio do miométrio</b>, e o músculo ao redor reage engrossando (hipertrofia).</p>
+${F_OQUE}
+<p>Esses focos de endométrio respondem aos hormônios: <b>crescem e sangram a cada ciclo dentro do músculo</b>. Daí vêm os sintomas:</p>
+<ul>
+<li><b>Dismenorreia</b> (cólica forte) — sangramento e inflamação presos no músculo, com contrações desorganizadas;</li>
+<li><b>Sangramento menstrual aumentado</b> — útero maior, cavidade maior e contração ineficiente;</li>
+<li><b>Útero aumentado e doloroso</b> ao toque;</li>
+<li>associação com <b>infertilidade</b> e com <b>endometriose</b>.</li>
+</ul>
+<p>Como depende de hormônios, a adenomiose <b>regride na menopausa</b>.</p>
+
+<h3>2. Os sinais de ultrassom (MUSA 2022)</h3>
+<p>O consenso MUSA revisado separa os sinais em dois grupos. Entender a diferença ajuda a julgar a força do diagnóstico:</p>
+${F_SINAIS}
+<h4>Sinais diretos — você "vê" o endométrio fora do lugar</h4>
+<ul>
+<li><b>Cistos miometriais</b>: glândulas dilatadas com líquido ou sangue — pequenas imagens anecoicas (ou com ecos) dentro do músculo.</li>
+<li><b>Ilhas hiperecogênicas</b>: pequenos focos de endométrio, que é mais ecogênico que o músculo.</li>
+<li><b>Linhas e brotos ecogênicos subendometriais</b>: endométrio "escorrendo" para dentro do músculo a partir da base, como raízes.</li>
+</ul>
+<h4>Sinais indiretos — você vê a consequência</h4>
+<ul>
+<li><b>Útero globoso</b> (arredondado) e <b>paredes assimétricas</b>: o músculo engrossou mais de um lado;</li>
+<li><b>Sombras em leque</b>: faixas finas alternadas, pela mistura de músculo hipertrofiado e focos de endométrio;</li>
+<li><b>Vascularização translesional</b>: os vasos atravessam a área (não há cápsula para contornar);</li>
+<li><b>Zona juncional irregular</b> ou <b>interrompida</b>: a fronteira endométrio–músculo foi invadida.</li>
+</ul>
+${caixa("dica", "Para guardar", "<b>3 diretos</b> (cistos, ilhas, linhas/brotos) + <b>6 indiretos</b> (globoso, assimetria, leque, translesional, ZJ irregular, ZJ interrompida). Os diretos são mais específicos; um sinal indireto isolado — só o leque, por exemplo — sustenta pouco o diagnóstico.")}
+${pense("Por que um útero com adenomiose costuma ter contorno regular, enquanto o miomatoso fica lobulado?", "Porque a adenomiose infiltra o músculo de modo difuso e engrossa a parede por igual (útero globoso), sem formar uma 'bola' que abaula a superfície, como faz o mioma.")}
+
+<h3>3. Como descrever no laudo</h3>
+<ul>
+<li><b>Localização</b>: parede anterior, posterior, fundo, laterais.</li>
+<li><b>Interna ou externa</b>: a <b>interna</b> parte da zona juncional (é a clássica); a <b>externa</b> parte da serosa, de fora para dentro, e costuma estar ligada a <b>endometriose profunda posterior</b> (nódulos no Douglas aderidos ao útero).</li>
+<li><b>Padrão</b>: difusa, focal ou <b>adenomioma</b> (forma focal que lembra um nódulo, porém de borda mal definida e sem pseudocápsula).</li>
+<li><b>Presença de cistos</b>, <b>camadas acometidas</b> e <b>extensão</b> (proporção do miométrio envolvida).</li>
+</ul>
+${F_PADRAO}
+${exemplo("Caso", "Mulher de 41 anos, cólica que piora a cada ano e menstruação abundante. Útero globoso, parede posterior de 28 mm e anterior de 15 mm, sombras em leque, pequenos cistos e ilhas hiperecogênicas na parede posterior, zona juncional irregular no 3D, vasos que atravessam a área. <b>Conclusão:</b> adenomiose difusa da parede posterior, com sinais diretos e indiretos.")}
+
+<h3>4. Adenomioma × mioma</h3>
+<p>O adenomioma é a armadilha clássica, porque parece um nódulo. As diferenças são as de anteontem: <b>borda mal definida</b>, ausência de sombras de borda, presença de cistos, e <b>vasos translesionais</b> (no mioma, circunferenciais).</p>
+
+<h3>5. E a ressonância?</h3>
+<p>Na RM, a zona juncional aparece bem. Espessura ≥ <b>12 mm</b> é o critério clássico de adenomiose; &lt; 8 mm torna o diagnóstico improvável. No ultrassom, o <b>3D coronal</b> faz papel parecido, mostrando irregularidade e interrupções da ZJ.</p>
+${caixa("cuidado", "Não confunda", "<b>Sliding sign negativo</b> (o útero não desliza sobre o reto) indica obliteração do Douglas por <b>endometriose</b>, não adenomiose. E adenomiose típica deixa o útero <b>de contorno regular</b>, sem deslocar a cavidade como uma massa.")}
+${caixa("prova", "Na prova", "2018: “estrias ecogênicas e cistos miometriais são as características mais associadas” (certa). 2022: contorno uterino geralmente regular (certa); padrão vascular periférico, cistos subserosos e “a menopausa não altera” (erradas). 2019: aumento da zona juncional e perda da interface correlacionam-se com sangramento.")}
+${pense("Uma paciente tem apenas sombras em leque, sem cistos, ilhas ou alterações da ZJ. O diagnóstico de adenomiose está firme?", "Não. Um sinal indireto isolado é pouco específico. Os sinais diretos (cistos, ilhas, linhas/brotos) é que dão força ao diagnóstico.")}
+${resumo([
+  "Adenomiose = endométrio dentro do miométrio, com hipertrofia do músculo; sangra a cada ciclo.",
+  "Clínica: dismenorreia, sangramento aumentado, útero aumentado e doloroso; regride na menopausa.",
+  "Diretos (3): cistos, ilhas hiperecogênicas, linhas/brotos subendometriais.",
+  "Indiretos (6): globoso, assimetria, leque, translesional, ZJ irregular, ZJ interrompida.",
+  "Interna (a partir da ZJ) × externa (a partir da serosa, com endometriose profunda).",
+  "Adenomioma: focal, mal definido, vasos translesionais — diferente do mioma."
+])}
+<p class="ref muted small">Leitura: Harmsen et al., UOG 2022;60:118-31 (MUSA revisado); Van den Bosch et al., UOG 2015.</p>`);
+
+  /* ======================================================================
+     11/12 — Quando pensar em sarcoma
+     ====================================================================== */
+  const F_MIOxSARC = fig(540, 250,
+    tela(14, 14, 250, 196, A.setor(125, 4, 200, .62) + elip(125, 104, 92, 56, "#5e5e5e") + circ(125, 100, 40, "#4a4a4a", `stroke="#9a9a9a" stroke-width="2"`) +
+      `<path d="M86 104 L80 196 L92 196 L90 106Z M164 104 L170 196 L158 196 L160 106Z" fill="#000" opacity=".8"/>` + circ(116, 92, 4, "#eee") + `<path d="M85 100 a40 40 0 0 1 80 0" stroke="#e0362c" stroke-width="3" fill="none"/>`, "mioma típico") +
+    tela(276, 14, 250, 196, A.setor(125, 4, 200, .62) + elip(125, 104, 92, 56, "#5e5e5e") + `<path d="M70 90 Q90 50 130 60 Q180 54 182 100 Q190 140 140 150 Q90 160 72 128 Q56 110 70 90Z" fill="#555"/>` +
+      `<path d="M100 92 Q114 80 128 96 Q122 112 104 108Z M140 116 q14 -6 18 8 q-10 10 -20 0Z" fill="#111"/>` +
+      [[110, 120], [150, 90], [126, 74], [96, 130]].map(([x, y]) => `<path d="M${x} ${y} q8 -6 4 -14 q-6 -8 2 -14" stroke="#e0362c" stroke-width="3" fill="none"/>`).join(""), "suspeito de sarcoma") +
+    t(139, 228, "borda nítida · sombras · calcificação · vasos em volta", { ali: "middle", tam: 11, cor: K.fraco }) + t(401, 228, "irregular · sem sombras · necrose · vasos centrais", { ali: "middle", tam: 11, cor: K.alerta }),
+    "O que diferencia, no ultrassom, o mioma típico da lesão que levanta suspeita.");
+  const F_CURVA = fig(540, 200,
+    `<line x1="50" y1="160" x2="510" y2="160" stroke="${K.linha}"/><line x1="50" y1="20" x2="50" y2="160" stroke="${K.linha}"/>` + t(512, 176, "idade", { ali: "end", tam: 11, cor: K.fraco }) + t(56, 20, "tamanho", { tam: 11, cor: K.fraco }) +
+    `<line x1="330" y1="20" x2="330" y2="160" stroke="${K.ouro}" stroke-dasharray="5 4"/>` + t(334, 154, "menopausa", { tam: 11, cor: K.ouro, neg: true }) +
+    `<path d="M60 140 C150 120 250 70 330 64 C380 64 430 90 500 120" stroke="${K.verde}" stroke-width="3" fill="none"/>` + t(470, 112, "mioma", { tam: 12, cor: K.verde, neg: true, ali: "end" }) +
+    `<path d="M380 140 C420 120 460 70 500 32" stroke="${K.alerta}" stroke-width="3" fill="none"/>` + t(496, 52, "massa que cresce após a menopausa", { tam: 12, cor: K.alerta, neg: true, ali: "end" }),
+    "Sem hormônio, o mioma tende a encolher. Crescer na pós-menopausa (sem terapia hormonal) é sinal de alerta.");
+  const F_DOPAJ = par(
+    fig(260, 170, tela(10, 10, 240, 130, ret(0, 0, 240, 130, "#2a2a2a") + circ(120, 70, 42, "#555"), "escala alta (±60 cm/s)") + t(130, 160, "parece 'sem fluxo'", { ali: "middle", tam: 12, cor: K.alerta, neg: true })),
+    fig(260, 170, tela(10, 10, 240, 130, ret(0, 0, 240, 130, "#2a2a2a") + circ(120, 70, 42, "#555") + [[100, 50], [140, 60], [116, 90], [130, 76]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="9" ry="5" fill="#e0362c"/>`).join(""), "escala baixa (±5 cm/s)") + t(130, 160, "o fluxo lento aparece", { ali: "middle", tam: 12, cor: K.verde, neg: true }))
+  );
+
+  C("2026-12-11", "35 min", `
+${lead("Quase todo nódulo sólido do útero é mioma. Mas uma pequena fração é <b>sarcoma</b> — um tumor maligno do músculo uterino, agressivo, que pode imitar um mioma. Não dá para operar todo mundo \"por precaução\", nem ignorar sinais de alerta. Hoje você aprende quais achados aumentam a suspeita, quais são mitos e o que fazer.")}
+
+<h3>1. O tamanho do problema</h3>
+<p>O sarcoma uterino é <b>raro</b>: entre mulheres operadas por "mioma", algo da ordem de uma em algumas centenas a uma em mil tem, na verdade, um sarcoma. O mais comum é o <b>leiomiossarcoma</b>. Ele é mais frequente na <b>peri e pós-menopausa</b>, e a suspeita pesa mais quando a lesão é <b>solitária e grande</b>.</p>
+
+<h3>2. Por que o sarcoma parece diferente</h3>
+<p>Cada achado tem uma explicação biológica:</p>
+<ul>
+<li><b>Contorno irregular</b>: o tumor maligno <b>infiltra</b> o tecido ao redor, em vez de empurrá-lo como o mioma.</li>
+<li><b>Sem sombras e sem calcificações</b>: o mioma tem muito colágeno e fibrose, que atenuam o som e calcificam com o tempo; o sarcoma é muito celular, quase sem fibrose.</li>
+<li><b>Áreas císticas irregulares</b>: o tumor cresce mais rápido que sua irrigação e o centro <b>necrosa</b> — a necrose forma espaços de contorno irregular (diferente da degeneração cística regular do mioma).</li>
+<li><b>Vascularização central, irregular e abundante</b> (escore 4): o tumor cria vasos novos e desorganizados no seu interior.</li>
+</ul>
+${F_MIOxSARC}
 <table><tr><th>Favorece mioma</th><th>Favorece sarcoma</th></tr>
-<tr><td>Bem definido, oval</td><td>Grande, solitário, <b>contorno irregular</b></td></tr>
-<tr><td><b>Sombras</b> (borda, internas) e <b>calcificações</b></td><td><b>Sem sombras</b>, sem calcificações</td></tr>
-<tr><td>Degeneração cística regular</td><td>Áreas císticas <b>irregulares</b> (necrose), ecogenicidade heterogênea</td></tr>
-<tr><td>Fluxo circunferencial</td><td>Vascularização <b>central, irregular, abundante</b> (escore 4)</td></tr>
-<tr><td>Estável ou regride na menopausa</td><td><b>Cresce na pós-menopausa</b> sem hormônio</td></tr></table>
-<div class="box cuidado"><b class="t">Mitos</b><b>Crescimento rápido no menacme</b> tem baixo valor preditivo de sarcoma. <b>Hipervascularização isolada</b> não define malignidade (mioma celular é muito vascularizado). <b>IR baixo isolado</b> não diferencia.</div>
+<tr><td>bem definido, oval</td><td>grande, solitário, <b>contorno irregular</b></td></tr>
+<tr><td><b>sombras</b> (borda e internas), calcificações</td><td><b>sem sombras</b>, sem calcificações</td></tr>
+<tr><td>degeneração cística regular</td><td>áreas císticas <b>irregulares</b> (necrose), ecogenicidade heterogênea</td></tr>
+<tr><td>fluxo circunferencial</td><td>vascularização <b>central, irregular e abundante</b></td></tr>
+<tr><td>estável ou diminui na menopausa</td><td><b>cresce na pós-menopausa</b> sem hormônio</td></tr></table>
 
-<h3>Conduta diante da suspeita</h3>
+<h3>3. O sinal mais valioso: o comportamento no tempo</h3>
+${F_CURVA}
+<p>Como o mioma depende de hormônio, ele <b>diminui</b> depois da menopausa. Um nódulo que <b>aparece ou cresce</b> numa mulher na pós-menopausa, sem terapia hormonal, precisa ser investigado.</p>
+
+<h3>4. Três mitos que a prova adora</h3>
 <ul>
-<li>Avaliação especializada e <b>RM</b> quando a ultrassonografia é inconclusiva.</li>
-<li><b>Evitar morcelamento</b> se houver suspeita (risco de disseminação).</li>
-<li>Diagnóstico final é <b>histológico</b> (inclui variantes como leiomioma celular e STUMP, que se sobrepõem na imagem).</li>
+<li><b>"Crescimento rápido no menacme indica sarcoma"</b> — falso como regra. Miomas podem crescer depressa (gestação, por exemplo); o valor preditivo desse dado isolado é baixo.</li>
+<li><b>"Hipervascularização indica malignidade"</b> — falso isoladamente. O <b>leiomioma celular</b>, benigno, é muito vascularizado. Importa o <b>padrão</b> (central e caótico), não só a quantidade.</li>
+<li><b>"Índice de resistência baixo diferencia"</b> — falso. Os índices se sobrepõem muito; não use IR para decidir.</li>
 </ul>
+${caixa("cuidado", "Atenção", "Existe uma zona cinzenta: leiomioma celular e o <b>STUMP</b> (tumor de músculo liso de potencial maligno incerto) se sobrepõem na imagem. O diagnóstico final é sempre <b>histológico</b>.")}
 
-<h3>Doppler das lesões miometriais</h3>
-<p>Configurar para fluxo lento (PRF 0,3–0,9 kHz, filtro 30–50 Hz, ganho até o ruído, caixa pequena). Descrever <b>padrão</b> (circunferencial × translesional × central caótico) e <b>escore de cor</b>; o padrão ajuda mais que os índices.</p>
-<div class="box prova"><b class="t">Na prova (2022)</b>“A hipervascularização é indicativo de degeneração maligna no menacme e perimenopausa” — errado.</div>
-<p class="ref muted small">Leitura: Ludovisi et al., UOG 2019 (MYLUNAR — características ultrassonográficas do sarcoma uterino); MUSA 2015.</p>`);
+<h3>5. Ajustar o Doppler para fluxo lento</h3>
+<p>Para julgar a vascularização de lesões uterinas, o aparelho precisa enxergar fluxos lentos: <b>escala/PRF baixa</b> (≈ 0,3–0,9 kHz), <b>filtro de parede baixo</b> (30–50 Hz), <b>ganho</b> até logo abaixo do ruído e caixa de cor pequena. Com escala alta, os vasos lentos simplesmente não aparecem.</p>
+${F_DOPAJ}
+<p>Descreva o <b>padrão</b> (circunferencial, translesional, central caótico) e o <b>escore de cor</b>. O padrão ajuda mais que qualquer índice.</p>
 
-  /* ---------- 12/12 ---------- */
-  C("2026-12-12", "20 min", `
-<h3>Lesões benignas do colo</h3>
-<table><tr><th>Lesão</th><th>Aspecto</th><th>Conduta</th></tr>
-<tr><td><b>Cisto de Naboth</b></td><td>anecoico, parede fina, avascular, no estroma</td><td>nenhuma</td></tr>
-<tr><td><b>Pólipo endocervical</b></td><td>ecogênico no canal, <b>pedículo vascular</b></td><td>exérese (especular/histeroscopia)</td></tr>
-<tr><td><b>Mioma cervical</b></td><td>nódulo com sombras</td><td>FIGO 8; pode obstruir canal/parto</td></tr></table>
-<p><b>Adenocarcinoma de desvio mínimo</b> (adenoma maligno): suspeitar com <b>múltiplos cistos profundos</b> + componente sólido vascularizado + corrimento aquoso.</p>
-<p><b>Hematometra</b>: cavidade distendida por conteúdo ecogênico fino por estenose (pós-conização, câncer). Na adolescente: <b>hematocolpos</b> (hímen imperfurado, septo vaginal).</p>
+<h3>6. O que fazer diante da suspeita</h3>
+<ol>
+<li>Descrever os achados com os termos MUSA e deixar clara a suspeita no laudo.</li>
+<li>Encaminhar para avaliação especializada; <b>RM</b> quando o ultrassom é inconclusivo.</li>
+<li><b>Evitar morcelamento não confinado</b> na cirurgia: fragmentar dentro do abdome um sarcoma oculto pode espalhá-lo pela cavidade.</li>
+</ol>
+${exemplo("Caso", "Mulher de 58 anos, sem terapia hormonal. Mioma conhecido de 3 cm que agora mede 7 cm, heterogêneo, com áreas anecoicas irregulares, sem sombras e com vasos centrais abundantes. Conclusão: lesão com características suspeitas de sarcoma — RM e avaliação oncológica; se operar, sem morcelamento.")}
+${caixa("prova", "Na prova (2022)", "“A hipervascularização é indicativo de degeneração maligna no menacme e perimenopausa” — <b>errado</b>.")}
+${pense("Por que o mioma tem sombras e o sarcoma, em geral, não?", "Porque o mioma tem muito colágeno/fibrose e calcificações, que atenuam o som; o sarcoma é um tecido muito celular, sem esse componente fibroso.")}
+${pense("Um mioma muito vascularizado numa mulher de 35 anos, de borda nítida e com sombras. Isso basta para suspeitar de sarcoma?", "Não. Hipervascularização isolada não define malignidade (o leiomioma celular é muito vascularizado). Borda nítida e sombras favorecem mioma.")}
+${resumo([
+  "Sarcoma é raro, mais comum na peri/pós-menopausa, em lesão grande e solitária.",
+  "Suspeita: contorno irregular, sem sombras/calcificações, necrose (cistos irregulares), vasos centrais caóticos, crescimento após a menopausa.",
+  "Mitos: crescimento rápido no menacme, hipervascularização isolada e IR baixo não definem malignidade.",
+  "Doppler para fluxo lento: escala e filtro baixos.",
+  "Suspeita → RM/avaliação especializada; evitar morcelamento. Diagnóstico final é histológico."
+])}
+<p class="ref muted small">Leitura: Ludovisi et al., UOG 2019;54:676-87 (MYLUNAR); Van den Bosch et al., MUSA 2015.</p>`);
 
-<h3>Câncer de colo e ultrassom</h3>
+  /* ======================================================================
+     12/12 — Colo uterino: lesões benignas, câncer e nicho de cesárea
+     ====================================================================== */
+  const F_COLO = fig(540, 210,
+    `<path d="M40 105 C40 60 120 50 230 52 L300 60 L470 70 C500 72 510 90 510 105 C510 120 500 138 470 140 L300 150 L230 158 C120 160 40 150 40 105Z" fill="${K.colo}"/>` +
+    `<path d="M300 60 L470 70 C500 72 510 90 510 105 C510 120 500 138 470 140 L300 150Z" fill="${K.mio}"/>` +
+    `<line x1="40" y1="105" x2="300" y2="105" stroke="${K.endoL}" stroke-width="5"/>` + `<path d="M300 105 Q400 92 470 105 Q400 118 300 105Z" fill="${K.endo}"/>` +
+    [[110, 80], [160, 128], [210, 76], [250, 132], [140, 92]].map(([x, y], i) => i < 3 ? `<path d="M${x} 104 L${x + 6} ${y}" stroke="${K.endoL}" stroke-width="2"/>` : circ(x, y, 8, K.agua, `stroke="#8fc3e3"`)).join("") +
+    rot(30, 30, 46, 104, "orifício externo") + rot(250, 30, 296, 104, "orifício interno") + rot(130, 190, 160, 112, "canal endocervical") + rot(300, 190, 250, 132, "cisto de Naboth") + rot(360, 30, 210, 80, "glândula") + t(420, 168, "corpo uterino", { tam: 12, cor: K.fraco }),
+    "Colo em corte sagital: canal, glândulas do estroma e o cisto de Naboth (glândula obstruída).");
+  const F_BENIGNAS = fig(540, 210,
+    tela(12, 14, 164, 160, ret(0, 0, 164, 160, "#2a2a2a") + `<path d="M10 70 Q82 50 154 70 L154 110 Q82 130 10 110Z" fill="#6f6f6f"/><line x1="10" y1="90" x2="154" y2="90" stroke="#cfcfcf" stroke-width="2"/>` + circ(50, 76, 8, "#050505") + circ(104, 104, 10, "#050505") + circ(130, 74, 6, "#050505"), "Naboth") +
+    tela(188, 14, 164, 160, ret(0, 0, 164, 160, "#2a2a2a") + `<path d="M10 70 Q82 50 154 70 L154 110 Q82 130 10 110Z" fill="#6f6f6f"/>` + `<path d="M10 90 L60 90" stroke="#cfcfcf" stroke-width="2"/>` + elip(84, 90, 26, 10, "#cfcfcf") + `<line x1="108" y1="90" x2="124" y2="90" stroke="#e0362c" stroke-width="3"/>` + `<line x1="124" y1="90" x2="154" y2="90" stroke="#cfcfcf" stroke-width="2"/>`, "pólipo endocervical") +
+    tela(364, 14, 164, 160, ret(0, 0, 164, 160, "#2a2a2a") + `<path d="M10 64 Q82 44 154 64 L154 120 Q82 136 10 120Z" fill="#6f6f6f"/>` + circ(90, 96, 30, "#4a4a4a") + `<path d="M62 100 L58 160 L70 160 L68 102Z M118 100 L122 160 L110 160 L112 102Z" fill="#000" opacity=".8"/>` + `<path d="M10 70 Q40 72 58 80" stroke="#cfcfcf" stroke-width="2" fill="none"/>`, "mioma cervical (FIGO 8)") +
+    t(94, 194, "anecoico, sem fluxo → nada", { ali: "middle", tam: 11, cor: K.fraco }) + t(270, 194, "ecogênico, com pedículo vascular", { ali: "middle", tam: 11, cor: K.fraco }) + t(446, 194, "nódulo com sombras", { ali: "middle", tam: 11, cor: K.fraco }),
+    "As três lesões benignas mais comuns do colo.");
+  const estagio = (x, nome, desc, inner) => `<g transform="translate(${x + 12} 18) scale(.82)"><path d="M10 40 L50 20 L110 20 L150 40" stroke="${K.linha}" stroke-width="2" fill="none"/>` +
+    `<path d="M40 30 Q80 14 120 30 L120 130 Q80 146 40 130Z" fill="${K.colo}"/>` + `<path d="M45 150 L115 150 L110 190 L50 190Z" fill="${K.endo}"/>` + t(80, 186, "vagina", { ali: "middle", tam: 9, cor: K.fraco }) +
+    elip(10, 80, 12, 30, "#f0e6d0") + elip(150, 80, 12, 30, "#f0e6d0") + inner + `</g>` + t(x + 78, 196, nome, { ali: "middle", neg: true }) + t(x + 78, 214, desc, { ali: "middle", tam: 11, cor: K.fraco });
+  const TUM = (rx, ry, dx = 0) => elip(80 + dx, 90, rx, ry, K.alerta, 'opacity=".75"');
+  const F_ESTAGIOS = fig(540, 226,
+    estagio(0, "IB", "só no colo", TUM(26, 30)) +
+    estagio(134, "IIA", "vagina (2/3 sup.)", TUM(26, 34) + `<path d="M60 130 L56 160 L80 160Z" fill="${K.alerta}" opacity=".75"/>`) +
+    estagio(268, "IIB", "paramétrio", TUM(30, 32) + `<path d="M50 90 Q20 80 4 84 L6 100 Q24 104 50 104Z" fill="${K.alerta}" opacity=".75"/>`) +
+    estagio(402, "IIIB", "parede / hidronefrose", TUM(32, 34) + `<path d="M50 84 L-10 70 L-10 110 L50 104Z" fill="${K.alerta}" opacity=".75"/>` + circ(-6, 40, 12, K.agua, `stroke="${K.vei}"`)),
+    "Estadiamento FIGO 2018 do câncer de colo (simplificado). Hidronefrose = IIIB.");
+  const F_PARAM = par(
+    fig(260, 170, tela(10, 10, 240, 130, ret(0, 0, 240, 130, "#2a2a2a") + elip(120, 65, 74, 46, "#5a5a5a", `stroke="#d8d8d8" stroke-width="4"`) + elip(120, 65, 34, 26, "#3a3a3a"), "halo íntegro") + t(130, 162, "tumor restrito ao estroma", { ali: "middle", tam: 12 })),
+    fig(260, 170, tela(10, 10, 240, 130, ret(0, 0, 240, 130, "#2a2a2a") + elip(120, 65, 74, 46, "#5a5a5a", `stroke="#d8d8d8" stroke-width="4"`) + `<path d="M100 44 Q170 30 226 46 Q234 70 210 90 Q160 96 100 86Z" fill="#3a3a3a"/>`, "halo rompido") + t(130, 162, "invasão do paramétrio (IIB)", { ali: "middle", tam: 12, cor: K.alerta, neg: true }))
+  );
+  const F_NICHO = fig(540, 220, utero(150, 110, 1) +
+    `<path d="M200 66 L222 98 L246 66Z" fill="#111"/>` + cota(200, 56, 246, 56, "") + t(204, 46, "largura", { tam: 11, cor: K.verde, neg: true }) +
+    cota(262, 66, 262, 98, "") + t(268, 86, "profundidade (≥ 2 mm = nicho)", { tam: 11, cor: K.verde, neg: true }) +
+    cota(222, 100, 222, 116, "") + t(140, 140, "miométrio residual", { tam: 11, cor: K.alerta, neg: true }) + `<line x1="200" y1="136" x2="220" y2="110" stroke="${K.alerta}"/>` +
+    t(20, 24, "Nicho (istmocele) no local da histerotomia — corte sagital", { neg: true, tam: 12 }),
+    "Medidas do nicho: profundidade, largura, comprimento (no transversal) e miométrio residual.");
+
+  C("2026-12-12", "45 min", `
+${lead("O colo uterino é pequeno, mas concentra temas de prova muito diferentes: cistos que não precisam de nada, pólipos, miomas cervicais, o câncer de colo (onde o ultrassom tem papel crescente no estadiamento) e o nicho de cesárea, cada vez mais comum. Vamos por partes, sempre entendendo o porquê de cada imagem.")}
+
+<h3>1. Anatomia do colo para o ultrassom</h3>
+${F_COLO}
+<p>O colo tem um <b>canal endocervical</b> (linha ecogênica central) que liga o orifício interno (junto ao corpo) ao externo (na vagina). Em volta, o <b>estroma</b> fibromuscular, cheio de <b>glândulas</b> que produzem muco.</p>
+
+<h3>2. Lesões benignas</h3>
+${F_BENIGNAS}
+<h4>Cisto de Naboth</h4>
+<p>Quando o epitélio da superfície cobre a saída de uma glândula (processo normal, chamado metaplasia), o muco fica preso e a glândula vira um cisto. Resultado: <b>imagem anecoica, de parede fina, sem fluxo, no estroma</b>. É extremamente comum e <b>não precisa de conduta</b>.</p>
+<h4>Pólipo endocervical</h4>
+<p>Crescimento benigno da mucosa do canal. Aparece como lesão <b>ecogênica dentro do canal</b>; ao Doppler, um <b>vaso único no pedículo</b> confirma que é tecido preso à parede (e não muco ou coágulo). Pode causar sangramento após relação. Conduta: retirada (pinça no exame especular ou histeroscopia).</p>
+<h4>Mioma cervical</h4>
+<p>Nódulo com as características de mioma (sombras, borda nítida), mas no colo: é <b>FIGO 8</b>. Pode obstruir o canal e atrapalhar o parto.</p>
+<h4>Quando os cistos preocupam</h4>
+<p>O <b>adenocarcinoma de desvio mínimo</b> ("adenoma maligno") é raro e imita cistos de Naboth. Suspeite se houver <b>muitos cistos profundos</b>, <b>componente sólido vascularizado</b> e <b>corrimento aquoso abundante</b>.</p>
+<h4>Hematometra e hematocolpo</h4>
+<p>Se o canal se fecha (estenose após conização ou radioterapia, ou tumor), o sangue menstrual fica preso e distende a cavidade: <b>hematometra</b> (conteúdo com ecos finos). Na adolescente com amenorreia primária e dor cíclica, o bloqueio costuma ser mais baixo (hímen imperfurado, septo vaginal) e quem distende é a vagina: <b>hematocolpo</b>.</p>
+
+<h3>3. Câncer de colo: o que o ultrassom acrescenta</h3>
+<p>O diagnóstico do câncer de colo é feito pela biópsia. O ultrassom transvaginal, <b>em mãos treinadas</b>, ajuda no <b>estadiamento local</b> com acurácia semelhante à RM: mede o tumor, avalia paramétrios, vagina, bexiga e reto.</p>
 <ul>
-<li>Massa sólida hipo/isoecoica, mal delimitada, <b>vascularização abundante e irregular</b>.</li>
-<li><b>TV em mãos treinadas</b>: boa para tamanho tumoral, paramétrios, vagina, bexiga e reto (acurácia semelhante à RM para o local).</li>
-<li><b>Invasão parametrial</b>: tumor rompe o contorno/anel hiperecogênico do estroma e se estende ao tecido paracervical.</li>
-<li><b>Ponto fraco</b>: linfonodos.</li>
-<li>Rins (via abdominal): <b>hidronefrose = IIIB</b>.</li>
+<li>Aspecto: massa sólida <b>hipo ou isoecoica</b>, mal delimitada, com <b>vascularização abundante e irregular</b> (o Doppler ajuda a ver o limite do tumor).</li>
+<li><b>Invasão parametrial</b>: normalmente o estroma cervical é contornado por um anel/halo ecogênico. Quando o tumor <b>rompe esse halo</b> e avança no tecido ao lado do colo, há invasão do paramétrio (estádio IIB).</li>
+<li><b>Ponto fraco</b>: linfonodos (avaliados melhor por RM/PET).</li>
+<li>Sempre olhar os <b>rins</b> pela via abdominal: <b>hidronefrose = IIIB</b> (o tumor comprimiu o ureter).</li>
 </ul>
+${F_PARAM}
+${F_ESTAGIOS}
 <table><tr><th>FIGO 2018 (resumo)</th><th></th></tr>
-<tr><td>IB1 / IB2 / IB3</td><td>restrito ao colo: ≤ 2 cm / 2–4 cm / &gt; 4 cm</td></tr>
+<tr><td>IB1 / IB2 / IB3</td><td>restrito ao colo: ≤ 2 cm / &gt; 2 a 4 cm / &gt; 4 cm</td></tr>
 <tr><td>IIA / IIB</td><td>2/3 superiores da vagina / paramétrio</td></tr>
 <tr><td>IIIA / IIIB</td><td>1/3 inferior da vagina / parede pélvica ou hidronefrose</td></tr>
-<tr><td>IIIC1 / IIIC2</td><td>linfonodos pélvicos / para-aórticos (imagem ou patologia)</td></tr>
+<tr><td>IIIC1 / IIIC2</td><td>linfonodos pélvicos / para-aórticos</td></tr>
 <tr><td>IVA / IVB</td><td>bexiga ou reto / metástase a distância</td></tr></table>
-<div class="box prova"><b class="t">Na prova (2022)</b>Câncer de colo: a correta envolvia invasão parametrial (perda do halo ecogênico). Erradas: “útil só acima do estágio 2”, “Doppler acrescenta pouco”, “alta acurácia para linfonodos”, “reto é de difícil avaliação”.</div>
+${exemplo("Caso", "Mulher de 48 anos com sinusorragia; biópsia: carcinoma escamoso. TV: massa de 3,5 cm no colo, halo ecogênico preservado, vagina e paramétrios livres; rins sem hidronefrose. Estádio provável: <b>IB2</b> (restrito ao colo, &gt; 2 e ≤ 4 cm).")}
+${caixa("prova", "Na prova (2022)", "A correta envolvia invasão parametrial (perda do halo ecogênico). Erradas: “útil só acima do estágio 2”, “o Doppler acrescenta pouco”, “alta acurácia para linfonodos”, “o reto é de difícil avaliação”.")}
 
-<h3>Nicho (istmocele) da cesárea</h3>
-<div class="fig"><svg viewBox="0 0 520 120" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="12">
-<path d="M20 60 C20 20 200 10 330 25 C430 35 500 45 500 60 C500 75 430 85 330 95 C200 110 20 100 20 60 Z" fill="#8d96a3"/>
-<path d="M60 60 C120 50 300 48 460 58 C300 70 120 70 60 60 Z" fill="#e9e9e9"/>
-<path d="M150 33 L165 55 L180 33 Z" fill="#111"/>
-<line x1="165" y1="20" x2="165" y2="33" stroke="#b3261e" stroke-width="2"/><text x="172" y="22" fill="#b3261e">miométrio residual</text>
-<text x="190" y="50" fill="#0e6b75">profundidade ≥ 2 mm = nicho</text></svg></div>
-<p>Delphi europeu (Jordans, UOG 2019): <b>indentação ≥ 2 mm</b> na cicatriz. Medir <b>profundidade, comprimento, largura e miométrio residual</b> (sagital + transversal); soro ou gel (histerossonografia) delimita melhor.</p>
-<p class="ref muted small">Leitura: Fischerova et al. (ultrassom no câncer de colo); FIGO 2018 — Bhatla et al.; Jordans et al., UOG 2019.</p>`);
+<h3>4. Nicho de cesárea (istmocele)</h3>
+<p>Na cesárea, o útero é aberto no segmento inferior (istmo). Se a cicatrização é incompleta, fica uma <b>falha</b> — uma reentrância na parede anterior que se comunica com a cavidade: o <b>nicho</b>. Sangue menstrual se acumula ali e sai aos poucos depois da menstruação.</p>
+${F_NICHO}
+<ul>
+<li><b>Definição</b> (Delphi europeu, Jordans UOG 2019): <b>indentação de pelo menos 2 mm</b> no local da cicatriz.</li>
+<li><b>Medir</b>: profundidade, largura e comprimento, e o <b>miométrio residual</b> (espessura que sobra sobre o nicho), nos cortes sagital e transversal. Soro ou gel na cavidade (histerossonografia) delimita melhor.</li>
+<li><b>Por que importa</b>: causa sangramento escuro após a menstruação, dor, infertilidade; e, numa próxima gestação, aumenta o risco de <b>gestação na cicatriz</b> e de ruptura.</li>
+</ul>
+${pense("Imagem anecoica de 6 mm, parede fina, sem fluxo, no estroma do colo, em mulher assintomática. Conduta?", "Nenhuma: cisto de Naboth.")}
+${pense("Câncer de colo com hidronefrose à direita e tumor restrito ao colo. Qual o estádio?", "<b>IIIB</b> — a hidronefrose, por si só, coloca o tumor em IIIB.")}
+${resumo([
+  "Naboth: glândula obstruída, anecoica, sem fluxo → nada.",
+  "Pólipo endocervical: ecogênico no canal, pedículo vascular → retirar.",
+  "Mioma cervical = FIGO 8. Muitos cistos profundos + sólido vascular + corrimento aquoso → pensar em adenocarcinoma de desvio mínimo.",
+  "Câncer de colo: TV boa para tamanho, paramétrio, vagina, bexiga e reto; ruim para linfonodos; hidronefrose = IIIB.",
+  "Invasão parametrial = halo ecogênico do estroma rompido (IIB).",
+  "Nicho: indentação ≥ 2 mm na cicatriz; medir profundidade, largura, comprimento e miométrio residual."
+])}
+<p class="ref muted small">Leitura: Fischerova et al. (ultrassom no câncer de colo); Bhatla et al., FIGO 2018; Jordans et al., UOG 2019;53:107-15.</p>`);
 
-  /* ---------- 13/12 ---------- */
-  C("2026-12-13", "15 min", `
-<h3>Mapa de revisão da semana</h3>
-<table><tr><th>Tema</th><th>Frase para guardar</th></tr>
-<tr><td>Técnica</td><td>TA bexiga cheia; TV bexiga vazia; 3D coronal = cavidade + fundo</td></tr>
-<tr><td>Volume</td><td>C × L × AP × 0,523</td></tr>
-<tr><td>Corpo/colo</td><td>pré-púbere 1:1; adulta 2–3:1</td></tr>
-<tr><td>Vasos</td><td>uterina → arqueadas → radiais → espiraladas; uterina cruza sobre o ureter</td></tr>
-<tr><td>MUSA</td><td>mioma bem definido, sombras, vasos em volta; adenomiose mal definida, leque, vasos atravessando</td></tr>
-<tr><td>FIGO</td><td>0–2 submucosos; 3–4 intramurais; 5–7 subserosos; 8 cervical/outros; 2–5 híbrido</td></tr>
-<tr><td>Degeneração</td><td>hialina = mais comum; vermelha = gestação</td></tr>
-<tr><td>Adenomiose</td><td>3 diretos (cistos, ilhas, linhas/brotos) + 6 indiretos; interna × externa</td></tr>
-<tr><td>Sarcoma</td><td>grande, irregular, sem sombras, necrose, vasos centrais, cresce na pós-menopausa</td></tr>
-<tr><td>Colo</td><td>Naboth = nada; pólipo = pedículo; hidronefrose = IIIB; nicho ≥ 2 mm</td></tr></table>
+  /* ======================================================================
+     13/12 — Mapa da semana
+     ====================================================================== */
+  const F_MAPA = fig(540, 250,
+    `<path d="M110 60 C110 20 420 20 420 60 L410 170 C400 220 330 226 300 226 L300 246 L230 246 L230 226 C200 226 130 220 120 170Z" fill="${K.mio}"/>` +
+    `<path d="M190 70 L340 70 L285 186 L245 186Z" fill="${K.endo}" stroke="${K.mio2}"/>` +
+    circ(380, 100, 26, K.mioma, `stroke="#fff" stroke-width="2"`) + t(380, 104, "mioma", { ali: "middle", tam: 10, cor: "#fff", neg: true }) +
+    `<ellipse cx="160" cy="120" rx="30" ry="40" fill="${K.mio2}"/>` + circ(154, 110, 4, K.endo) + circ(166, 134, 3, K.endo) +
+    elip(265, 110, 14, 9, "#fff", `stroke="${K.mio2}"`) + `<line x1="265" y1="119" x2="265" y2="130" stroke="${K.art}" stroke-width="2"/>` +
+    `<path d="M236 196 L246 210 L256 196Z" fill="#111"/>` + circ(282, 236, 6, K.agua, `stroke="#8fc3e3"`) +
+    rot(40, 40, 140, 104, "adenomiose (mal definida)") + rot(440, 50, 398, 86, "mioma") + rot(440, 150, 274, 112, "pólipo") + rot(40, 214, 246, 202, "nicho de cesárea") + rot(440, 236, 286, 236, "Naboth"),
+    "Onde cada lesão da semana aparece no útero.");
+
+  C("2026-12-13", "30 min", `
+${lead("Hoje é dia de consolidar. Primeiro, um mapa visual de onde fica cada lesão; depois, as frases-chave; em seguida, um caso integrado resolvido passo a passo; por fim, perguntas de autoavaliação. Faça as questões do dia e as revisões pendentes.")}
+${F_MAPA}
+
+<h3>Frases para guardar</h3>
+<table><tr><th>Tema</th><th>Frase</th></tr>
+<tr><td>Técnica</td><td>TA com bexiga cheia (janela); TV com bexiga vazia (resolução); 3D coronal = cavidade + fundo</td></tr>
+<tr><td>Medidas</td><td>volume = C × L × AP × 0,523; corpo/colo 1:1 antes da puberdade, 2–3:1 depois</td></tr>
+<tr><td>Vasos</td><td>uterina cruza por cima do ureter; arqueadas → radiais → espiraladas</td></tr>
+<tr><td>MUSA</td><td>mioma: bem definido, sombras de borda, vasos em volta; adenomiose: mal definida, leque, vasos atravessando</td></tr>
+<tr><td>FIGO</td><td>0–2 submucosos; 3–4 intramurais; 5–7 subserosos; 8 cervical/outros; híbrido = dois números</td></tr>
+<tr><td>Degeneração</td><td>hialina = mais comum; vermelha = gestação (dor)</td></tr>
+<tr><td>Adenomiose</td><td>3 diretos + 6 indiretos; interna × externa</td></tr>
+<tr><td>Sarcoma</td><td>irregular, sem sombras, necrose, vasos centrais, cresce após a menopausa</td></tr>
+<tr><td>Colo</td><td>Naboth = nada; pólipo = pedículo; hidronefrose = IIIB; halo rompido = paramétrio</td></tr>
+<tr><td>Nicho</td><td>indentação ≥ 2 mm; medir miométrio residual</td></tr></table>
+
+<h3>Caso integrado, passo a passo</h3>
+${exemplo("Mulher de 39 anos, menstruação abundante, cólica forte e dificuldade para engravidar", `
+<ol>
+<li><b>Técnica</b>: começa pela via abdominal (útero aumentado) e completa com a transvaginal.</li>
+<li><b>Útero</b>: 10,5 × 7,0 × 7,8 cm → volume ≈ 10,5 × 7 × 7,8 × 0,523 ≈ <b>300 cm³</b>. Paredes assimétricas (posterior mais espessa).</li>
+<li><b>Lesão 1</b>: nódulo bem definido de 2,5 cm, com 60% dentro da cavidade, sombras de borda, vasos circunferenciais → mioma submucoso, <b>FIGO 1</b> (40% intramural) — explica o sangramento e a infertilidade; candidato à histeroscopia.</li>
+<li><b>Parede posterior</b>: mal definida, com sombras em leque, pequenos cistos e ilhas hiperecogênicas; vasos translesionais; ZJ irregular → <b>adenomiose</b> (sinais diretos e indiretos) — explica a cólica.</li>
+<li><b>Colo</b>: dois cistos anecoicos de 5 mm → Naboth, sem conduta.</li>
+</ol>`)}
+
+<h3>Autoavaliação</h3>
+${pense("Qual a diferença entre versão e flexão?", "Versão: ângulo entre colo e vagina. Flexão: ângulo entre corpo e colo.")}
+${pense("Mioma com 40% fora do contorno uterino e 60% no músculo. Qual o tipo FIGO?", "<b>Tipo 5</b> (subseroso com ≥ 50% intramural).")}
+${pense("Cite os 3 sinais diretos de adenomiose.", "Cistos miometriais, ilhas hiperecogênicas, linhas e brotos ecogênicos subendometriais.")}
+${pense("Hipervascularização num nódulo uterino é sinal de malignidade?", "Não isoladamente. Importa o padrão (central e caótico) junto com os outros achados.")}
+${pense("O que define um nicho de cesárea?", "Indentação de pelo menos 2 mm no local da cicatriz (Delphi 2019).")}
 
 <h3>Roteiro para a prova prática (útero)</h3>
 <ol>
-<li>Sagital: medir comprimento e AP; endométrio à parte.</li>
+<li>Sagital: comprimento e AP; endométrio à parte.</li>
 <li>Transversal: largura; varrer de corno a corno.</li>
-<li>Descrever miométrio pelo MUSA (paredes, lesões, ZJ, vasos com escore de cor).</li>
+<li>Miométrio pelo MUSA: paredes, lesões, zona juncional, vasos com escore de cor.</li>
 <li>Mioma: número, tamanho, localização, <b>FIGO</b>, relação com a cavidade.</li>
-<li>Colo: lesões, canal, Naboth.</li>
+<li>Colo: lesões, canal, Naboth; cicatriz de cesárea (nicho).</li>
 </ol>
-<div class="box dica"><b class="t">Hoje</b>Questões mistas + revisões. Na semana 3 entra o endométrio (IETA) — a ponte com os miomas submucosos e os pólipos.</div>`);
+${caixa("dica", "Próxima semana", "Entra o endométrio (IETA): ele fecha a ponte com os miomas submucosos e os pólipos que vimos aqui.")}`);
 })();
+

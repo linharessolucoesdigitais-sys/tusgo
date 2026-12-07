@@ -130,6 +130,13 @@
   .estudo .box.dica{ background:var(--ok-soft); border-color:var(--ok); } .estudo .box.conta{ background:var(--pri-soft); border-color:var(--pri); }
   .estudo .box b.t{ display:block; font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; margin-bottom:3px; }
   .estudo .fig{ text-align:center; margin:8px 0 12px; } .estudo .fig svg{ max-width:560px; width:100%; height:auto; }
+  .estudo .lead{ font-size:16.5px; color:var(--ink); background:var(--pri-soft); border-radius:10px; padding:12px 16px; margin:4px 0 14px; }
+  .estudo .box.exemplo{ background:#eef4fb; border-color:#1f5fae; } .estudo .box.resumo{ background:#fbf6e7; border-color:var(--ouro); } .estudo .box.resumo ul{ margin:4px 0 0; }
+  .estudo details.pense{ background:#fff; border:1px dashed var(--pri); border-radius:8px; padding:9px 13px; margin:10px 0 12px; }
+  .estudo details.pense summary{ cursor:pointer; color:var(--verde); } .estudo details.pense[open] summary{ margin-bottom:6px; } .estudo details.pense div{ color:var(--ink); }
+  .estudo .fig2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; } .estudo .fig2 .fig{ margin:4px 0 8px; }
+  @media (max-width:640px){ .estudo .fig2{ grid-template-columns:1fr; } .estudo table{ display:block; overflow-x:auto; font-size:13px; } .estudo th,.estudo td{ padding:6px 5px; } }
+  .estudo h4{ font-size:15.5px; margin:14px 0 4px; color:var(--verde2); }
   .estudo .cap{ font-size:12.5px; color:var(--muted); text-align:center; }
   .estudo .ref{ margin-top:16px; }
   .modal{ position:fixed; inset:0; z-index:20; background:rgba(20,28,36,.55); display:flex; justify-content:center; align-items:flex-start; padding:18px; overflow:auto; }
@@ -192,6 +199,8 @@
 <!-- Bancos de questões: um arquivo por semana (a Sofia acrescenta uma linha a cada lote) -->
 <script>window.QUESTOES = [];</script>
 <script>window.CONTEUDO = {};</script>
+<script src="conteudo/aula-fig.js"></script>
+<script src="questoes/svg-us.js"></script>
 <script src="conteudo/semana01.js"></script>
 <script src="conteudo/semana02.js"></script>
 <script src="conteudo/semana03.js"></script>
@@ -227,7 +236,6 @@
 <script src="questoes/semana17.js"></script>
 <script src="questoes/semana18.js"></script>
 <script src="questoes/imagens01.js"></script>
-<script src="questoes/svg-us.js"></script>
 <script src="questoes/imagens02.js"></script>
 <script src="questoes/imagens03.js"></script>
 <script src="questoes/imagens04.js"></script>
