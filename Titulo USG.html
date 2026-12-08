@@ -94,6 +94,37 @@
   .dia .st{ font-size:12px; color:var(--muted); text-align:right; white-space:nowrap; }
   .dia .st b.ok{ color:var(--ok);} .dia .st b.mal{ color:var(--bad);}
   .lista{ border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  /* calendário */
+  .cal-leg{ display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12.5px; color:var(--muted); margin-top:8px; }
+  .cal-leg i{ display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-2px; margin-right:5px; border:1px solid rgba(0,0,0,.15); }
+  .mes h3{ margin-bottom:8px; }
+  .cal{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; }
+  .cal .cab{ font-size:11.5px; color:var(--muted); text-align:center; text-transform:uppercase; padding-bottom:2px; }
+  .cal button{ position:relative; font:inherit; min-height:58px; padding:4px 5px 4px 9px; border:1px solid var(--line); border-radius:7px; background:#fff; cursor:pointer; text-align:left; display:flex; flex-direction:column; gap:1px; overflow:hidden; color:var(--ink); }
+  .cal button:hover{ border-color:#8a97a6; }
+  .cal button::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--cor,transparent); }
+  .cal button b{ font-size:14px; } .cal button span{ font-size:10.5px; color:var(--muted); line-height:1.2; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .cal button em{ position:absolute; top:3px; right:5px; font-style:normal; font-size:13px; font-weight:700; }
+  .cal .vazio{ min-height:58px; }
+  .cal .ok, .cal-leg .ok{ background:var(--ok-soft); } .cal .ok em{ color:var(--ok); }
+  .cal .parcial, .cal-leg .parcial{ background:#fff4d6; } .cal .parcial em{ color:#a0700b; }
+  .cal .atrasado, .cal-leg .atrasado{ background:var(--bad-soft); } .cal .atrasado em{ color:var(--bad); }
+  .cal .futuro b{ color:var(--muted); }
+  .cal .fora{ opacity:.3; cursor:default; }
+  .cal .hoje{ outline:2.5px solid var(--pri); outline-offset:-1px; }
+  @media (max-width:640px){ .cal button span{ display:none; } .cal button,.cal .vazio{ min-height:44px; } .cal button{ padding:3px 3px 3px 7px; } }
+  /* temas */
+  .busca{ width:100%; box-sizing:border-box; font:inherit; font-size:15px; padding:9px 12px; border:1.5px solid var(--line); border-radius:8px; margin-top:10px; }
+  .busca:focus{ outline:none; border-color:var(--pri); }
+  .tema-grupo h3{ margin:0 0 4px; } .tema-sub{ font-size:13px; color:var(--muted); font-weight:700; margin:12px 0 2px; }
+  .tema{ display:grid; grid-template-columns:1fr auto; gap:6px 12px; align-items:center; padding:9px 0; border-top:1px solid var(--line); }
+  .tema-sub + .tema{ border-top:0; }
+  .tema .nome{ font-weight:700; } .tema .meta{ font-size:12px; color:var(--muted); }
+  .tema .tops{ font-size:12px; color:var(--muted); margin-top:2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .tema .bts{ display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+  .pill{ display:inline-block; font-size:11px; font-weight:700; padding:1px 7px; border-radius:10px; margin-left:6px; vertical-align:1px; }
+  .pill.ok{ background:var(--ok-soft); color:var(--ok); } .pill.parcial{ background:#fff4d6; color:#a0700b; }
+  @media (max-width:640px){ .tema{ grid-template-columns:1fr; } .tema .bts{ justify-content:flex-start; } }
   /* questão */
   .q-topo{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
   .prog{ height:6px; background:var(--line); border-radius:4px; overflow:hidden; margin-bottom:14px; }
@@ -174,6 +205,8 @@
   <span class="marca-app">TUSGO<small>Ultrassonografia em GO · 2027</small></span>
   <select id="modos" title="Trocar de tela">
     <option value="hoje">Hoje</option>
+    <option value="calendario">Calendário</option>
+    <option value="temas">Temas</option>
     <option value="agenda">Agenda</option>
     <option value="revisoes">Revisões</option>
     <option value="simulados">Simulados</option>
@@ -417,7 +450,7 @@ const diaDe = data => DIAS.find(d => d.data === data);
 
 /* =================== dados (localStorage + Pasta de dados) =================== */
 const CHAVE = "titulo-usg:dados";
-function vazio() { return { versao: 1, respostas: {}, revisao: {}, problemas: {}, lidos: {}, sessoes: [], simulados: [], simAtual: null, config: { modo: "cada" }, atualizado: "" }; }
+function vazio() { return { versao: 1, respostas: {}, revisao: {}, problemas: {}, lidos: {}, feitos: {}, sessoes: [], simulados: [], simAtual: null, config: { modo: "cada" }, atualizado: "" }; }
 let dados = vazio();
 try { const t = localStorage.getItem(CHAVE); if (t) dados = Object.assign(vazio(), JSON.parse(t)); } catch (e) {}
 
@@ -680,6 +713,7 @@ function mesclar(a, b) {
   r.respostas = resp;
   r.revisao = recalcularRevisao(resp);
   r.lidos = Object.assign({}, b.lidos, a.lidos);
+  r.feitos = Object.assign({}, b.feitos, a.feitos);
   r.problemas = Object.assign({}, b.problemas, a.problemas);
   const chaveSim = s => [s.data, s.titulo, s.certas, s.total, s.tempo, s.inicio || ""].join("|"), vistos = new Set();
   r.simulados = [...a.simulados, ...b.simulados].filter(s => { const k = chaveSim(s); if (vistos.has(k)) return false; vistos.add(k); return true; }).sort((x, y) => (x.inicio || 0) - (y.inicio || 0));
@@ -691,7 +725,7 @@ function mesclar(a, b) {
   return r;
 }
 
-let modo = "hoje", diaSel = null, sessao = null;
+let modo = "hoje", diaSel = null, sessao = null, origemEstudo = "";
 const app = document.getElementById("app");
 
 function aviso() {
@@ -746,6 +780,7 @@ function telaHoje() {
   </div>
   <div class="card"><div class="linha" style="justify-content:space-between">
     <div class="small muted">Banco atual: <b>${totalQ}</b> questões · você já respondeu <b>${resp}</b>.</div>
+    <div class="linha"><button class="btn peq ${dados.feitos[d.data] ? "pri" : ""}" data-acao="feito" data-data="${d.data}" title="Para dias de revisão ou quando estudar por fora do app">${dados.feitos[d.data] ? "✓ Dia marcado como estudado" : "Marcar dia como estudado"}</button><button class="btn peq" data-acao="ir-calendario">📅 Calendário</button><button class="btn peq" data-acao="ir-temas">🔎 Temas</button></div>
     <div class="linha"><button class="btn peq" data-acao="anterior" data-data="${d.data}">◀ dia anterior</button><button class="btn peq" data-acao="ir-hoje">hoje</button><button class="btn peq" data-acao="seguinte" data-data="${d.data}">dia seguinte ▶</button></div>
   </div></div>`;
   return h;
@@ -768,7 +803,7 @@ function telaEstudo() {
   const qs = questoesDoDia(diaSel).length;
   return `<div class="card">
     <div class="linha" style="justify-content:space-between"><div><div class="muted small">${brLongo(d.data)} · semana ${d.semana} · resumo para estudar</div><h2>${esc(d.tema)}</h2></div>
-    <button class="btn peq" data-acao="abrir" data-data="${d.data}">◀ voltar</button></div>
+    ${origemEstudo === "temas" ? `<button class="btn peq" data-acao="ir-temas">◀ voltar aos temas</button>` : `<button class="btn peq" data-acao="abrir" data-data="${d.data}">◀ voltar</button>`}</div>
     <div class="linha" style="margin:4px 0 10px">${tagArea(d.area)}${c.tempo ? ` <span class="muted small">leitura: ${esc(c.tempo)}</span>` : ""}</div>
     <div class="estudo">${c.html}</div>
     <div class="linha" style="margin-top:18px; border-top:1px solid var(--line); padding-top:14px">
@@ -794,6 +829,105 @@ function telaAgenda() {
   });
   return h;
 }
+
+/* ---------- calendário de estudo ---------- */
+// ok = dia concluído (aula lida e questões feitas, ou marcado à mão); parcial = começou; atrasado = passou sem nada
+function estadoDia(data) {
+  if (dados.feitos[data]) return "ok";
+  const c = !!CONTEUDO[data], lido = !!dados.lidos[data], st = statusDia(data);
+  if ((c || st.total) && (!c || lido) && (!st.total || st.feitas === st.total)) return "ok";
+  if (lido || st.feitas) return "parcial";
+  return data < hojeISO() ? "atrasado" : "futuro";
+}
+const ICONE_EST = { ok: "✓", parcial: "◐", atrasado: "!", futuro: "" };
+const COR_AREA = { fis: "var(--fis)", gine: "var(--gine)", obst: "var(--obst)", mama: "var(--mama)", rev: "var(--rev)", sim: "#8a6d1d" };
+function telaCalendario() {
+  const hoje = hojeISO(), est = {};
+  DIAS.forEach(d => est[d.data] = estadoDia(d.data));
+  const conta = e => DIAS.filter(d => est[d.data] === e).length;
+  let seq = 0; for (let x = est[hoje] === "ok" ? hoje : somaDias(hoje, -1); diaDe(x) && est[x] === "ok"; x = somaDias(x, -1)) seq++;
+  let h = aviso() + `<div class="card"><h2>Calendário de estudo</h2>
+    <p class="small muted" style="margin:0">Cada dia mostra o tema e o que você já fez. Clique num dia para abri-lo. Dias de revisão sem aula podem ser marcados à mão na tela do dia.</p>
+    <div class="nums">
+      <div class="num"><b>${conta("ok")}</b><span>concluídos de ${DIAS.length}</span></div>
+      <div class="num"><b>${conta("parcial")}</b><span>começados</span></div>
+      <div class="num"><b>${conta("atrasado")}</b><span>passaram sem estudo</span></div>
+      <div class="num"><b>${seq}</b><span>dias seguidos</span></div>
+    </div>
+    <div class="cal-leg"><span><i class="ok"></i>concluído ✓</span><span><i class="parcial"></i>começado ◐</span><span><i class="atrasado"></i>passou sem estudo !</span><span><i style="background:#fff"></i>a fazer</span><span><i style="outline:2px solid var(--pri);border:0"></i>hoje</span><span>faixa colorida = área</span></div></div>`;
+  let m = deISO(DIAS[0].data); m = new Date(m.getFullYear(), m.getMonth(), 1);
+  const ult = deISO(DIAS[DIAS.length - 1].data);
+  while (m <= ult) {
+    const ano = m.getFullYear(), mes = m.getMonth(), nd = new Date(ano, mes + 1, 0).getDate(), off = (new Date(ano, mes, 1).getDay() + 6) % 7;
+    const cel = [];
+    for (let i = 0; i < off; i++) cel.push({ html: `<div class="vazio"></div>` });
+    for (let dd = 1; dd <= nd; dd++) {
+      const data = iso(new Date(ano, mes, dd)), d = diaDe(data);
+      if (!d) { cel.push({ html: `<button class="fora" disabled><b>${dd}</b></button>` }); continue; }
+      const e = est[data];
+      cel.push({ plano: true, html: `<button class="${e}${data === hoje ? " hoje" : ""}" style="--cor:${COR_AREA[d.area]}" data-acao="abrir" data-data="${data}" title="${br(data)} · ${esc(d.tema)}"><b>${dd}</b><span>${esc(d.tema)}</span>${ICONE_EST[e] ? `<em>${ICONE_EST[e]}</em>` : ""}</button>` });
+    }
+    let linhas = "";
+    for (let i = 0; i < cel.length; i += 7) { const sem = cel.slice(i, i + 7); if (sem.some(c => c.plano)) linhas += sem.map(c => c.html).join(""); }
+    const nomeMes = m.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+    h += `<div class="card mes"><h3>${nomeMes[0].toUpperCase() + nomeMes.slice(1)}</h3><div class="cal">${DIAS_SEM.map(x => `<div class="cab">${x}</div>`).join("")}${linhas}</div></div>`;
+    m = new Date(ano, mes + 1, 1);
+  }
+  return h;
+}
+
+/* ---------- navegação por tema ---------- */
+let buscaTema = "";
+const semAcento = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const topicos = html => [...String(html).matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map(x => x[1].replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").trim()).filter(Boolean);
+function telaTemas() {
+  const grupos = [["fis", "Física e Doppler"], ["gine", "Ginecologia"], ["obst", "Obstetrícia"], ["mama", "Mama"], ["rev", "Revisões e roteiros"]];
+  let h = aviso() + `<div class="card"><h2>Navegar por tema</h2>
+    <p class="small muted" style="margin:0">Todas as aulas do programa, por área. Abra a aula ou faça as questões de qualquer tema, fora da ordem da agenda.</p>
+    <input class="busca" id="buscaTema" type="search" placeholder="Buscar tema ou assunto (ex.: artéria uterina, BI-RADS, translucência)" value="${esc(buscaTema)}" autocomplete="off">
+    <p class="small muted" id="buscaVazia" style="margin:8px 0 0; display:none">Nenhum tema encontrado.</p></div>`;
+  grupos.forEach(([g, nome]) => {
+    const dias = DIAS.filter(d => (d.area === "rev" || d.area === "sim" ? "rev" : d.area) === g && (CONTEUDO[d.data] || (g !== "rev" && questoesDoDia(d.data).length)));
+    if (!dias.length) return;
+    h += `<div class="card tema-grupo"><h3>${tagArea(g)} ${nome} <span class="muted small">· ${dias.length} temas</span></h3>`;
+    let semAnt = 0;
+    dias.forEach(d => {
+      if (d.semana !== semAnt) { semAnt = d.semana; h += `<div class="tema-sub" data-sub="${d.semana}">Semana ${d.semana} · ${esc(d.titulo)}</div>`; }
+      const c = CONTEUDO[d.data], tops = c ? topicos(c.html) : [], nq = questoesDoDia(d.data).length, e = estadoDia(d.data);
+      const busca = semAcento([d.tema, d.titulo, nome, br(d.data), ...tops].join(" "));
+      h += `<div class="tema" data-busca="${esc(busca)}" data-sem="${d.semana}" data-data="${d.data}"><div>
+          <div class="nome">${esc(d.tema)}${e === "ok" ? '<span class="pill ok">✓ estudado</span>' : e === "parcial" ? '<span class="pill parcial">◐ começado</span>' : ""}</div>
+          <div class="meta">${brLongo(d.data)}${c && c.tempo ? " · leitura " + esc(c.tempo) : ""}${nq ? " · " + nq + " questões" : ""}</div>
+          ${tops.length ? `<div class="tops">${tops.map(esc).join(" · ")}</div>` : ""}<div class="meta na-aula" style="display:none">🔎 citado no texto da aula</div></div>
+        <div class="bts">${c ? `<button class="btn peq ${dados.lidos[d.data] ? "" : "pri"}" data-acao="estudar" data-data="${d.data}" data-origem="temas">📖 Aula</button>` : ""}${nq ? `<button class="btn peq" data-acao="dia" data-data="${d.data}">Questões (${nq})</button>` : ""}<button class="btn peq" data-acao="abrir" data-data="${d.data}">Abrir o dia</button></div></div>`;
+    });
+    h += `</div>`;
+  });
+  return h;
+}
+let _textoAula = null;   // texto corrido de cada aula (sem acento), para a busca achar assuntos dentro das aulas
+function textoAula(data) {
+  if (!_textoAula) _textoAula = {};
+  if (!(data in _textoAula)) { const c = CONTEUDO[data]; _textoAula[data] = c ? semAcento(c.html.replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ")) : ""; }
+  return _textoAula[data];
+}
+function filtrarTemas() {
+  const termos = semAcento(buscaTema).split(/\s+/).filter(Boolean);
+  let algum = false;
+  app.querySelectorAll(".tema-grupo").forEach(g => {
+    let n = 0;
+    g.querySelectorAll(".tema").forEach(t => {
+      const noTitulo = termos.every(x => t.dataset.busca.includes(x));
+      const naAula = !noTitulo && termos.length && termos.every(x => t.dataset.busca.includes(x) || textoAula(t.dataset.data).includes(x));
+      const v = noTitulo || naAula; t.style.display = v ? "" : "none"; if (v) n++;
+      const nota = t.querySelector(".na-aula"); if (nota) nota.style.display = naAula ? "" : "none";
+    });
+    g.querySelectorAll(".tema-sub").forEach(s => { s.style.display = [...g.querySelectorAll(`.tema[data-sem="${s.dataset.sub}"]`)].some(t => t.style.display !== "none") ? "" : "none"; });
+    g.style.display = n ? "" : "none"; if (n) algum = true;
+  });
+  const v = document.getElementById("buscaVazia"); if (v) v.style.display = algum ? "none" : "";
+}
+app.addEventListener("input", e => { if (e.target.id === "buscaTema") { buscaTema = e.target.value; filtrarTemas(); } });
 
 function telaRevisoes() {
   const hoje = hojeISO(), ent = Object.entries(dados.revisao).filter(([id]) => Q[id]).sort((a, b) => a[1].proxima.localeCompare(b[1].proxima));
@@ -1099,8 +1233,10 @@ function render() {
   const pend = revisoesPendentes(hojeISO()).length;
   atualizarTopo();
   document.body.classList.toggle("inicio", modo === "hoje");
-  app.innerHTML = { hoje: telaHoje, agenda: telaAgenda, revisoes: telaRevisoes, desempenho: telaDesempenho, simulados: telaSimulados, problemas: telaProblemas, provas: telaProvas, sessao: telaSessao, estudo: telaEstudo }[modo]();
+  app.innerHTML = { hoje: telaHoje, agenda: telaAgenda, calendario: telaCalendario, temas: telaTemas, revisoes: telaRevisoes, desempenho: telaDesempenho, simulados: telaSimulados, problemas: telaProblemas, provas: telaProvas, sessao: telaSessao, estudo: telaEstudo }[modo]();
+  if (modo === "temas" && buscaTema) filtrarTemas();
   window.scrollTo(0, 0);
+  if (modo === "calendario") { const m = app.querySelector(".cal .hoje"); if (m) { const c = m.closest(".mes"); if (c !== app.querySelector(".mes")) window.scrollTo(0, c.getBoundingClientRect().top + window.scrollY - 90); } }
 }
 document.getElementById("modos").addEventListener("change", e => {
   if (modo === "sessao" && sessao.sim && !sessao.fim) toast("Simulado guardado — o cronômetro continua. Volte pela tela Simulados.");
@@ -1120,7 +1256,10 @@ app.addEventListener("click", e => {
   else if (a === "revisoes") { const r = revisoesPendentes(hojeISO()); novaSessao(r, "Revisões de " + br(hojeISO()), r); }
   else if (a === "ver-estudo") { s.verEstudo = b.dataset.data; s.rolagem = window.scrollY; renderManter(); document.querySelector(".modal").scrollTop = 0; }
   else if (a === "fechar-estudo" || (a === "fechar-estudo-fundo" && e.target === b)) { s.verEstudo = null; renderManter(); window.scrollTo(0, s.rolagem || 0); }
-  else if (a === "estudar") { diaSel = b.dataset.data; modo = "estudo"; render(); }
+  else if (a === "estudar") { diaSel = b.dataset.data; origemEstudo = b.dataset.origem || ""; modo = "estudo"; render(); }
+  else if (a === "ir-temas") { modo = "temas"; render(); }
+  else if (a === "ir-calendario") { modo = "calendario"; render(); }
+  else if (a === "feito") { const x = b.dataset.data; if (dados.feitos[x]) delete dados.feitos[x]; else dados.feitos[x] = hojeISO(); salvar(); toast(dados.feitos[x] ? "Dia marcado como estudado" : "Marcação removida"); render(); }
   else if (a === "lido") { dados.lidos[b.dataset.data] = hojeISO(); salvar(); toast("Resumo marcado como lido"); diaSel = b.dataset.data; modo = "hoje"; render(); }
   else if (a === "lido-questoes") { dados.lidos[b.dataset.data] = hojeISO(); salvar(); sessaoDoDia(b.dataset.data); }
   else if (a === "abrir") { diaSel = b.dataset.data; modo = "hoje"; render(); }
