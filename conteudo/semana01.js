@@ -57,7 +57,7 @@
     "Atenuação: o som enfraquece com a profundidade, e mais depressa quanto maior a frequência.");
   const F_ECOGEN = fig(540, 150,
     [["anecoico", "#000", "sem ecos: líquido (bexiga, cisto)"], ["hipoecoico", "#555", "menos ecos que a referência"], ["isoecoico", "#8a8a8a", "igual à referência"], ["hiperecoico", "#e6e6e6", "mais ecos: gordura, fibrose, osso"]].map(([n, c, d], i) =>
-      ret(20 + i * 128, 20, 110, 70, c, 'rx="6" stroke="#bbb"') + t(75 + i * 128, 110, n, { ali: "middle", neg: true }) + t(75 + i * 128, 128, d.split(":")[0], { ali: "middle", tam: 10.5, cor: K.fraco }) + (d.includes(":") ? t(75 + i * 128, 142, d.split(":")[1].trim(), { ali: "middle", tam: 10.5, cor: K.fraco }) : "")).join(""),
+      tela(20 + i * 128, 20, 110, 70, ret(0, 0, 110, 70, c, 'rx="6"'), "") + t(75 + i * 128, 110, n, { ali: "middle", neg: true }) + t(75 + i * 128, 128, d.split(":")[0], { ali: "middle", tam: 10.5, cor: K.fraco }) + (d.includes(":") ? t(75 + i * 128, 142, d.split(":")[1].trim(), { ali: "middle", tam: 10.5, cor: K.fraco }) : "")).join(""),
     "A linguagem da ecogenicidade. 'Hipo', 'iso' e 'hiper' são sempre comparações com um tecido de referência.");
 
   C("2026-11-30", "45 min", `

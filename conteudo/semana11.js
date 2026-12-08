@@ -36,10 +36,7 @@
   /* ---------- 09/02 ---------- */
   C("2027-02-09", "25 min", `
 <h3>Placenta prévia e inserção baixa</h3>
-<div class="fig"><svg viewBox="0 0 540 150" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="12">
-<g><path d="M20 20 h140 v70 q-70 30 -140 0z" fill="#8d96a3"/><rect x="80" y="88" width="20" height="40" fill="#c9ced6"/><path d="M40 70 q50 30 100 0 l0 14 q-50 30 -100 0z" fill="#b54708"/><text x="90" y="145" text-anchor="middle" font-weight="700">Prévia</text><text x="90" y="20" text-anchor="middle" font-size="10">cobre o OI</text></g>
-<g><path d="M200 20 h140 v70 q-70 30 -140 0z" fill="#8d96a3"/><rect x="260" y="88" width="20" height="40" fill="#c9ced6"/><path d="M290 82 q30 -6 46 -24 l4 12 q-18 22 -48 26z" fill="#b54708"/><line x1="272" y1="100" x2="292" y2="90" stroke="#1f6feb" stroke-width="2"/><text x="270" y="145" text-anchor="middle" font-weight="700">Inserção baixa</text><text x="270" y="20" text-anchor="middle" font-size="10">borda a &lt; 20 mm do OI</text></g>
-<g><path d="M380 20 h140 v70 q-70 30 -140 0z" fill="#8d96a3"/><rect x="440" y="88" width="20" height="40" fill="#c9ced6"/><path d="M390 30 q60 -8 120 0 l0 12 q-60 -8 -120 0z" fill="#b54708"/><text x="450" y="145" text-anchor="middle" font-weight="700">Normal</text><text x="450" y="20" text-anchor="middle" font-size="10">≥ 20 mm do OI</text></g></svg></div>
+<div class="fig"><svg viewBox="0 0 540 152" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="12"><g><rect x="10" y="4" width="160" height="128" rx="6" fill="#000"/><path d="M20 20 h140 v70 q-70 30 -140 0z" fill="#050505" stroke="#7a7a7a" stroke-width="8"/><rect x="80" y="92" width="20" height="36" fill="#8a8a8a"/><path d="M40 70 q50 30 100 0 l0 14 q-50 30 -100 0z" fill="#bdbdbd"/><text x="90" y="17" fill="#e8e8e8" text-anchor="middle" font-size="10">cobre o OI</text></g><text x="90" y="148" text-anchor="middle" font-weight="700">Prévia</text><g><rect x="190" y="4" width="160" height="128" rx="6" fill="#000"/><path d="M200 20 h140 v70 q-70 30 -140 0z" fill="#050505" stroke="#7a7a7a" stroke-width="8"/><rect x="260" y="92" width="20" height="36" fill="#8a8a8a"/><path d="M290 82 q30 -6 46 -24 l4 12 q-18 22 -48 26z" fill="#bdbdbd"/><line x1="272" y1="100" x2="292" y2="90" stroke="#7fd3ff" stroke-width="2"/><text x="270" y="17" fill="#e8e8e8" text-anchor="middle" font-size="10">borda a &lt; 20 mm do OI</text></g><text x="270" y="148" text-anchor="middle" font-weight="700">Inserção baixa</text><g><rect x="370" y="4" width="160" height="128" rx="6" fill="#000"/><path d="M380 20 h140 v70 q-70 30 -140 0z" fill="#050505" stroke="#7a7a7a" stroke-width="8"/><rect x="440" y="92" width="20" height="36" fill="#8a8a8a"/><path d="M390 28 q60 -8 120 0 l0 14 q-60 -8 -120 0z" fill="#bdbdbd"/><text x="450" y="60" fill="#e8e8e8" text-anchor="middle" font-size="10">≥ 20 mm do OI</text></g><text x="450" y="148" text-anchor="middle" font-weight="700">Normal</text></svg></div>
 <ul>
 <li>Terminologia atual (após 16 semanas, <b>via transvaginal</b>): <b>placenta prévia</b> = cobre o orifício interno; <b>inserção baixa</b> = borda a &lt; 20 mm do OI. Os termos antigos (marginal, parcial, total) foram abandonados.</li>
 <li>A TV é <b>segura</b> na placenta prévia e mais precisa que a TA.</li>
@@ -108,12 +105,7 @@
   /* ---------- 12/02 ---------- */
   C("2027-02-12", "25 min", `
 <h3>Colo uterino e parto pré-termo — ISUOG 2022</h3>
-<div class="fig"><svg viewBox="0 0 540 130" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="12">
-<path d="M60 30 q220 -20 420 20 l0 40 q-200 30 -420 10z" fill="#8d96a3"/>
-<line x1="90" y1="62" x2="440" y2="68" stroke="#d9dde3" stroke-width="4"/>
-<circle cx="90" cy="62" r="5" fill="#b42318"/><circle cx="440" cy="68" r="5" fill="#b42318"/>
-<text x="90" y="20" text-anchor="middle" font-weight="700">OI</text><text x="440" y="20" text-anchor="middle" font-weight="700">OE</text>
-<text x="265" y="120" text-anchor="middle">canal endocervical com mucosa visível; medir em linha reta OI → OE; 3 medidas, registrar a menor</text></svg></div>
+<div class="fig"><svg viewBox="0 0 540 142" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="12"><g><rect x="40" y="6" width="460" height="104" rx="6" fill="#000"/><path d="M60 30 q220 -20 420 20 l0 40 q-200 30 -420 10z" fill="#8a8a8a"/><line x1="90" y1="62" x2="440" y2="68" stroke="#e0e0e0" stroke-width="4"/><path d="M84 62h12M90 56v12M434 68h12M440 62v12" stroke="#7fd3ff" stroke-width="2.5"/><text x="90" y="22" fill="#e8e8e8" text-anchor="middle" font-weight="700">OI</text><text x="440" y="28" fill="#e8e8e8" text-anchor="middle" font-weight="700">OE</text></g><text x="265" y="132" text-anchor="middle">canal endocervical com mucosa visível; medir em linha reta OI → OE; 3 medidas, registrar a menor</text></svg></div>
 <table><tr><th>Técnica (transvaginal)</th><th></th></tr>
 <tr><td>Preparo</td><td><b>bexiga vazia</b></td></tr>
 <tr><td>Imagem</td><td>sagital do colo inteiro, <b>mucosa endocervical visível</b>, colo ocupando ≈ 50–75% da tela, <b>paredes anterior e posterior com espessura semelhante</b></td></tr>

@@ -21,10 +21,7 @@
 <li><b>Kissing ovaries</b>: ovários unidos atrás do útero — sinal de aderências extensas e doença avançada.</li>
 <li><b>Dor ao toque</b> num ponto específico orienta onde procurar o nódulo.</li>
 </ul>
-<div class="fig"><svg viewBox="0 0 520 130" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="12">
-<ellipse cx="260" cy="45" rx="70" ry="35" fill="#8d96a3"/><text x="260" y="50" text-anchor="middle" fill="#fff">útero</text>
-<ellipse cx="225" cy="100" rx="40" ry="22" fill="#d6dbe2" stroke="#b3261e" stroke-width="2"/><ellipse cx="295" cy="100" rx="40" ry="22" fill="#d6dbe2" stroke="#b3261e" stroke-width="2"/>
-<text x="260" y="128" text-anchor="middle" fill="#b3261e" font-weight="700">“kissing ovaries” atrás do útero</text></svg></div>
+<div class="fig"><svg viewBox="0 0 520 130" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="12"><g><rect x="140" y="4" width="240" height="104" rx="6" fill="#000"/><ellipse cx="260" cy="40" rx="72" ry="30" fill="#8a8a8a"/><text x="260" y="45" fill="#e8e8e8" text-anchor="middle">útero</text><ellipse cx="224" cy="82" rx="38" ry="19" fill="#a8a8a8"/><ellipse cx="296" cy="82" rx="38" ry="19" fill="#a8a8a8"/><circle cx="228" cy="82" r="11" fill="#6a6a6a"/><circle cx="292" cy="82" r="12" fill="#6a6a6a"/></g><text x="260" y="126" text-anchor="middle" fill="#b3261e" font-weight="700">“kissing ovaries” atrás do útero</text></svg></div>
 <div class="box dica"><b class="t">Preparo</b>Não é obrigatório preparo intestinal para o IDEA; ele pode ajudar na avaliação do reto em alguns serviços. Exame idealmente por examinador treinado.</div>
 <p class="ref muted small">Leitura: Guerriero et al., IDEA, UOG 2016;48:318-32.</p>`);
 
@@ -39,13 +36,7 @@
 <table><tr><th>Compartimento</th><th>Locais</th><th>Aspecto</th></tr>
 <tr><td><b>Anterior</b></td><td>bexiga (sobretudo <b>base e cúpula, parede posterior</b>), espaço vesicouterino, <b>ureteres</b></td><td>nódulo hipoecoico na parede vesical; procurar hidroureter/hidronefrose</td></tr>
 <tr><td><b>Posterior</b></td><td><b>ligamentos uterossacros</b>, torus, fórnice vaginal posterior, <b>septo retovaginal</b>, <b>reto/retossigmoide</b> (local intestinal mais comum)</td><td>nódulos hipoecoicos, irregulares; no intestino, espessamento da muscular própria</td></tr></table>
-<div class="fig"><svg viewBox="0 0 520 120" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="12">
-<path d="M20 70 C120 70 200 68 500 68" stroke="#cfd5dc" stroke-width="22" fill="none"/>
-<path d="M20 70 C120 70 200 68 500 68" stroke="#7a828c" stroke-width="10" fill="none"/>
-<path d="M230 60 C250 30 300 30 330 58 C300 66 260 66 230 60 Z" fill="#2f353c"/>
-<path d="M330 58 l18 -12 M330 58 l20 -2" stroke="#2f353c" stroke-width="4"/>
-<text x="290" y="22" text-anchor="middle" font-weight="700">nódulo hipoecoico na muscular própria</text>
-<text x="290" y="110" text-anchor="middle">aspecto de “cometa” / “chifre de alce” na parede anterior do reto</text></svg></div>
+<div class="fig"><svg viewBox="0 0 520 120" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="12"><text x="290" y="20" text-anchor="middle" font-weight="700">nódulo hipoecoico na muscular própria</text><g><rect x="10" y="26" width="500" height="70" rx="6" fill="#000"/><rect x="10" y="26" width="500" height="70" rx="6" fill="#6a6a6a"/><path d="M20 72 C120 72 200 70 500 70" stroke="#bdbdbd" stroke-width="22" fill="none"/><path d="M20 72 C120 72 200 70 500 70" stroke="#4a4a4a" stroke-width="10" fill="none"/><path d="M230 62 C250 32 300 32 330 60 C300 68 260 68 230 62 Z" fill="#262626"/><path d="M330 60 l18 -12 M330 60 l20 -2" stroke="#262626" stroke-width="4"/></g><text x="290" y="112" text-anchor="middle">aspecto de “cometa” / “chifre de alce” na parede anterior do reto</text></svg></div>
 <ul>
 <li>Medir <b>3 diâmetros</b> de cada nódulo; no intestino, informar a <b>distância da borda anal</b> e se há mais de um nódulo (multifocal).</li>
 <li>Lesões profundas são predominantemente <b>sólidas</b> (fibrose e músculo), não císticas (alternativa errada em 2022).</li>
@@ -74,9 +65,7 @@
 <tr><td>Piossalpinge</td><td>tuba distendida com conteúdo <b>ecogênico</b> (pus), parede espessa</td></tr>
 <tr><td><b>Abscesso tubo-ovariano</b></td><td>massa complexa multilocular, limites mal definidos, tuba e ovário não se separam, hiperemia</td></tr>
 <tr><td>Crônica (sequela)</td><td><b>hidrossalpinge</b>: parede fina, conteúdo anecoico, <b>contas de rosário</b></td></tr></table>
-<div class="fig"><svg viewBox="0 0 520 110" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="12">
-<g><circle cx="130" cy="50" r="38" fill="#5f6873"/><circle cx="130" cy="50" r="18" fill="#111"/><g fill="#5f6873"><circle cx="130" cy="30" r="6"/><circle cx="148" cy="44" r="6"/><circle cx="143" cy="64" r="6"/><circle cx="118" cy="66" r="6"/><circle cx="112" cy="44" r="6"/></g><text x="130" y="104" text-anchor="middle">roda dentada: salpingite AGUDA (parede grossa)</text></g>
-<g><circle cx="390" cy="50" r="38" fill="#111" stroke="#5f6873" stroke-width="3"/><g fill="#9aa3ad"><circle cx="390" cy="14" r="3"/><circle cx="424" cy="40" r="3"/><circle cx="418" cy="74" r="3"/><circle cx="380" cy="86" r="3"/><circle cx="356" cy="56" r="3"/><circle cx="362" cy="24" r="3"/></g><text x="390" y="104" text-anchor="middle">contas de rosário: hidrossalpinge CRÔNICA</text></g></svg>
+<div class="fig"><svg viewBox="0 0 520 116" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="12"><g><rect x="70" y="4" width="120" height="92" rx="6" fill="#000"/><circle cx="130" cy="50" r="38" fill="#6a6a6a"/><circle cx="130" cy="50" r="18" fill="#050505"/><g fill="#6a6a6a"><circle cx="130" cy="30" r="6"/><circle cx="148" cy="44" r="6"/><circle cx="143" cy="64" r="6"/><circle cx="118" cy="66" r="6"/><circle cx="112" cy="44" r="6"/></g></g><text x="130" y="110" text-anchor="middle">roda dentada: salpingite AGUDA (parede grossa)</text><g><rect x="330" y="4" width="120" height="92" rx="6" fill="#000"/><circle cx="390" cy="50" r="38" fill="#050505" stroke="#8a8a8a" stroke-width="3"/><g fill="#c4c4c4"><circle cx="390" cy="16" r="3.4"/><circle cx="422" cy="40" r="3.4"/><circle cx="416" cy="74" r="3.4"/><circle cx="380" cy="84" r="3.4"/><circle cx="358" cy="56" r="3.4"/><circle cx="364" cy="26" r="3.4"/></g></g><text x="390" y="110" text-anchor="middle">contas de rosário: hidrossalpinge CRÔNICA</text></svg>
 <div class="cap">Timor-Tritsch et al., UOG 1998.</div></div>
 <div class="box prova"><b class="t">Na prova</b>2018: “achado ultrassonográfico de DIP” — entre as opções, <b>abscesso tubo-ovariano</b> é o achado característico. 2022 voltou ao tema da DIP aguda. Lembre: tuba dilatada com conteúdo anecoico e parede fina é a hidrossalpinge (sequela crônica); na fase aguda a tuba tem parede espessa e conteúdo ecogênico.</div>
 <div class="box cuidado"><b class="t">Lembrete</b>Torção (semana 4): ovário aumentado, edema, folículos periféricos, redemoinho; <b>fluxo não exclui</b>. Peri-hepatite (Fitz-Hugh-Curtis) pode acompanhar a DIP.</div>
