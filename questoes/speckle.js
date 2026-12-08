@@ -59,7 +59,7 @@
     const espectro = !!cont.querySelector('rect[fill="#080808"][width="350"]');
     // escala do grão e do desfoque pelo tamanho da figura (amostra aprovada: 1080 px de largura, desfoque 3,5)
     const vbW = +((svg.getAttribute("viewBox") || "").split(/[\s,]+/)[2]) || 420, k = vbW / 1080;
-    const desf = espectro ? 0.8 : Math.max(1.2, 3.5 * k), freq = Math.min(0.4, 0.14 / k);
+    const desf = espectro ? 0.8 : Math.max(0.6, 3.5 * k * Math.min(1, w / (0.6 * vbW))), freq = Math.min(0.4, 0.14 / k);
     defsDe(svg).insertAdjacentHTML("beforeend", filtro(id, desf.toFixed(2), freq.toFixed(3)) +
       `<linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>` +
       `<clipPath id="${id}c"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/></clipPath>`);

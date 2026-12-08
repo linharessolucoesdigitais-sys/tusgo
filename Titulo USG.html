@@ -286,6 +286,7 @@
 <script src="questoes/imagens16.js"></script>
 <script src="questoes/comentarios-s01.js"></script>
 <script src="questoes/comentarios-s02.js"></script>
+<script src="questoes/comentarios-s03.js"></script>
 <script src="questoes/redistribuir.js"></script>
 <script src="questoes/speckle.js"></script>
 
@@ -997,7 +998,7 @@ function novaSessao(ids, titulo, revs, sim) {
 }
 // rótulo antes da explicação, sem repetir quando o próprio texto já começa com “Correta…” / “É a INCORRETA…”
 function rotulo(q, k) {
-  if (/^(Correta|É a)/.test(q.explicacoes[k])) return `<b class="${k === q.correta ? "ok" : "mal"}">•</b> `;
+  if (/^(Correta|É a|Errada)/.test(q.explicacoes[k])) return `<b class="${k === q.correta ? "ok" : "mal"}">•</b> `;
   return k === q.correta ? '<b class="ok">Correta.</b> ' : '<b class="mal">Errada.</b> ';
 }
 // letra mostrada (A–E) para a alternativa original k da questão id nesta sessão
