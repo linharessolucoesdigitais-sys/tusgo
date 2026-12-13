@@ -411,12 +411,12 @@ ${resumo([
   /* ======================================================================
      10/12 — Adenomiose
      ====================================================================== */
-  const camadas = (x, titulo, extra) => `<g transform="translate(${x} 30)"><rect width="160" height="150" rx="6" fill="${K.mio}"/>` + ret(0, 0, 160, 30, K.endo) + ret(0, 30, 160, 16, "#7d5a54", 'opacity=".5"') +
-    t(80, 18, "endométrio", { ali: "middle", tam: 10 }) + t(80, 42, "zona juncional", { ali: "middle", tam: 9, cor: "#fff" }) + t(80, 140, "miométrio externo", { ali: "middle", tam: 10, cor: K.fraco }) + extra + `</g>` + t(x + 80, 200, titulo, { ali: "middle", neg: true, tam: 12 });
+  const camadas = (x, titulo, extra, yMio = 140) => `<g transform="translate(${x} 30)"><rect width="160" height="150" rx="6" fill="${K.mio}"/>` + ret(0, 0, 160, 30, K.endo) + ret(0, 30, 160, 16, "#7d5a54", 'opacity=".5"') +
+    t(80, 18, "endométrio", { ali: "middle", tam: 10 }) + t(80, 42, "zona juncional", { ali: "middle", tam: 9, cor: "#fff" }) + t(80, yMio, "miométrio externo", { ali: "middle", tam: 10, cor: K.fraco }) + extra + `</g>` + t(x + 80, 200, titulo, { ali: "middle", neg: true, tam: 12 });
   const F_OQUE = fig(540, 215,
     camadas(14, "normal", "") +
     camadas(190, "adenomiose interna", [[40, 64], [70, 80], [110, 70], [130, 96], [60, 100]].map(([x, y]) => elip(x, y, 9, 6, K.endo, `stroke="${K.mio2}"`)).join("") + `<path d="M40 46 L42 58 M110 46 L108 62" stroke="${K.endo}" stroke-width="5"/>`) +
-    camadas(366, "adenomiose externa", [[60, 96], [90, 88], [120, 100]].map(([x, y]) => elip(x, y, 9, 6, K.endo, `stroke="${K.mio2}"`)).join("") + `<rect x="40" y="112" width="90" height="12" rx="6" fill="#7d5a54"/>` + t(85, 136, "nódulo de endometriose", { ali: "middle", tam: 9, cor: K.alerta })),
+    camadas(366, "adenomiose externa", [[60, 96], [90, 88], [120, 100]].map(([x, y]) => elip(x, y, 9, 6, K.endo, `stroke="${K.mio2}"`)).join("") + `<rect x="40" y="114" width="90" height="12" rx="6" fill="#7d5a54"/>` + t(85, 142, "nódulo de endometriose", { ali: "middle", tam: 9, cor: K.alerta }), 72),
     "Interna: o endométrio invade a partir da zona juncional. Externa: parte da serosa, ligada à endometriose profunda.");
   const ladrilho = (x, y, nome, inner, tipo) => `<g transform="translate(${x} ${y})"><rect width="160" height="92" rx="6" fill="#000"/>${inner}</g>` + t(x + 80, y + 108, nome, { ali: "middle", tam: 11.5, neg: true, cor: tipo === "d" ? K.verde : K.txt });
   const FUND = `<rect x="6" y="6" width="148" height="80" rx="4" fill="#5a5a5a"/><path d="M14 46 Q80 30 146 46 Q80 60 14 46Z" fill="#a8a8a8"/>`;
