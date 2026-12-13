@@ -601,14 +601,38 @@ ${resumo([
   /* ======================================================================
      11/12 — Quando pensar em sarcoma
      ====================================================================== */
+  /* exemplos em tela de USG (cinza recebe o pontilhado; Doppler em cor fica por cima) */
+  const rnd = (n => () => (n = (n * 16807) % 2147483647) / 2147483647)(9157);
+  const contorno = (cx, cy, r0, r1, n) => { const p = Array.from({ length: n }, (_, k) => { const a = k / n * 2 * Math.PI, r = r0 + (r1 - r0) * rnd(); return [cx + r * Math.cos(a), cy + r * .86 * Math.sin(a)]; });
+    const m = (u, v) => ((u[0] + v[0]) / 2).toFixed(1) + " " + ((u[1] + v[1]) / 2).toFixed(1);
+    return "M" + m(p[n - 1], p[0]) + p.map((q, k) => " Q" + q[0].toFixed(1) + " " + q[1].toFixed(1) + " " + m(q, p[(k + 1) % n])).join("") + "Z"; };
+  const vaso = (x, y, a, passos, cor, w = 2.4) => { let d = `M${x.toFixed(1)} ${y.toFixed(1)}`; for (let k = 0; k < passos; k++) { a += (rnd() - .5) * 1.6; x += 6 * Math.cos(a); y += 6 * Math.sin(a); d += ` L${x.toFixed(1)} ${y.toFixed(1)}`; } return `<path d="${d}" stroke="${cor}" stroke-width="${w}" fill="none" stroke-linejoin="round"/>`; };
+  const fundoUS = A.setor(125, -10, 225, .7) + elip(125, 110, 82, 60, "#5c5c5c");
+  const MIOMA_US = fundoUS +
+    `<path d="M52 82 Q125 58 198 82" stroke="#a6a6a6" stroke-width="4" fill="none"/>` +
+    /* sombras de borda (tangenciais) atrás do nódulo */
+    `<path d="M91 116 L84 200 L96 200 L96 116Z M159 116 L166 200 L154 200 L154 116Z" fill="#000" opacity=".85"/>` +
+    circ(125, 116, 35, "#8c8c8c") + circ(125, 116, 33, "#343434") +
+    [8, 15, 22, 29].map((r, k) => `<path d="M${125 - r} 118 a${r} ${r * .9} 0 0 1 ${2 * r} 0" stroke="${k % 2 ? "#202020" : "#767676"}" stroke-width="2.5" fill="none"/>`).join("") +
+    /* sombras em persiana */
+    Array.from({ length: 6 }, (_, k) => { const x = 104 + k * 9; return `<path d="M${x} 138 L${x - 1} 200 L${x + 2} 200 L${x + 2} 138Z" fill="#000" opacity=".6"/>`; }).join("") +
+    /* calcificação com sombra acústica */
+    `<path d="M134 98 q6 -4 12 0" stroke="#f4f4f4" stroke-width="4" fill="none"/><path d="M135 101 L135 200 L146 200 L146 101Z" fill="#000" opacity=".75"/>` +
+    /* Doppler: vasos em volta, poucos ramos curtos para dentro */
+    `<path d="M89.3 103 A38 38 0 0 1 157.9 97" stroke="#e0362c" stroke-width="3" fill="none"/><path d="M160.7 129 A38 38 0 0 1 118.4 153.4" stroke="#2f6fe0" stroke-width="3" fill="none"/>` +
+    [[106, 83.1, 1.05], [160.7, 129, 3.49]].map(([x, y, a]) => `<line x1="${x}" y1="${y}" x2="${(x + 7 * Math.cos(a)).toFixed(1)}" y2="${(y + 7 * Math.sin(a)).toFixed(1)}" stroke="${a > 3 ? "#2f6fe0" : "#e0362c"}" stroke-width="2"/>`).join("") +
+    t(242, 52, "calcificação + sombra", { ali: "end", cor: "#ffd54f", tam: 9.5 }) + `<line x1="196" y1="56" x2="148" y2="94" stroke="#ffd54f" stroke-width="1"/>`;
+  const SARC_US = A.setor(125, -10, 225, .7) + elip(125, 110, 86, 62, "#3a3a3a") +
+    `<path d="M52 76 Q74 66 92 70" stroke="#a6a6a6" stroke-width="4" fill="none"/>` +
+    `<path d="${contorno(125, 114, 42, 58, 22)}" fill="#8e8e8e"/>` +
+    Array.from({ length: 30 }, () => { const a = rnd() * 6.28, r = rnd() * 40; return elip(125 + r * Math.cos(a), 114 + r * .8 * Math.sin(a), 5 + rnd() * 8, 3 + rnd() * 5, rnd() > .5 ? "#b0b0b0" : "#3c3c3c"); }).join("") +
+    `<path d="${contorno(106, 104, 11, 20, 10)}" fill="#080808"/><path d="${contorno(148, 128, 8, 15, 9)}" fill="#080808"/><path d="${contorno(146, 92, 5, 9, 7)}" fill="#080808"/><path d="${contorno(118, 140, 4, 8, 7)}" fill="#080808"/>` +
+    [[125, 114, 0], [125, 114, 2.1], [125, 114, 4.2], [118, 122, 1], [132, 106, 5], [110, 124, 3], [138, 118, .3], [128, 98, 3.8]].map(([x, y, a], k) => vaso(x, y, a, 5 + (k % 3), k % 3 ? "#e0362c" : "#2f6fe0", 2)).join("") +
+    t(242, 190, "necrose irregular, sem sombras", { ali: "end", cor: "#ffd54f", tam: 9.5 });
   const F_MIOxSARC = fig(540, 250,
-    tela(14, 14, 250, 196, A.setor(125, 4, 200, .62) + elip(125, 104, 92, 56, "#5e5e5e") + circ(125, 100, 40, "#4a4a4a", `stroke="#9a9a9a" stroke-width="2"`) +
-      `<path d="M86 104 L80 196 L92 196 L90 106Z M164 104 L170 196 L158 196 L160 106Z" fill="#000" opacity=".8"/>` + circ(116, 92, 4, "#eee") + `<path d="M85 100 a40 40 0 0 1 80 0" stroke="#e0362c" stroke-width="3" fill="none"/>`, "mioma típico") +
-    tela(276, 14, 250, 196, A.setor(125, 4, 200, .62) + elip(125, 104, 92, 56, "#5e5e5e") + `<path d="M70 90 Q90 50 130 60 Q180 54 182 100 Q190 140 140 150 Q90 160 72 128 Q56 110 70 90Z" fill="#555"/>` +
-      `<path d="M100 92 Q114 80 128 96 Q122 112 104 108Z M140 116 q14 -6 18 8 q-10 10 -20 0Z" fill="#111"/>` +
-      [[110, 120], [150, 90], [126, 74], [96, 130]].map(([x, y]) => `<path d="M${x} ${y} q8 -6 4 -14 q-6 -8 2 -14" stroke="#e0362c" stroke-width="3" fill="none"/>`).join(""), "suspeito de sarcoma") +
+    tela(14, 14, 250, 196, MIOMA_US, "mioma típico") + tela(276, 14, 250, 196, SARC_US, "suspeito de sarcoma") +
     t(139, 228, "borda nítida · sombras · calcificação · vasos em volta", { ali: "middle", tam: 11, cor: K.fraco }) + t(401, 228, "irregular · sem sombras · necrose · vasos centrais", { ali: "middle", tam: 11, cor: K.alerta }),
-    "O que diferencia, no ultrassom, o mioma típico da lesão que levanta suspeita.");
+    "Esquerda: nódulo redondo e bem delimitado, com sombras de borda e em persiana, uma calcificação e vasos que o contornam. Direita: massa grande, lobulada e heterogênea, com áreas de necrose de contorno irregular, nenhuma sombra e vasos desorganizados no centro (escore de cor 4).");
   const F_CURVA = fig(540, 200,
     `<line x1="50" y1="160" x2="510" y2="160" stroke="${K.linha}"/><line x1="50" y1="20" x2="50" y2="160" stroke="${K.linha}"/>` + t(512, 176, "idade", { ali: "end", tam: 11, cor: K.fraco }) + t(56, 20, "tamanho", { tam: 11, cor: K.fraco }) +
     `<line x1="330" y1="20" x2="330" y2="160" stroke="${K.ouro}" stroke-dasharray="5 4"/>` + t(334, 154, "menopausa", { tam: 11, cor: K.ouro, neg: true }) +
