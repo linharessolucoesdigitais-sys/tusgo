@@ -882,50 +882,67 @@ ${resumo([
   /* ======================================================================
      12/12 — Colo uterino: lesões benignas, câncer e nicho de cesárea
      ====================================================================== */
-  const F_COLO = fig(540, 210,
-    `<path d="M40 105 C40 60 120 50 230 52 L300 60 L470 70 C500 72 510 90 510 105 C510 120 500 138 470 140 L300 150 L230 158 C120 160 40 150 40 105Z" fill="${K.colo}"/>` +
-    `<path d="M300 60 L470 70 C500 72 510 90 510 105 C510 120 500 138 470 140 L300 150Z" fill="${K.mio}"/>` +
-    `<line x1="40" y1="105" x2="300" y2="105" stroke="${K.endoL}" stroke-width="5"/>` + `<path d="M300 105 Q400 92 470 105 Q400 118 300 105Z" fill="${K.endo}"/>` +
-    [[110, 80], [160, 128], [210, 76], [250, 132], [140, 92]].map(([x, y], i) => i < 3 ? `<path d="M${x} 104 L${x + 6} ${y}" stroke="${K.endoL}" stroke-width="2"/>` : circ(x, y, 8, K.agua, `stroke="#8fc3e3"`)).join("") +
-    rot(30, 30, 46, 104, "orifício externo") + rot(250, 30, 296, 104, "orifício interno") + rot(130, 190, 160, 112, "canal endocervical") + rot(300, 190, 250, 132, "cisto de Naboth") + rot(360, 30, 210, 80, "glândula") + t(420, 168, "corpo uterino", { tam: 12, cor: K.fraco }),
-    "Colo em corte sagital: canal, glândulas do estroma e o cisto de Naboth (glândula obstruída).");
-  /* colo em corte sagital na tela: estroma cinza, canal claro no meio */
-  const coloUS = (extra, canal = true) => A.setor(82, -24, 190, .8) + `<path d="M8 66 Q82 46 156 62 L156 118 Q82 134 8 114Z" fill="#646464"/>` + (canal ? `<path d="M8 90 L156 90" stroke="#c8c8c8" stroke-width="2.4"/>` : "") + extra;
-  const cisto = (x, y, r) => circ(x, y, r, "#060606") + `<path d="M${x - r * .8} ${y + r} L${x - r} ${y + r + 18} L${x + r} ${y + r + 18} L${x + r * .8} ${y + r}Z" fill="#9a9a9a" opacity=".55"/>`;
-  const F_BENIGNAS = fig(540, 226,
-    tela(12, 14, 164, 166, coloUS(cisto(46, 72, 8) + cisto(104, 104, 10) + cisto(132, 74, 6)), "Naboth") +
-    tela(188, 14, 164, 166, coloUS(`<path d="M8 90 L58 90 M118 90 L156 90" stroke="#c8c8c8" stroke-width="2.4"/>` + elip(86, 90, 30, 11, "#d0d0d0") + vasoC(118, 90, 3.14, 3, VERM, 2.4) + vasoC(104, 89, 3.1, 4, VERM, 1.8), false), "pólipo endocervical") +
-    tela(364, 14, 164, 166, coloUS(`<path d="M62 100 L58 166 L70 166 L68 102Z M118 100 L122 166 L110 166 L112 102Z" fill="#000" opacity=".8"/>` + circ(90, 96, 30, "#8a8a8a") + circ(90, 96, 28, "#424242") + redem(90, 96, [9, 17, 24]), false) + `<path d="M8 90 Q36 88 60 84" stroke="#c8c8c8" stroke-width="2.4" fill="none"/>`, "mioma cervical (FIGO 8)") +
-    t(94, 196, "anecoico, reforço atrás, sem fluxo", { ali: "middle", tam: 11, cor: K.fraco }) + t(94, 210, "→ nenhuma conduta", { ali: "middle", tam: 11, cor: K.verde, neg: true }) +
-    t(270, 196, "ecogênico no canal", { ali: "middle", tam: 11, cor: K.fraco }) + t(270, 210, "vaso único no pedículo", { ali: "middle", tam: 11, cor: K.fraco }) +
-    t(446, 196, "nódulo com sombras de borda", { ali: "middle", tam: 11, cor: K.fraco }) + t(446, 210, "desvia o canal", { ali: "middle", tam: 11, cor: K.fraco }),
-    "As três lesões benignas mais comuns do colo, em corte sagital transvaginal.");
-  const estagio = (x, nome, desc, inner) => `<g transform="translate(${x + 12} 18) scale(.82)"><path d="M10 40 L50 20 L110 20 L150 40" stroke="${K.linha}" stroke-width="2" fill="none"/>` +
-    `<path d="M40 30 Q80 14 120 30 L120 130 Q80 146 40 130Z" fill="${K.colo}"/>` + `<path d="M45 150 L115 150 L110 190 L50 190Z" fill="${K.endo}"/>` + t(80, 186, "vagina", { ali: "middle", tam: 9, cor: K.fraco }) +
-    elip(10, 80, 12, 30, "#f0e6d0") + elip(150, 80, 12, 30, "#f0e6d0") + inner + `</g>` + t(x + 78, 196, nome, { ali: "middle", neg: true }) + t(x + 78, 214, desc, { ali: "middle", tam: 11, cor: K.fraco });
-  const TUM = (rx, ry, dx = 0) => elip(80 + dx, 90, rx, ry, K.alerta, 'opacity=".75"');
-  const F_ESTAGIOS = fig(540, 226,
-    estagio(0, "IB", "só no colo", TUM(26, 30)) +
-    estagio(134, "IIA", "vagina (2/3 sup.)", TUM(26, 34) + `<path d="M60 130 L56 160 L80 160Z" fill="${K.alerta}" opacity=".75"/>`) +
-    estagio(268, "IIB", "paramétrio", TUM(30, 32) + `<path d="M50 90 Q20 80 4 84 L6 100 Q24 104 50 104Z" fill="${K.alerta}" opacity=".75"/>`) +
-    estagio(402, "IIIB", "parede / hidronefrose", TUM(32, 34) + `<path d="M50 84 L-10 70 L-10 110 L50 104Z" fill="${K.alerta}" opacity=".75"/>` + circ(-6, 40, 12, K.agua, `stroke="${K.vei}"`)),
-    "Estadiamento FIGO 2018 do câncer de colo (simplificado). Hidronefrose = IIIB.");
-  const telaParam = (inner, tit) => tela(10, 10, 240, 136, A.setor(120, -30, 190, .9) + elip(120, 72, 78, 50, "#4e4e4e") + elip(120, 72, 62, 40, "#6a6a6a") + `<ellipse cx="120" cy="72" rx="64" ry="42" fill="none" stroke="#d4d4d4" stroke-width="4"/>` + inner, tit);
+  const F_COLO = fig(540, 220,
+    /* vagina (manga) envolvendo o colo, fórnices */
+    `<path d="M20 70 L120 58 Q132 56 132 70 L132 150 Q132 164 120 162 L20 150Z" fill="${K.endo}" opacity=".7"/>` + t(40, 176, "vagina", { tam: 11, cor: K.fraco }) +
+    /* corpo e colo */
+    `<path d="M300 66 C340 36 470 34 512 70 C530 90 530 130 512 150 C470 186 340 184 300 154Z" fill="${K.mio}"/>` +
+    `<path d="M96 84 Q96 70 112 68 L300 62 L300 158 L112 152 Q96 150 96 136Z" fill="${K.colo}"/>` +
+    `<path d="M300 110 Q400 96 490 110 Q400 124 300 110Z" fill="${K.endo}"/>` + `<line x1="96" y1="110" x2="300" y2="110" stroke="${K.endoL}" stroke-width="5"/>` +
+    [[140, 96], [180, 124], [222, 94], [262, 126], [160, 92], [244, 124]].map(([x, y]) => `<path d="M${x} ${y > 110 ? 112 : 108} L${x + 6} ${y}" stroke="${K.endoL}" stroke-width="2.2"/>`).join("") +
+    circ(200, 136, 9, K.agua, `stroke="#8fc3e3"`) + circ(150, 82, 6, K.agua, `stroke="#8fc3e3"`) +
+    `<line x1="300" y1="56" x2="300" y2="164" stroke="${K.mio2}" stroke-dasharray="4 3"/>` +
+    rot(40, 30, 98, 110, "orifício externo") + rot(300, 30, 300, 110, "orifício interno (istmo)") + rot(96, 202, 170, 111, "canal endocervical") + rot(276, 202, 206, 142, "cisto de Naboth") + rot(160, 30, 222, 96, "glândulas") +
+    t(200, 60, "COLO (estroma)", { ali: "middle", tam: 11, cor: K.txt, neg: true }) + t(410, 160, "CORPO", { ali: "middle", tam: 11, cor: K.txt, neg: true }),
+    "Colo em corte sagital: o canal liga o orifício externo (na vagina) ao interno (no istmo). Em volta, o estroma com glândulas; o cisto de Naboth é uma glândula obstruída.");
+  /* colo ampliado na tela (TV sagital): estroma cinza, mucosa ecogênica em volta do canal */
+  const coloUS = (extra, o = {}) => A.setor(85, -30, 230, .85) + `<path d="M4 54 Q85 26 166 48 L166 160 Q85 186 4 150Z" fill="#666"/>` +
+    (o.semCanal ? "" : `<path d="M4 102 Q85 ${o.curva || 100} 166 98" stroke="#9c9c9c" stroke-width="12" fill="none"/><path d="M4 102 Q85 ${o.curva || 100} 166 98" stroke="#dadada" stroke-width="2.2" fill="none"/>`) + extra;
+  const cisto = (x, y, r) => elip(x, y + r + 10, r * .9, 9, "#9a9a9a", 'opacity=".55"') + circ(x, y, r, "#060606");
+  const F_BENIGNAS = fig(540, 262,
+    tela(8, 12, 170, 196, coloUS(cisto(46, 66, 11) + cisto(112, 132, 14) + cisto(136, 70, 8) + cisto(70, 140, 6)), "cistos de Naboth") +
+    tela(185, 12, 170, 196, coloUS(`<path d="M4 102 Q85 100 166 98" stroke="#9c9c9c" stroke-width="12" fill="none"/>` + elip(78, 101, 56, 17, "#0c0c0c") + elip(70, 101, 36, 12, "#d2d2d2") +
+      `<path d="M106 100 Q122 98 136 99" stroke="#bdbdbd" stroke-width="5" fill="none"/>` +
+      `<path d="M150 98 Q130 96 108 100 Q86 104 64 98" stroke="${VERM}" stroke-width="2.4" fill="none"/>`, { semCanal: true }) + t(162, 186, "vaso no pedículo", { ali: "end", tam: 9.5, cor: AMAR }), "pólipo endocervical") +
+    tela(362, 12, 170, 196, coloUS(`<path d="M48 134 L44 196 L58 196 L58 134Z M120 134 L124 196 L110 196 L110 134Z" fill="#000" opacity=".8"/>` + circ(84, 128, 38, "#8e8e8e") + circ(84, 128, 36, "#424242") + redem(84, 128, [10, 18, 26, 32]), { curva: 66 }), "mioma cervical (FIGO 8)") +
+    t(93, 228, "anecoicos, reforço atrás", { ali: "middle", tam: 11, cor: K.fraco }) + t(93, 243, "sem fluxo → nada a fazer", { ali: "middle", tam: 11, cor: K.verde, neg: true }) +
+    t(270, 228, "ecogênico no canal", { ali: "middle", tam: 11, cor: K.fraco }) + t(270, 243, "vaso único no pedículo", { ali: "middle", tam: 11, cor: K.fraco }) +
+    t(447, 228, "nódulo com sombras", { ali: "middle", tam: 11, cor: K.fraco }) + t(447, 243, "empurra o canal", { ali: "middle", tam: 11, cor: K.fraco }),
+    "As três lesões benignas mais comuns do colo, em corte sagital transvaginal ampliado.");
+  /* estadiamento: corte coronal esquemático (corpo, colo, vagina, paramétrios, paredes pélvicas, ureteres) */
+  const estagio = (x, nome, desc, tumor, o = {}) => `<g transform="translate(${x} 16)">` +
+    `<rect x="0" y="0" width="8" height="168" rx="3" fill="${K.osso}"/><rect x="118" y="0" width="8" height="168" rx="3" fill="${K.osso}"/>` +
+    `<path d="M44 74 L10 66 L10 116 L46 114Z M82 74 L116 66 L116 116 L80 114Z" fill="${K.gordura}" stroke="#e6d9a8"/>` +
+    `<path d="M28 6 Q63 -4 98 6 L90 66 L36 66Z" fill="${K.mio}"/>` + `<path d="M44 66 L82 66 L80 116 L46 116Z" fill="${K.colo}"/>` + `<path d="M46 116 L80 116 L76 168 L50 168Z" fill="${K.endo}"/>` +
+    `<path d="M18 0 Q22 60 30 92 Q36 108 50 118" stroke="${o.hidro ? "#6ea8dc" : K.vei}" stroke-width="${o.hidro ? 5 : 2.5}" fill="none"/><path d="M108 0 Q104 60 96 92 Q90 108 76 118" stroke="${K.vei}" stroke-width="2.5" fill="none"/>` +
+    tumor + (o.hidro ? `<ellipse cx="22" cy="8" rx="13" ry="9" fill="${K.agua}" stroke="${K.vei}" stroke-width="1.5"/>` + t(40, 12, "hidronefrose", { tam: 9, cor: K.vei, neg: true }) : "") + `</g>` +
+    t(x + 63, 204, nome, { ali: "middle", neg: true, tam: 13 }) + t(x + 63, 220, desc, { ali: "middle", tam: 11, cor: K.fraco });
+  const TU = d => `<path d="${d}" fill="${K.alerta}" opacity=".8"/>`;
+  const F_ESTAGIOS = fig(540, 232,
+    estagio(6, "IB", "só no colo", TU("M50 76 Q63 68 76 76 Q80 96 72 110 Q63 114 54 110 Q46 96 50 76Z")) +
+    estagio(140, "IIA", "2/3 superiores da vagina", TU("M50 76 Q63 68 76 76 Q80 100 76 116 L74 140 Q63 146 52 140 L50 116 Q46 100 50 76Z")) +
+    estagio(274, "IIB", "paramétrio", TU("M50 76 Q63 68 76 76 Q80 96 72 110 Q63 114 54 110 L46 106 L26 100 Q20 92 28 84 L46 82Z")) +
+    estagio(408, "IIIB", "parede ou hidronefrose", TU("M50 76 Q63 68 76 76 Q80 96 72 110 Q63 114 54 110 L46 108 L10 106 L10 78 L46 80Z"), { hidro: true }),
+    "Estadiamento FIGO 2018 do câncer de colo, em corte coronal esquemático. O tumor cresce para baixo (vagina) ou para os lados (paramétrio); quando chega à parede pélvica ou obstrui o ureter, é IIIB.");
+  const telaParam = (inner, tit) => tela(10, 10, 240, 136, A.setor(120, -30, 190, .9) + elip(120, 72, 80, 52, "#555") + elip(120, 72, 62, 40, "#727272") + `<ellipse cx="120" cy="72" rx="64" ry="42" fill="none" stroke="#d4d4d4" stroke-width="4"/>` + inner, tit);
   const F_PARAM = par(
-    fig(260, 176, telaParam(`<path d="M92 56 Q122 44 146 60 Q152 84 128 94 Q100 98 92 80Z" fill="#363636"/>` + vasoC(110, 66, .3, 4, VERM, 2) + vasoC(132, 78, 3.6, 3, AZUL, 2), "halo íntegro") + t(130, 168, "tumor restrito ao estroma", { ali: "middle", tam: 12 })),
-    fig(260, 176, telaParam(`<path d="M96 54 Q140 38 182 52 Q214 58 222 76 Q206 96 170 92 Q140 102 104 88Z" fill="#363636"/>` + vasoC(120, 66, .2, 5, VERM, 2) + vasoC(168, 74, 3.4, 4, AZUL, 2) + `<path d="M184 56 L196 48 M190 70 L204 70" stroke="${AMAR}" stroke-width="1.6"/>` + t(232, 40, "rompe o halo", { ali: "end", tam: 9.5, cor: AMAR }), "halo rompido") + t(130, 168, "invasão do paramétrio (IIB)", { ali: "middle", tam: 12, cor: K.alerta, neg: true }))
+    fig(260, 176, telaParam(`<path d="M92 56 Q122 44 146 60 Q152 84 128 94 Q100 98 92 80Z" fill="#262626"/>` + vasoC(110, 66, .3, 4, VERM, 2) + vasoC(132, 78, 3.6, 3, AZUL, 2), "halo íntegro") + t(130, 168, "tumor restrito ao estroma", { ali: "middle", tam: 12 })),
+    fig(260, 176, telaParam(`<path d="M96 54 Q140 38 182 52 Q214 58 222 76 Q206 96 170 92 Q140 102 104 88Z" fill="#262626"/>` + vasoC(120, 66, .2, 5, VERM, 2) + vasoC(168, 74, 3.4, 4, AZUL, 2) + `<path d="M184 56 L196 48 M190 70 L204 70" stroke="${AMAR}" stroke-width="1.6"/>` + t(232, 40, "rompe o halo", { ali: "end", tam: 9.5, cor: AMAR }), "halo rompido") + t(130, 168, "invasão do paramétrio (IIB)", { ali: "middle", tam: 12, cor: K.alerta, neg: true }))
   );
-  const F_NICHO = fig(540, 220, utero(150, 110, 1) +
-    `<path d="M200 66 L222 98 L246 66Z" fill="#111"/>` + cota(200, 56, 246, 56, "") + t(204, 46, "largura", { tam: 11, cor: K.verde, neg: true }) +
-    cota(262, 66, 262, 98, "") + t(268, 86, "profundidade (≥ 2 mm = nicho)", { tam: 11, cor: K.verde, neg: true }) +
-    cota(222, 100, 222, 116, "") + t(140, 140, "miométrio residual", { tam: 11, cor: K.alerta, neg: true }) + `<line x1="200" y1="136" x2="220" y2="110" stroke="${K.alerta}"/>` +
-    t(20, 24, "Nicho (istmocele) no local da histerotomia — corte sagital", { neg: true, tam: 12 }),
-    "Medidas do nicho: profundidade, largura, comprimento (no transversal) e miométrio residual.");
+  const F_NICHO = fig(540, 220,
+    utero(170, 112, 1) +
+    `<path d="M148 113 Q156 102 164 95 Q172 102 180 113Z" fill="#2a1c1a"/>` +
+    cota(148, 126, 180, 126, "") + t(146, 144, "largura", { tam: 11, cor: K.verde, neg: true }) +
+    cota(192, 95, 192, 111, "") + t(198, 106, "profundidade (≥ 2 mm = nicho)", { tam: 11, cor: K.verde, neg: true }) +
+    `<line x1="164" y1="86" x2="164" y2="94" stroke="${K.alerta}" stroke-width="2"/>` + rot(60, 40, 164, 89, "miométrio residual", { cor: K.alerta }) +
+    rot(60, 196, 120, 113, "canal cervical") + t(400, 196, "corpo uterino", { tam: 11, cor: K.fraco }) +
+    t(20, 24, "Nicho (istmocele) na cicatriz da cesárea — corte sagital, anterior em cima", { neg: true, tam: 12 }),
+    "Medidas do nicho: profundidade, largura, comprimento (no transversal) e miométrio residual, que é o que sobra entre o fundo do nicho e a serosa.");
   const F_NICHOUS = fig(540, 214,
     tela(14, 14, 330, 180, A.setor(165, -40, 250, .85) + `<g transform="matrix(1 0 0 1.35 0 -36.4)">` + usUtero(90, 104, .95) + `</g>` +
       `<path d="M104 103 Q110 86 121 71 Q132 86 140 103Z" fill="#060606"/>` + calip(104, 110, 140, 110, "") + calip(150, 71, 150, 102, "") + calip(121, 62, 121, 69, ""), "TV · sagital (anterior em cima)") +
     rot(360, 40, 125, 63, "miométrio residual") + rot(360, 82, 152, 86, "profundidade") + rot(360, 124, 140, 112, "largura") + rot(360, 166, 120, 94, "nicho (anecoico, triangular)") +
-    t(360, 200, "Parede anterior, no istmo; abre para o canal.", { tam: 11.5, cor: K.fraco }),
+    t(360, 200, "Abre para o canal, no istmo.", { tam: 11.5, cor: K.fraco }),
     "Como aparece: falha anecoica triangular na parede anterior do segmento inferior, aberta para a cavidade. O miométrio residual é o que sobra entre o fundo do nicho e a serosa.");
 
   C("2026-12-12", "45 min", `
