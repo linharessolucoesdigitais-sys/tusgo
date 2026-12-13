@@ -35,7 +35,7 @@
   /* caixas de texto */
   A.caixa = (tipo, titulo, html) => `<div class="box ${tipo}"><b class="t">${titulo}</b>${html}</div>`;
   A.exemplo = (titulo, html) => A.caixa("exemplo", titulo || "Exemplo", html);
-  A.pense = (pergunta, resposta) => `<details class="pense"><summary><b>Pare e pense:</b> ${pergunta}</summary><div>${resposta}</div></details>`;
+  A.pense = (pergunta, resposta) => `<details class="pense"><summary><b>Pare e pense:</b> ${pergunta} <span class="revelar">(toque aqui para ver a resposta)</span></summary><div>${resposta}</div></details>`;
   A.resumo = itens => `<div class="box resumo"><b class="t">Em resumo</b><ul>${itens.map(i => `<li>${i}</li>`).join("")}</ul></div>`;
   A.lead = s => `<p class="lead">${s}</p>`;
   window.AULA = A;
