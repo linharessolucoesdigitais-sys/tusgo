@@ -633,12 +633,19 @@ ${resumo([
     tela(14, 14, 250, 196, MIOMA_US, "mioma típico") + tela(276, 14, 250, 196, SARC_US, "suspeito de sarcoma") +
     t(139, 228, "borda nítida · sombras · calcificação · vasos em volta", { ali: "middle", tam: 11, cor: K.fraco }) + t(401, 228, "irregular · sem sombras · necrose · vasos centrais", { ali: "middle", tam: 11, cor: K.alerta }),
     "Esquerda: nódulo redondo e bem delimitado, com sombras de borda e em persiana, uma calcificação e vasos que o contornam. Direita: massa grande, lobulada e heterogênea, com áreas de necrose de contorno irregular, nenhuma sombra e vasos desorganizados no centro (escore de cor 4).");
-  const F_CURVA = fig(540, 200,
-    `<line x1="50" y1="160" x2="510" y2="160" stroke="${K.linha}"/><line x1="50" y1="20" x2="50" y2="160" stroke="${K.linha}"/>` + t(512, 176, "idade", { ali: "end", tam: 11, cor: K.fraco }) + t(56, 20, "tamanho", { tam: 11, cor: K.fraco }) +
-    `<line x1="330" y1="20" x2="330" y2="160" stroke="${K.ouro}" stroke-dasharray="5 4"/>` + t(334, 154, "menopausa", { tam: 11, cor: K.ouro, neg: true }) +
-    `<path d="M60 140 C150 120 250 70 330 64 C380 64 430 90 500 120" stroke="${K.verde}" stroke-width="3" fill="none"/>` + t(470, 112, "mioma", { tam: 12, cor: K.verde, neg: true, ali: "end" }) +
-    `<path d="M380 140 C420 120 460 70 500 32" stroke="${K.alerta}" stroke-width="3" fill="none"/>` + t(496, 52, "massa que cresce após a menopausa", { tam: 12, cor: K.alerta, neg: true, ali: "end" }),
-    "Sem hormônio, o mioma tende a encolher. Crescer na pós-menopausa (sem terapia hormonal) é sinal de alerta.");
+  const idX = a => 50 + (a - 20) * 7.5;
+  const F_CURVA = fig(540, 236,
+    `<line x1="50" y1="190" x2="510" y2="190" stroke="${K.linha}"/><line x1="50" y1="18" x2="50" y2="190" stroke="${K.linha}"/>` +
+    [20, 30, 40, 50, 60, 70, 80].map(a => `<line x1="${idX(a)}" y1="190" x2="${idX(a)}" y2="195" stroke="${K.linha}"/>` + t(idX(a), 208, a, { ali: "middle", tam: 10.5, cor: K.fraco })).join("") +
+    t(510, 226, "idade (anos)", { ali: "end", tam: 11, cor: K.fraco }) + t(56, 18, "tamanho do nódulo", { tam: 11, cor: K.fraco }) +
+    `<rect x="${idX(48)}" y="18" width="${idX(53) - idX(48)}" height="172" fill="${K.ouro}" opacity=".13"/>` + t(idX(50.5), 34, "menopausa", { ali: "middle", tam: 11, cor: K.ouro, neg: true }) +
+    `<path d="M${idX(28)} 186 C${idX(30)} 180 ${idX(31)} 166 ${idX(32)} 158 Q${idX(33.5)} 128 ${idX(35)} 150 C${idX(40)} 132 ${idX(45)} 96 ${idX(50)} 88 C${idX(55)} 90 ${idX(62)} 124 ${idX(78)} 154" stroke="${K.verde}" stroke-width="3" fill="none"/>` +
+    t(idX(33.5), 122, "gestação", { ali: "middle", tam: 10, cor: K.verde }) + t(idX(63), 178, "mioma sem hormônio: encolhe", { tam: 10.5, cor: K.verde, neg: true }) +
+    `<path d="M${idX(50)} 88 C${idX(58)} 86 ${idX(66)} 84 ${idX(78)} 82" stroke="${K.fraco}" stroke-width="2.2" stroke-dasharray="6 4" fill="none"/>` +
+    t(idX(67), 100, "com TH ou tamoxifeno:", { tam: 10.5, cor: K.fraco }) + t(idX(67), 113, "estável ou cresce pouco", { tam: 10.5, cor: K.fraco }) +
+    `<path d="M${idX(58)} 188 C${idX(61)} 178 ${idX(64)} 120 ${idX(66)} 34" stroke="${K.alerta}" stroke-width="3" fill="none"/>` + circ(idX(58), 188, 4, K.alerta) +
+    t(idX(67), 36, "novo ou crescendo,", { tam: 10.5, cor: K.alerta, neg: true }) + t(idX(67), 50, "sem hormônio: investigar", { tam: 10.5, cor: K.alerta, neg: true }),
+    "O mioma acompanha os hormônios: cresce no menacme (às vezes rápido na gestação) e encolhe após a menopausa. Na pós-menopausa, só a terapia hormonal ou o tamoxifeno explicam crescimento; sem eles, o crescimento é sinal de alerta.");
   const F_DOPAJ = par(
     fig(260, 170, tela(10, 10, 240, 130, ret(0, 0, 240, 130, "#2a2a2a") + circ(120, 70, 42, "#555"), "escala alta (±60 cm/s)") + t(130, 160, "parece 'sem fluxo'", { ali: "middle", tam: 12, cor: K.alerta, neg: true })),
     fig(260, 170, tela(10, 10, 240, 130, ret(0, 0, 240, 130, "#2a2a2a") + circ(120, 70, 42, "#555") + [[100, 50], [140, 60], [116, 90], [130, 76]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="9" ry="5" fill="#e0362c"/>`).join(""), "escala baixa (±5 cm/s)") + t(130, 160, "o fluxo lento aparece", { ali: "middle", tam: 12, cor: K.verde, neg: true }))
@@ -667,8 +674,34 @@ ${F_MIOxSARC}
 <tr><td>estável ou diminui na menopausa</td><td><b>cresce na pós-menopausa</b> sem hormônio</td></tr></table>
 
 <h3>3. O sinal mais valioso: o comportamento no tempo</h3>
+<p>Nenhuma imagem isolada separa com segurança mioma de sarcoma. Por isso, muitas vezes o dado mais útil não está na tela de hoje, e sim na <b>comparação com os exames anteriores</b>.</p>
 ${F_CURVA}
-<p>Como o mioma depende de hormônio, ele <b>diminui</b> depois da menopausa. Um nódulo que <b>aparece ou cresce</b> numa mulher na pós-menopausa, sem terapia hormonal, precisa ser investigado.</p>
+<h4>Por que o tempo ajuda</h4>
+<p>O mioma é <b>dependente de estrogênio e progesterona</b>. Ele segue os hormônios da paciente:</p>
+<ul>
+<li><b>No menacme</b> pode crescer, às vezes depressa (na gestação, sobretudo no 1º trimestre). Por isso, crescimento rápido antes da menopausa <b>não</b> é bom marcador de sarcoma (veja os mitos abaixo).</li>
+<li><b>Com análogo de GnRH</b> (menopausa induzida), encolhe.</li>
+<li><b>Após a menopausa</b>, sem hormônio, estabiliza e <b>encolhe</b>, muitas vezes calcificando.</li>
+</ul>
+<p>O sarcoma não depende desse estímulo: <b>cresce por conta própria</b>, em qualquer fase. Assim, o cenário que mais chama a atenção é o da <b>pós-menopausa</b>: um nódulo que <b>aparece</b> ou que <b>cresce</b> numa mulher sem terapia hormonal.</p>
+
+<h4>Antes de chamar de "crescimento", descarte as explicações benignas</h4>
+<ul>
+<li><b>Terapia hormonal</b> ou <b>tamoxifeno</b> (efeito estrogênico no útero);</li>
+<li><b>Obesidade</b>: o tecido adiposo produz estrogênio na pós-menopausa;</li>
+<li><b>Tumor produtor de estrogênio</b> no ovário (células da granulosa), que também espessa o endométrio;</li>
+<li><b>Erro de medida</b>: via diferente (abdominal × transvaginal), plano diferente ou lesões de borda mal definida medidas de outro jeito.</li>
+</ul>
+
+<h4>Como medir para poder comparar</h4>
+<ul>
+<li>Meça <b>os três diâmetros</b> do nódulo (e, se quiser, o volume: D1 × D2 × D3 × 0,52), sempre pela mesma via;</li>
+<li>Localize cada nódulo no laudo (parede, terço, FIGO), para que o próximo examinador saiba qual é qual;</li>
+<li>Peça os <b>exames anteriores</b> e escreva a comparação no laudo: "aumentou de 4,1 para 6,3 cm em 10 meses" vale muito mais que "nódulo de 6,3 cm".</li>
+</ul>
+${caixa("dica", "Para guardar", "<b>Estável há anos</b> → fala muito a favor de mioma. <b>Novo ou crescendo após a menopausa, sem hormônio</b> → investigar (RM com difusão e encaminhamento a ginecologista oncológico), mesmo que o aspecto pareça de mioma.")}
+${exemplo("Caso", "Mulher de 62 anos, menopausa aos 50, sem terapia hormonal. Há dois anos, nódulo intramural de 3,0 cm. Hoje: 5,8 cm, heterogêneo, com áreas císticas irregulares e fluxo central. <b>Raciocínio:</b> um mioma deveria ter encolhido nesse período. O crescimento, somado aos sinais do item 2, torna o caso <b>suspeito</b>: descrever a comparação no laudo e indicar RM e avaliação especializada.")}
+${pense("Paciente de 58 anos em uso de tamoxifeno após câncer de mama. Mioma conhecido passou de 3,5 para 4,0 cm em um ano, com aspecto típico. Qual a leitura?", "Crescimento discreto <b>explicado pelo tamoxifeno</b>, que tem efeito estrogênico no útero. Com aspecto típico (borda nítida, sombras, fluxo periférico), cabe acompanhar. Crescimento grande ou aparecimento de sinais suspeitos mudaria a conduta.")}
 
 <h3>4. Três mitos que a prova adora</h3>
 <ul>
