@@ -469,6 +469,25 @@ ${resumo([
   const focos = pts => pts.map(([x, y, c], i) => c ? circ(x, y, 2.6, "#7a5048") : elip(x, y, 2.6 + (i % 2), 1.8, K.endoL)).join("");
   const HIPER = "#a46d63";
   const uteroP = `<ellipse cx="80" cy="66" rx="70" ry="50" fill="${K.mio}"/>`, cavid = `<path d="M24 52 Q80 42 136 52 Q80 62 24 52Z" fill="${K.endo}"/>`;
+  /* interna × externa: corte sagital, parede posterior embaixo */
+  const AMA = "#ffd54f";
+  const lesaoUS = (cx, cy, rx, ry, s, pts) => mancha(cx, cy, rx, ry, s, "#4a4a4a") + pts.map(([x, y, c]) => c ? circ(x, y, 3.3, "#050505") : elip(x, y, 4, 2.6, "#e2e2e2")).join("");
+  const telaCamada = (x, inner) => `<g transform="translate(${x} 12)"><rect width="250" height="134" rx="6" fill="#000"/><rect x="4" y="4" width="242" height="126" rx="4" fill="#383838"/>${inner}</g>`;
+  const F_CAMADA = fig(540, 230,
+    telaCamada(14, `<ellipse cx="125" cy="60" rx="112" ry="46" fill="${MIO_US}"/>` +
+      lesaoUS(118, 64, 52, 15, 3, [[86, 62, 1], [104, 70], [122, 60, 1], [140, 70], [150, 62, 1], [96, 72, 1]]) +
+      faixa(125, 46, 82, 6, () => 3, x => (x > 66 && x < 172 ? 3 + 6 * Math.max(0, Math.sin(x * .2)) : 3)) + endo(125, 46, 82, 6) +
+      `<path d="M104 52 L100 62 M134 52 L137 63" stroke="${END_US}" stroke-width="2"/>` +
+      t(240, 128, "lesão encostada na ZJ", { ali: "end", cor: AMA, tam: 10 })) +
+    telaCamada(276, `<ellipse cx="125" cy="56" rx="112" ry="44" fill="${MIO_US}"/>` +
+      faixa(125, 40, 82, 6, () => 3, () => 3) + endo(125, 40, 82, 6) +
+      lesaoUS(125, 86, 44, 12, 5, [[100, 86, 1], [116, 92], [132, 84, 1], [148, 90], [124, 94, 1]]) +
+      mancha(125, 114, 40, 11, 1, "#161616") +
+      `<line x1="200" y1="58" x2="200" y2="48" stroke="${CAL}" stroke-width="1" stroke-dasharray="2 2"/>` + t(205, 57, "ZJ intacta", { cor: CAL, tam: 9.5 }) +
+      t(8, 126, "nódulo profundo", { cor: AMA, tam: 10 }) + `<line x1="80" y1="122" x2="92" y2="114" stroke="${AMA}" stroke-width="1.2"/>`) +
+    t(139, 168, "INTERNA", { ali: "middle", neg: true }) + t(139, 186, "nasce da zona juncional,", { ali: "middle", tam: 11, cor: K.fraco }) + t(139, 200, "de dentro para fora", { ali: "middle", tam: 11, cor: K.fraco }) +
+    t(401, 168, "EXTERNA", { ali: "middle", neg: true }) + t(401, 186, "nasce da serosa, de fora para dentro;", { ali: "middle", tam: 11, cor: K.fraco }) + t(401, 200, "músculo normal a separa da ZJ", { ali: "middle", tam: 11, cor: K.fraco }),
+    "Corte sagital, parede posterior embaixo. À direita, a lesão ocupa o miométrio externo posterior e continua com um nódulo de endometriose profunda atrás do útero; a zona juncional está preservada.");
   const F_PADRAO = fig(540, 250,
     [[14, "difusa", "sem músculo normal em volta", "toda a parede, sem limite", uteroP + `<path d="M11 70 Q30 60 50 66 Q66 58 82 66 Q100 58 116 66 Q134 60 149 70 A70 50 0 0 1 11 70Z" fill="${K.mio2}"/>` + cavid +
         focos([[30, 84], [52, 98, 1], [70, 80], [92, 104], [108, 84, 1], [128, 92], [46, 76], [84, 92, 1], [118, 102], [62, 110]])],
@@ -522,10 +541,25 @@ ${pense("Por que um útero com adenomiose costuma ter contorno regular, enquanto
 <h3>3. Como descrever no laudo</h3>
 <ul>
 <li><b>Localização</b>: parede anterior, posterior, fundo, laterais.</li>
-<li><b>Interna ou externa</b>: a <b>interna</b> parte da zona juncional (é a clássica); a <b>externa</b> parte da serosa, de fora para dentro, e costuma estar ligada a <b>endometriose profunda posterior</b> (nódulos no Douglas aderidos ao útero).</li>
+<li><b>Interna ou externa</b> (veja abaixo) e <b>camadas acometidas</b>: zona juncional, miométrio médio, miométrio externo.</li>
 <li><b>Padrão</b>: difusa, focal ou adenomioma (veja abaixo).</li>
 <li><b>Presença de cistos</b>, <b>camadas acometidas</b> e <b>extensão</b>: leve (&lt; 25% do miométrio), moderada (25–50%) ou grave (&gt; 50%), por estimativa visual.</li>
 </ul>
+<h4>Interna × externa: de onde a doença parte</h4>
+<p>O útero tem duas "portas de entrada" para o endométrio ectópico, e cada uma gera uma forma de adenomiose:</p>
+<ul>
+<li><b>Adenomiose interna</b> (a clássica): o endométrio da própria cavidade <b>invade o músculo atravessando a zona juncional</b>, de dentro para fora. Por isso vem com ZJ irregular ou interrompida, linhas e brotos subendometriais. Costuma ser difusa e predomina em mulheres mais velhas, multíparas ou com cirurgia uterina prévia (curetagem, cesárea).</li>
+<li><b>Adenomiose externa</b>: a doença <b>entra pelo lado de fora</b>. Um foco de <b>endometriose profunda</b> aderido à serosa (no Douglas, na região retrocervical, no reto ou na bexiga) infiltra o útero em direção à cavidade. Por isso a lesão fica no <b>miométrio externo</b>, quase sempre na <b>parede posterior</b>, costuma ser <b>focal</b> e <b>não toca a zona juncional</b>: entre ela e o endométrio sobra músculo normal. É mais comum em mulheres jovens, nulíparas, com dor e infertilidade.</li>
+</ul>
+${F_CAMADA}
+<table><tr><th></th><th>Interna</th><th>Externa</th></tr>
+<tr><td>Ponto de partida</td><td>zona juncional</td><td>serosa</td></tr>
+<tr><td>Camada</td><td>miométrio interno (pode chegar ao médio)</td><td>miométrio externo</td></tr>
+<tr><td>Zona juncional</td><td>irregular ou interrompida</td><td>preservada</td></tr>
+<tr><td>Padrão habitual</td><td>difusa</td><td>focal, parede posterior</td></tr>
+<tr><td>Associação</td><td>multiparidade, cirurgia uterina</td><td><b>endometriose profunda posterior</b></td></tr></table>
+${caixa("dica", "Na prática", "Achou adenomiose externa posterior? Procure endometriose profunda: nódulo retrocervical, do reto ou do retossigmoide, e faça o <b>sliding sign</b>. O caminho inverso também vale: em toda paciente com endometriose profunda, examine o miométrio externo posterior. Na RM, essa forma é chamada de adenomiose focal do miométrio externo (FAOM).")}
+${pense("Lesão heterogênea com pequenos cistos no terço externo da parede posterior, separada do endométrio por músculo normal, colada a um nódulo hipoecogênico retrocervical. Interna ou externa? O que mais procurar?", "<b>Adenomiose externa</b>, que nasce da serosa a partir de um foco de endometriose profunda. Procure outros nódulos (retossigmoide, ligamentos uterossacros), endometriomas e o sliding sign, que pode estar negativo pelo bloqueio do Douglas.")}
 <h4>Difusa, focal ou adenomioma: olhe o que está em volta da lesão</h4>
 <p>A classificação do MUSA não depende do tamanho da lesão, e sim do <b>tecido que a cerca</b>:</p>
 ${F_PADRAO}
