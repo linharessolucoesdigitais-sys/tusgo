@@ -420,19 +420,47 @@ ${resumo([
     "Interna: o endométrio invade a partir da zona juncional. Externa: parte da serosa, ligada à endometriose profunda.");
   const ladrilho = (x, y, nome, inner, tipo) => `<g transform="translate(${x} ${y})"><rect width="160" height="92" rx="6" fill="#000"/>${inner}</g>` + t(x + 80, y + 108, nome, { ali: "middle", tam: 11.5, neg: true, cor: tipo === "d" ? K.verde : K.txt });
   const FUND = `<rect x="6" y="6" width="148" height="80" rx="4" fill="#5a5a5a"/><path d="M14 46 Q80 30 146 46 Q80 60 14 46Z" fill="#a8a8a8"/>`;
+  /* telas dos sinais indiretos: corte sagital com endométrio (claro) e zona juncional (faixa escura) */
+  const MIO_US = "#6a6a6a", ZJ_US = "#121212", END_US = "#b4b4b4";
+  const meiaEnd = (x, cx, rx, ry) => Math.abs(x - cx) >= rx ? 0 : ry * Math.sqrt(1 - ((x - cx) / rx) ** 2);
+  /* faixa em volta do endométrio: espessura por posição (cima e baixo) */
+  const faixa = (cx, cy, rx, ry, gCima, gBaixo) => {
+    const xs = []; for (let x = cx - rx - 6; x <= cx + rx + 6; x += 3) xs.push(x);
+    const cima = xs.map(x => `${x} ${(cy - meiaEnd(x, cx, rx, ry) - gCima(x) * Math.min(1, (rx + 6 - Math.abs(x - cx)) / 8)).toFixed(1)}`);
+    const baixo = xs.slice().reverse().map(x => `${x} ${(cy + meiaEnd(x, cx, rx, ry) + gBaixo(x) * Math.min(1, (rx + 6 - Math.abs(x - cx)) / 8)).toFixed(1)}`);
+    return `<path d="M${cima.join(" L")} L${baixo.join(" L")}Z" fill="${ZJ_US}"/>`;
+  };
+  const endo = (cx, cy, rx, ry) => `<path d="M${cx - rx} ${cy} Q${cx} ${cy - 2 * ry} ${cx + rx} ${cy} Q${cx} ${cy + 2 * ry} ${cx - rx} ${cy}Z" fill="${END_US}"/>`;
+  const marca = (x, y, cor = "#ffd54f") => `<path d="M${x - 5} ${y - 9} L${x + 5} ${y - 9} L${x} ${y - 1}Z" fill="${cor}"/>`;
+  const CAL = "#7fd3ff", calX = (x, y) => `<path d="M${x - 3} ${y - 3} L${x + 3} ${y + 3} M${x - 3} ${y + 3} L${x + 3} ${y - 3}" stroke="${CAL}" stroke-width="1.4"/>`;
+  const medida = (x, y1, y2, s) => calX(x, y1) + calX(x, y2) + `<line x1="${x}" y1="${y1 + 4}" x2="${x}" y2="${y2 - 4}" stroke="${CAL}" stroke-width="1" stroke-dasharray="2 2"/>` + t(x + 6, (y1 + y2) / 2 + 4, s, { cor: CAL, tam: 10, neg: true });
+  /* paredes assimétricas: anterior fina, posterior espessa; endométrio empurrado para a frente */
+  const ASSIM = `<path d="M8 40 Q14 10 80 9 Q146 10 152 40 Q154 86 80 87 Q6 86 8 40Z" fill="${MIO_US}"/>` +
+    faixa(80, 33, 62, 4, () => 3, () => 3) + endo(80, 33, 62, 4) +
+    medida(36, 11, 25, "A") + medida(36, 41, 84, "P") + t(150, 82, "P ≫ A", { ali: "end", cor: CAL, tam: 10, neg: true });
+  /* ZJ irregular: espessura muda o tempo todo, com digitações para dentro do músculo */
+  const ZJ_IRREG = `<rect x="6" y="6" width="148" height="80" rx="4" fill="${MIO_US}"/>` +
+    faixa(80, 46, 58, 8, x => 3 + 6 * Math.max(0, Math.sin(x * .13)) + 5 * Math.max(0, Math.sin(x * .29 + 1)) + 4 * Math.max(0, Math.sin(x * .53 + 2)), x => 3 + 6 * Math.max(0, Math.sin(x * .17 + 2)) + 5 * Math.max(0, Math.sin(x * .31 + 4)) + 4 * Math.max(0, Math.sin(x * .59))) +
+    endo(80, 46, 58, 8) + t(146, 18, "espessura variável", { ali: "end", cor: "#ffd54f", tam: 9.5 });
+  /* ZJ interrompida: faixa fina e regular, mas some em dois trechos (o endométrio encosta no músculo) */
+  const gap = (x1, x2, ya, yb) => `<rect x="${x1}" y="${ya}" width="${x2 - x1}" height="${yb - ya}" fill="${MIO_US}"/>`;
+  const ZJ_INTERR = `<rect x="6" y="6" width="148" height="80" rx="4" fill="${MIO_US}"/>` +
+    faixa(80, 46, 58, 8, () => 5, () => 5) + gap(66, 82, 26, 39) + gap(102, 114, 53, 66) + endo(80, 46, 58, 8) +
+    `<path d="M73 40 L71 28 M76 40 L78 30" stroke="${END_US}" stroke-width="2"/>` +
+    marca(74, 24) + `<path d="M108 70 L103 79 L113 79Z" fill="#ffd54f"/>`;
   const F_SINAIS = fig(540, 390,
     t(14, 22, "SINAIS DIRETOS (o endométrio ectópico é visto)", { neg: true, cor: K.verde, tam: 12 }) +
     ladrilho(14, 30, "cistos miometriais", FUND + circ(50, 68, 7, "#050505") + circ(110, 24, 6, "#050505") + circ(122, 70, 5, "#050505"), "d") +
     ladrilho(190, 30, "ilhas hiperecogênicas", FUND + elip(44, 70, 10, 6, "#dcdcdc") + elip(118, 22, 9, 6, "#dcdcdc"), "d") +
     ladrilho(366, 30, "linhas e brotos subendom.", FUND + [40, 70, 100, 124].map(x => `<line x1="${x}" y1="40" x2="${x + 3}" y2="22" stroke="#efefef" stroke-width="2.5"/>` + circ(x + 4, 20, 3, "#efefef")).join(""), "d") +
     t(14, 162, "SINAIS INDIRETOS (consequências)", { neg: true, tam: 12 }) +
-    ladrilho(14, 170, "útero globoso", `<ellipse cx="80" cy="46" rx="62" ry="40" fill="#5a5a5a"/><path d="M30 46 Q80 34 130 46 Q80 58 30 46Z" fill="#a8a8a8"/>`) +
-    ladrilho(190, 170, "paredes assimétricas", `<path d="M10 40 Q80 20 150 40 L150 80 Q80 90 10 80Z" fill="#5a5a5a"/><path d="M14 36 Q80 28 146 36 Q80 44 14 36Z" fill="#a8a8a8"/>`) +
-    ladrilho(366, 170, "sombras em leque", FUND + Array.from({ length: 8 }, (_, k) => `<path d="M${30 + k * 14} 52 L${28 + k * 14} 90 L${33 + k * 14} 90 L${34 + k * 14} 52Z" fill="#000" opacity=".8"/>`).join("")) +
+    ladrilho(14, 170, "útero globoso", `<ellipse cx="80" cy="46" rx="56" ry="39" fill="#5a5a5a"/><path d="M34 46 Q80 34 126 46 Q80 58 34 46Z" fill="#a8a8a8"/><ellipse cx="80" cy="46" rx="70" ry="22" fill="none" stroke="#ffd54f" stroke-width="1.2" stroke-dasharray="4 3"/>` + t(152, 82, "--- normal", { ali: "end", cor: "#ffd54f", tam: 9.5 })) +
+    ladrilho(190, 170, "paredes assimétricas", ASSIM) +
+    ladrilho(366, 170, "sombras em leque", FUND + Array.from({ length: 9 }, (_, k) => { const x = 36 + k * 11, b = 80 + (x - 80) * 1.6; return `<path d="M${x - 1.5} 52 L${b - 3} 86 L${b + 3} 86 L${x + 1.5} 52Z" fill="#000" opacity=".85"/>`; }).join("")) +
     ladrilho(14, 280, "vasos translesionais", FUND + [50, 80, 110].map(x => `<line x1="${x}" y1="10" x2="${x + 4}" y2="84" stroke="#e0362c" stroke-width="3"/>`).join("")) +
-    ladrilho(190, 280, "zona juncional irregular", `<rect x="6" y="6" width="148" height="80" rx="4" fill="#5a5a5a"/><path d="M14 46 Q30 22 50 34 Q70 18 90 32 Q110 20 146 46 Q110 70 90 58 Q70 74 50 60 Q30 72 14 46Z" fill="#3a3a3a"/><path d="M22 46 Q80 34 138 46 Q80 58 22 46Z" fill="#a8a8a8"/>`) +
-    ladrilho(366, 280, "zona juncional interrompida", `<rect x="6" y="6" width="148" height="80" rx="4" fill="#5a5a5a"/><path d="M14 46 Q80 22 146 46 Q80 70 14 46Z" fill="#3a3a3a"/><path d="M22 46 Q80 34 138 46 Q80 58 22 46Z" fill="#a8a8a8"/><rect x="74" y="26" width="10" height="12" fill="#5a5a5a"/>`),
-    "MUSA revisado (2022): 3 sinais diretos e 6 indiretos.");
+    ladrilho(190, 280, "zona juncional irregular", ZJ_IRREG) +
+    ladrilho(366, 280, "zona juncional interrompida", ZJ_INTERR),
+    "MUSA revisado (2022): 3 sinais diretos e 6 indiretos. Nas três últimas, a faixa escura em volta do endométrio é a zona juncional: normalmente fina e regular.");
   /* borda irregular (sem cápsula) para os focos de adenomiose */
   const mancha = (cx, cy, rx, ry, s, cor) => `<path d="` + Array.from({ length: 28 }, (_, k) => {
     const a = k / 28 * 2 * Math.PI, f = 1 + .13 * Math.sin(5 * a + s) + .07 * Math.sin(9 * a + 2 * s);
@@ -481,10 +509,12 @@ ${F_SINAIS}
 </ul>
 <h4>Sinais indiretos — você vê a consequência</h4>
 <ul>
-<li><b>Útero globoso</b> (arredondado) e <b>paredes assimétricas</b>: o músculo engrossou mais de um lado;</li>
+<li><b>Útero globoso</b>: arredondado, em vez de alongado (o anteroposterior cresce mais que o comprimento);</li>
+<li><b>Paredes assimétricas</b>: a parede mais acometida (em geral a posterior) fica bem mais grossa que a oposta, e o endométrio é empurrado para o lado mais fino. Meça as duas paredes no mesmo corte;</li>
 <li><b>Sombras em leque</b>: faixas finas alternadas, pela mistura de músculo hipertrofiado e focos de endométrio;</li>
 <li><b>Vascularização translesional</b>: os vasos atravessam a área (não há cápsula para contornar);</li>
-<li><b>Zona juncional irregular</b> ou <b>interrompida</b>: a fronteira endométrio–músculo foi invadida.</li>
+<li><b>Zona juncional irregular</b>: a ZJ é a faixa hipoecogênica fina entre o endométrio e o miométrio, normalmente de espessura regular. Na adenomiose ela fica <b>de espessura variável</b>, com reentrâncias que avançam para dentro do músculo;</li>
+<li><b>Zona juncional interrompida</b>: a faixa pode até ser fina, mas <b>some em alguns trechos</b>: ali o endométrio encosta direto no músculo, muitas vezes por onde passa uma linha ou broto. Ambas são mais bem vistas no <b>3D coronal</b>.</li>
 </ul>
 ${caixa("dica", "Para guardar", "<b>3 diretos</b> (cistos, ilhas, linhas/brotos) + <b>6 indiretos</b> (globoso, assimetria, leque, translesional, ZJ irregular, ZJ interrompida). Os diretos são mais específicos; um sinal indireto isolado — só o leque, por exemplo — sustenta pouco o diagnóstico.")}
 ${pense("Por que um útero com adenomiose costuma ter contorno regular, enquanto o miomatoso fica lobulado?", "Porque a adenomiose infiltra o músculo de modo difuso e engrossa a parede por igual (útero globoso), sem formar uma 'bola' que abaula a superfície, como faz o mioma.")}
