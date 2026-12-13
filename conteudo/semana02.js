@@ -919,7 +919,7 @@ ${resumo([
     t(x + 63, 204, nome, { ali: "middle", neg: true, tam: 13 }) + t(x + 63, 220, desc, { ali: "middle", tam: 11, cor: K.fraco });
   const TU = d => `<path d="${d}" fill="${K.alerta}" opacity=".8"/>`;
   const F_ESTAGIOS = fig(540, 232,
-    estagio(6, "IB", "só no colo", TU("M50 76 Q63 68 76 76 Q80 96 72 110 Q63 114 54 110 Q46 96 50 76Z")) +
+    estagio(6, "IB", "no colo, já visível", TU("M50 76 Q63 68 76 76 Q80 96 72 110 Q63 114 54 110 Q46 96 50 76Z")) +
     estagio(140, "IIA", "2/3 superiores da vagina", TU("M50 76 Q63 68 76 76 Q80 100 76 116 L74 140 Q63 146 52 140 L50 116 Q46 100 50 76Z")) +
     estagio(274, "IIB", "paramétrio", TU("M50 76 Q63 68 76 76 Q80 96 72 110 Q63 114 54 110 L46 106 L26 100 Q20 92 28 84 L46 82Z")) +
     estagio(408, "IIIB", "parede ou hidronefrose", TU("M50 76 Q63 68 76 76 Q80 96 72 110 Q63 114 54 110 L46 108 L10 106 L10 78 L46 80Z"), { hidro: true }),
@@ -975,12 +975,20 @@ ${F_BENIGNAS}
 </ul>
 ${F_PARAM}
 ${F_ESTAGIOS}
-<table><tr><th>FIGO 2018 (resumo)</th><th></th></tr>
-<tr><td>IB1 / IB2 / IB3</td><td>restrito ao colo: ≤ 2 cm / &gt; 2 a 4 cm / &gt; 4 cm</td></tr>
-<tr><td>IIA / IIB</td><td>2/3 superiores da vagina / paramétrio</td></tr>
-<tr><td>IIIA / IIIB</td><td>1/3 inferior da vagina / parede pélvica ou hidronefrose</td></tr>
-<tr><td>IIIC1 / IIIC2</td><td>linfonodos pélvicos / para-aórticos</td></tr>
-<tr><td>IVA / IVB</td><td>bexiga ou reto / metástase a distância</td></tr></table>
+<table><tr><th>FIGO 2018</th><th>Definição</th></tr>
+<tr><td><b>I</b></td><td>restrito ao colo (a extensão ao corpo uterino não muda o estádio)</td></tr>
+<tr><td>IA1 / IA2</td><td>só <b>microscópico</b>: invasão em profundidade &lt; 3 mm / ≥ 3 e &lt; 5 mm. <b>Não aparece no ultrassom</b></td></tr>
+<tr><td>IB1 / IB2 / IB3</td><td>invasão ≥ 5 mm (em geral, lesão visível), pelo maior diâmetro: ≤ 2 cm / &gt; 2 e ≤ 4 cm / &gt; 4 cm</td></tr>
+<tr><td><b>II</b></td><td>além do colo, sem chegar ao terço inferior da vagina nem à parede pélvica</td></tr>
+<tr><td>IIA1 / IIA2</td><td>2/3 superiores da vagina, <b>sem</b> paramétrio: ≤ 4 cm / &gt; 4 cm</td></tr>
+<tr><td>IIB</td><td>paramétrio, sem chegar à parede pélvica</td></tr>
+<tr><td><b>III</b></td><td>terço inferior da vagina, parede pélvica, rim ou linfonodos</td></tr>
+<tr><td>IIIA</td><td>terço inferior da vagina, sem chegar à parede</td></tr>
+<tr><td>IIIB</td><td>parede pélvica e/ou <b>hidronefrose</b> ou rim excluso</td></tr>
+<tr><td>IIIC1 / IIIC2</td><td>linfonodos pélvicos / para-aórticos (anota-se "r" se por imagem, "p" se por patologia)</td></tr>
+<tr><td><b>IV</b></td><td>além da pelve ou mucosa de órgão vizinho</td></tr>
+<tr><td>IVA / IVB</td><td><b>mucosa</b> da bexiga ou do reto (edema bolhoso não basta) / metástase a distância</td></tr></table>
+${caixa("dica", "Por que a figura começa no IB", "O IA é definido pelo microscópio (profundidade de invasão em mm): a lesão não é vista no exame nem na imagem. Todo tumor que o ultrassom consegue mostrar e medir, ainda restrito ao colo, já é <b>IB</b>, e o tamanho escolhe IB1, IB2 ou IB3. Desde 2018, a imagem (US, RM, TC, PET) pode ser usada para estadiar.")}
 ${exemplo("Caso", "Mulher de 48 anos com sinusorragia; biópsia: carcinoma escamoso. TV: massa de 3,5 cm no colo, halo ecogênico preservado, vagina e paramétrios livres; rins sem hidronefrose. Estádio provável: <b>IB2</b> (restrito ao colo, &gt; 2 e ≤ 4 cm).")}
 ${caixa("prova", "Na prova (2022)", "A correta envolvia invasão parametrial (perda do halo ecogênico). Erradas: “útil só acima do estágio 2”, “o Doppler acrescenta pouco”, “alta acurácia para linfonodos”, “o reto é de difícil avaliação”.")}
 
