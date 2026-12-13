@@ -433,12 +433,27 @@ ${resumo([
     ladrilho(190, 280, "zona juncional irregular", `<rect x="6" y="6" width="148" height="80" rx="4" fill="#5a5a5a"/><path d="M14 46 Q30 22 50 34 Q70 18 90 32 Q110 20 146 46 Q110 70 90 58 Q70 74 50 60 Q30 72 14 46Z" fill="#3a3a3a"/><path d="M22 46 Q80 34 138 46 Q80 58 22 46Z" fill="#a8a8a8"/>`) +
     ladrilho(366, 280, "zona juncional interrompida", `<rect x="6" y="6" width="148" height="80" rx="4" fill="#5a5a5a"/><path d="M14 46 Q80 22 146 46 Q80 70 14 46Z" fill="#3a3a3a"/><path d="M22 46 Q80 34 138 46 Q80 58 22 46Z" fill="#a8a8a8"/><rect x="74" y="26" width="10" height="12" fill="#5a5a5a"/>`),
     "MUSA revisado (2022): 3 sinais diretos e 6 indiretos.");
-  const F_PADRAO = fig(540, 180,
-    [[14, "difusa", `<ellipse cx="80" cy="70" rx="66" ry="42" fill="${K.mio2}"/>` + [[50, 60], [80, 86], [110, 58], [96, 76], [64, 82]].map(([x, y]) => circ(x, y, 4, K.endo)).join("")],
-     [190, "focal", `<ellipse cx="80" cy="70" rx="66" ry="42" fill="${K.mio}"/><ellipse cx="54" cy="76" rx="28" ry="22" fill="${K.mio2}"/>` + circ(48, 72, 4, K.endo) + circ(62, 82, 3, K.endo)],
-     [366, "adenomioma", `<ellipse cx="80" cy="70" rx="66" ry="42" fill="${K.mio}"/><ellipse cx="80" cy="70" rx="30" ry="24" fill="${K.mio2}" stroke="${K.mio2}" stroke-dasharray="3 3"/>` + circ(74, 66, 3, K.endo) + circ(88, 76, 3, K.endo)]].map(([x, n, inner]) =>
-      `<g transform="translate(${x} 12)"><rect width="160" height="130" rx="8" fill="${K.fundo}"/>${inner}</g>` + t(x + 80, 166, n, { ali: "middle", neg: true })).join(""),
-    "Difusa (espalhada), focal (uma região) e adenomioma (focal, com aspecto de nódulo mal definido).");
+  /* borda irregular (sem cápsula) para os focos de adenomiose */
+  const mancha = (cx, cy, rx, ry, s, cor) => `<path d="` + Array.from({ length: 28 }, (_, k) => {
+    const a = k / 28 * 2 * Math.PI, f = 1 + .13 * Math.sin(5 * a + s) + .07 * Math.sin(9 * a + 2 * s);
+    return (k ? "L" : "M") + (cx + rx * f * Math.cos(a)).toFixed(1) + " " + (cy + ry * f * Math.sin(a)).toFixed(1);
+  }).join(" ") + `Z" fill="${cor}"/>`;
+  const focos = pts => pts.map(([x, y, c], i) => c ? circ(x, y, 2.6, "#7a5048") : elip(x, y, 2.6 + (i % 2), 1.8, K.endoL)).join("");
+  const HIPER = "#a46d63";
+  const uteroP = `<ellipse cx="80" cy="66" rx="70" ry="50" fill="${K.mio}"/>`, cavid = `<path d="M24 52 Q80 42 136 52 Q80 62 24 52Z" fill="${K.endo}"/>`;
+  const F_PADRAO = fig(540, 250,
+    [[14, "difusa", "sem músculo normal em volta", "toda a parede, sem limite", uteroP + `<path d="M11 70 Q30 60 50 66 Q66 58 82 66 Q100 58 116 66 Q134 60 149 70 A70 50 0 0 1 11 70Z" fill="${K.mio2}"/>` + cavid +
+        focos([[30, 84], [52, 98, 1], [70, 80], [92, 104], [108, 84, 1], [128, 92], [46, 76], [84, 92, 1], [118, 102], [62, 110]])],
+     [190, "focal", "músculo normal em volta", "da maior parte da borda", uteroP + cavid + mancha(58, 90, 26, 16, 1, K.mio2) + focos([[48, 86], [62, 96, 1], [70, 86], [50, 98]])],
+     [366, "adenomioma", "focal + anel de músculo", "hipertrofiado: parece nódulo", `<ellipse cx="80" cy="62" rx="72" ry="54" fill="${K.mio}"/>` + `<path d="M24 46 Q80 36 136 46 Q80 54 24 46Z" fill="${K.endo}"/>` +
+        elip(80, 98, 42, 28, K.mio) + elip(80, 90, 36, 25, HIPER) + elip(80, 90, 29, 19.5, "none", 'stroke="#8d5a51" stroke-width="1" opacity=".6"') + elip(80, 90, 23, 15, "none", 'stroke="#8d5a51" stroke-width="1" opacity=".6"') +
+        mancha(80, 90, 16, 11, 4, K.mio2) + focos([[73, 88], [84, 94, 1], [88, 86], [77, 95]])]].map(([x, n, l1, l2, inner]) =>
+      `<g transform="translate(${x} 12)"><rect width="160" height="134" rx="8" fill="#fff" stroke="#e4e0d5"/>${inner}</g>` + t(x + 80, 168, n, { ali: "middle", neg: true }) +
+      t(x + 80, 186, l1, { ali: "middle", tam: 10.5, cor: K.fraco }) + t(x + 80, 200, l2, { ali: "middle", tam: 10.5, cor: K.fraco })).join("") +
+    `<rect x="14" y="214" width="12" height="12" rx="2" fill="${K.mio}"/>` + t(30, 224, "músculo normal", { tam: 10.5 }) +
+    `<rect x="130" y="214" width="12" height="12" rx="2" fill="${K.mio2}"/>` + t(146, 224, "área de adenomiose (cistos, ilhas)", { tam: 10.5 }) +
+    `<rect x="346" y="214" width="12" height="12" rx="2" fill="${HIPER}"/>` + t(362, 224, "músculo hipertrofiado", { tam: 10.5 }),
+    "A pergunta é o que está em volta da lesão: nada de músculo normal (difusa), músculo normal (focal) ou um anel de músculo engrossado que a transforma num falso nódulo (adenomioma).");
 
   C("2026-12-10", "45 min", `
 ${lead("Adenomiose é uma das causas mais frequentes de cólica menstrual forte e sangramento aumentado — e uma das mais subdiagnosticadas. Ela tem uma lógica simples: <b>o endométrio está onde não deveria, dentro do músculo</b>. Se você entender isso, todos os sinais de ultrassom passam a fazer sentido, em vez de serem uma lista para decorar.")}
@@ -478,14 +493,30 @@ ${pense("Por que um útero com adenomiose costuma ter contorno regular, enquanto
 <ul>
 <li><b>Localização</b>: parede anterior, posterior, fundo, laterais.</li>
 <li><b>Interna ou externa</b>: a <b>interna</b> parte da zona juncional (é a clássica); a <b>externa</b> parte da serosa, de fora para dentro, e costuma estar ligada a <b>endometriose profunda posterior</b> (nódulos no Douglas aderidos ao útero).</li>
-<li><b>Padrão</b>: difusa, focal ou <b>adenomioma</b> (forma focal que lembra um nódulo, porém de borda mal definida e sem pseudocápsula).</li>
-<li><b>Presença de cistos</b>, <b>camadas acometidas</b> e <b>extensão</b> (proporção do miométrio envolvida).</li>
+<li><b>Padrão</b>: difusa, focal ou adenomioma (veja abaixo).</li>
+<li><b>Presença de cistos</b>, <b>camadas acometidas</b> e <b>extensão</b>: leve (&lt; 25% do miométrio), moderada (25–50%) ou grave (&gt; 50%), por estimativa visual.</li>
 </ul>
+<h4>Difusa, focal ou adenomioma: olhe o que está em volta da lesão</h4>
+<p>A classificação do MUSA não depende do tamanho da lesão, e sim do <b>tecido que a cerca</b>:</p>
 ${F_PADRAO}
+<ul>
+<li><b>Difusa</b>: os focos estão espalhados pela parede e se misturam ao músculo sem deixar <b>músculo normal em volta</b>. Não dá para "contornar" a lesão: ela não tem começo nem fim nítidos. Na dúvida entre focal e difusa, <b>laudar como difusa</b>.</li>
+<li><b>Focal</b>: a doença ocupa uma região e está cercada de <b>músculo normal</b> em mais de 25% do seu contorno. Parece uma <b>mancha</b>: área heterogênea, com cistos, ilhas ou estrias, de borda imprecisa, que <b>não faz volume</b> — o contorno do útero e o endométrio ficam no lugar.</li>
+<li><b>Adenomioma</b>: é um <b>tipo de adenomiose focal</b> em que a lesão está <b>toda envolta por músculo hipertrofiado</b>. Esse anel de músculo engrossado soma volume e forma arredondada, e a lesão passa a <b>parecer um nódulo</b>: pode abaular o contorno, empurrar o endométrio e ter vasos na periferia. Por dentro, continuam os sinais de adenomiose (cistos, ilhas).</li>
+<li><b>Mista</b>: focal num lugar e difusa em outro, no mesmo útero.</li>
+</ul>
+<table><tr><th></th><th>Focal</th><th>Adenomioma</th></tr>
+<tr><td>O que cerca a lesão</td><td>músculo normal</td><td>músculo hipertrofiado, em toda a volta</td></tr>
+<tr><td>Aspecto</td><td>mancha heterogênea</td><td>"nódulo" arredondado</td></tr>
+<tr><td>Efeito de massa</td><td>não</td><td>pode abaular o contorno e deslocar o endométrio</td></tr>
+<tr><td>Borda</td><td>imprecisa</td><td>parece mais definida, mas sem cápsula nem sombras de borda</td></tr>
+<tr><td>Principal confusão</td><td>área normal heterogênea, contração</td><td>mioma</td></tr></table>
+${caixa("dica", "Pergunta-chave", "1) A lesão tem músculo normal em volta? <b>Não</b> → difusa. <b>Sim</b> → focal. 2) Esse músculo em volta está engrossado, formando um nódulo? <b>Sim</b> → adenomioma. Uma variante é o <b>adenomioma cístico</b>: um cisto com conteúdo hemorrágico (ecos finos) cercado por esse anel de músculo, típico de mulheres jovens com dismenorreia intensa.")}
+${pense("Uma lesão heterogênea de 2 cm na parede anterior, com cistos, tem músculo de espessura normal em volta e não altera o contorno do útero. É adenomioma?", "Não. É <b>adenomiose focal</b>. Para ser adenomioma, a lesão precisa estar envolta por músculo hipertrofiado, que lhe dá aspecto de nódulo.")}
 ${exemplo("Caso", "Mulher de 41 anos, cólica que piora a cada ano e menstruação abundante. Útero globoso, parede posterior de 28 mm e anterior de 15 mm, sombras em leque, pequenos cistos e ilhas hiperecogênicas na parede posterior, zona juncional irregular no 3D, vasos que atravessam a área. <b>Conclusão:</b> adenomiose difusa da parede posterior, com sinais diretos e indiretos.")}
 
 <h3>4. Adenomioma × mioma</h3>
-<p>O adenomioma é a armadilha clássica, porque parece um nódulo. As diferenças são as de anteontem: <b>borda mal definida</b>, ausência de sombras de borda, presença de cistos, e <b>vasos translesionais</b> (no mioma, circunferenciais).</p>
+<p>O adenomioma é a armadilha clássica, porque parece um nódulo. As diferenças são as de anteontem: <b>borda mal definida</b>, ausência de sombras de borda, presença de cistos e <b>vasos que atravessam a lesão</b>. No mioma os vasos <b>contornam</b> o nódulo (circunferenciais). Cuidado: o anel de músculo hipertrofiado do adenomioma também pode ter vasos na periferia, então procure os que entram no centro, junto com os cistos e as ilhas.</p>
 
 <h3>5. E a ressonância?</h3>
 <p>Na RM, a zona juncional aparece bem. Espessura ≥ <b>12 mm</b> é o critério clássico de adenomiose; &lt; 8 mm torna o diagnóstico improvável. No ultrassom, o <b>3D coronal</b> faz papel parecido, mostrando irregularidade e interrupções da ZJ.</p>
@@ -498,7 +529,8 @@ ${resumo([
   "Diretos (3): cistos, ilhas hiperecogênicas, linhas/brotos subendometriais.",
   "Indiretos (6): globoso, assimetria, leque, translesional, ZJ irregular, ZJ interrompida.",
   "Interna (a partir da ZJ) × externa (a partir da serosa, com endometriose profunda).",
-  "Adenomioma: focal, mal definido, vasos translesionais — diferente do mioma."
+  "Difusa: sem músculo normal em volta. Focal: músculo normal em volta. Adenomioma: focal envolta por músculo hipertrofiado (falso nódulo).",
+  "Adenomioma × mioma: sem cápsula nem sombras de borda, com cistos e vasos que entram na lesão."
 ])}
 <p class="ref muted small">Leitura: Harmsen et al., UOG 2022;60:118-31 (MUSA revisado); Van den Bosch et al., UOG 2015.</p>`);
 
