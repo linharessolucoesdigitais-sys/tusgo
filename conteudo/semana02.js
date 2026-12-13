@@ -646,6 +646,29 @@ ${resumo([
     `<path d="M${idX(58)} 188 C${idX(61)} 178 ${idX(64)} 120 ${idX(66)} 34" stroke="${K.alerta}" stroke-width="3" fill="none"/>` + circ(idX(58), 188, 4, K.alerta) +
     t(idX(67), 36, "novo ou crescendo,", { tam: 10.5, cor: K.alerta, neg: true }) + t(idX(67), 50, "sem hormônio: investigar", { tam: 10.5, cor: K.alerta, neg: true }),
     "O mioma acompanha os hormônios: cresce no menacme (às vezes rápido na gestação) e encolhe após a menopausa. Na pós-menopausa, só a terapia hormonal ou o tamoxifeno explicam crescimento; sem eles, o crescimento é sinal de alerta.");
+  /* mito 2: quantidade de vasos × padrão */
+  const telaV = (x, inner, titulo) => tela(x, 12, 250, 176, A.setor(125, -12, 205, .72) + inner, titulo);
+  const F_VASC = fig(540, 236,
+    telaV(14, elip(125, 98, 84, 60, "#5c5c5c") + circ(125, 102, 38, "#8a8a8a") + circ(125, 102, 36, "#444") +
+      `<circle cx="125" cy="102" r="39" stroke="#e0362c" stroke-width="3" fill="none"/>` +
+      [[.2, 16, .25], [.9, 22, -.2], [1.6, 12, .3], [2.3, 24, -.3], [3.0, 18, .2], [3.7, 14, -.25], [4.4, 20, .3], [5.1, 26, -.2], [5.7, 15, .25]].map(([a, r, b], k) => {
+        const P = (ang, rr) => (125 + rr * Math.cos(ang)).toFixed(1) + " " + (102 + rr * Math.sin(ang)).toFixed(1);
+        return `<path d="M${P(a, 38)} Q${P(a + b, (38 + r) / 2)} ${P(a, r)}" stroke="${k % 3 ? "#e0362c" : "#2f6fe0"}" stroke-width="${(2.4 - k % 2 * .6).toFixed(1)}" fill="none" stroke-linecap="round"/>`; }).join("") +
+      t(242, 168, "muitos vasos, mas organizados", { ali: "end", cor: "#ffd54f", tam: 9.5 }), "leiomioma celular") +
+    telaV(276, elip(125, 98, 86, 60, "#3a3a3a") + `<path d="${contorno(125, 104, 40, 54, 20)}" fill="#8e8e8e"/>` +
+      `<path d="${contorno(110, 96, 8, 14, 9)}" fill="#080808"/><path d="${contorno(146, 116, 6, 11, 8)}" fill="#080808"/>` +
+      [[100, 88, .3], [150, 86, 2.5], [96, 120, -.4], [154, 124, 3.6], [125, 76, 1.7], [125, 132, 4.6], [112, 104, 1.1], [140, 100, 4.0], [128, 116, 5.5], [118, 92, 2.2]].map(([x, y, a], k) => vaso(x, y, a, 4 + (k % 3), k % 3 ? "#e0362c" : "#2f6fe0", 2)).join("") +
+      t(242, 168, "vasos centrais caóticos", { ali: "end", cor: "#ffd54f", tam: 9.5 }), "suspeito de sarcoma") +
+    t(139, 208, "benigno: borda nítida, vasos que entram em ordem", { ali: "middle", tam: 11, cor: K.verde, neg: true }) + t(401, 208, "irregular, necrose, vasos desorganizados", { ali: "middle", tam: 11, cor: K.alerta, neg: true }) +
+    t(270, 228, "Os dois são muito vascularizados: a diferença está no padrão, não na quantidade.", { ali: "middle", tam: 11, cor: K.fraco }),
+    "Leiomioma celular (benigno) tem fluxo abundante, mas o anel periférico e os ramos radiais são organizados. No sarcoma, os vasos se espalham sem ordem pelo centro, entre áreas de necrose.");
+  /* mito 3: IR se sobrepõe */
+  const F_IR = fig(540, 140,
+    `<line x1="60" y1="104" x2="480" y2="104" stroke="${K.linha}" stroke-width="1.5"/>` + t(60, 124, "IR mais baixo", { tam: 11, cor: K.fraco }) + t(480, 124, "IR mais alto", { ali: "end", tam: 11, cor: K.fraco }) +
+    `<rect x="150" y="22" width="190" height="74" fill="${K.ouro}" opacity=".16"/>` + t(245, 18, "sobreposição: o IR não decide", { ali: "middle", tam: 11, cor: K.ouro, neg: true }) +
+    `<rect x="150" y="38" width="300" height="16" rx="8" fill="${K.verde}" opacity=".85"/>` + t(456, 51, "mioma", { tam: 11.5, cor: K.verde, neg: true }) +
+    `<rect x="70" y="66" width="270" height="16" rx="8" fill="${K.alerta}" opacity=".85"/>` + t(346, 79, "sarcoma", { tam: 11.5, cor: K.alerta, neg: true }),
+    "Esquema: as faixas de índice de resistência dos dois grupos se cruzam numa área larga. Um valor isolado cai, quase sempre, na zona comum.");
   const F_DOPAJ = par(
     fig(260, 170, tela(10, 10, 240, 130, ret(0, 0, 240, 130, "#2a2a2a") + circ(120, 70, 42, "#555"), "escala alta (±60 cm/s)") + t(130, 160, "parece 'sem fluxo'", { ali: "middle", tam: 12, cor: K.alerta, neg: true })),
     fig(260, 170, tela(10, 10, 240, 130, ret(0, 0, 240, 130, "#2a2a2a") + circ(120, 70, 42, "#555") + [[100, 50], [140, 60], [116, 90], [130, 76]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="9" ry="5" fill="#e0362c"/>`).join(""), "escala baixa (±5 cm/s)") + t(130, 160, "o fluxo lento aparece", { ali: "middle", tam: 12, cor: K.verde, neg: true }))
@@ -703,12 +726,27 @@ ${caixa("dica", "Para guardar", "<b>Estável há anos</b> → fala muito a favor
 ${exemplo("Caso", "Mulher de 62 anos, menopausa aos 50, sem terapia hormonal. Há dois anos, nódulo intramural de 3,0 cm. Hoje: 5,8 cm, heterogêneo, com áreas císticas irregulares e fluxo central. <b>Raciocínio:</b> um mioma deveria ter encolhido nesse período. O crescimento, somado aos sinais do item 2, torna o caso <b>suspeito</b>: descrever a comparação no laudo e indicar RM e avaliação especializada.")}
 ${pense("Paciente de 58 anos em uso de tamoxifeno após câncer de mama. Mioma conhecido passou de 3,5 para 4,0 cm em um ano, com aspecto típico. Qual a leitura?", "Crescimento discreto <b>explicado pelo tamoxifeno</b>, que tem efeito estrogênico no útero. Com aspecto típico (borda nítida, sombras, fluxo periférico), cabe acompanhar. Crescimento grande ou aparecimento de sinais suspeitos mudaria a conduta.")}
 
-<h3>4. Três mitos que a prova adora</h3>
-<ul>
-<li><b>"Crescimento rápido no menacme indica sarcoma"</b> — falso como regra. Miomas podem crescer depressa (gestação, por exemplo); o valor preditivo desse dado isolado é baixo.</li>
-<li><b>"Hipervascularização indica malignidade"</b> — falso isoladamente. O <b>leiomioma celular</b>, benigno, é muito vascularizado. Importa o <b>padrão</b> (central e caótico), não só a quantidade.</li>
-<li><b>"Índice de resistência baixo diferencia"</b> — falso. Os índices se sobrepõem muito; não use IR para decidir.</li>
-</ul>
+<h3>4. Mitos que a prova adora</h3>
+<p>As bancas gostam de afirmações que <b>parecem</b> lógicas, mas não se sustentam. Em cada uma, entenda o motivo, para reconhecer variações da mesma ideia.</p>
+<h4>Mito 1: "crescimento rápido no menacme indica sarcoma"</h4>
+<p><b>Falso como regra.</b> Antes da menopausa, o mioma tem estímulo hormonal e pode crescer depressa, por exemplo na gestação. Num estudo clássico com mulheres operadas por mioma de "crescimento rápido", só cerca de 1 em 370 tinha sarcoma, taxa igual à das demais. O crescimento só ganha peso <b>após a menopausa</b> e sem hormônio (item 3).</p>
+<h4>Mito 2: "muito vaso = malignidade"</h4>
+<p><b>Falso isoladamente.</b> O <b>leiomioma celular</b> (benigno, com muitas células musculares) e o mioma na gestação podem ser muito vascularizados. O que pesa é o <b>padrão</b>: no benigno, um anel periférico e ramos que entram em ordem; no sarcoma, vasos <b>centrais, irregulares e caóticos</b>, junto com os outros sinais (contorno irregular, necrose, ausência de sombras).</p>
+${F_VASC}
+<h4>Mito 3: "índice de resistência baixo diferencia"</h4>
+<p><b>Falso.</b> Os índices (IR, IP, velocidade) dos dois grupos se <b>sobrepõem</b> muito. Um IR baixo aparece em miomas com muitos vasos, e o sarcoma pode ter IR intermediário. Descreva o <b>padrão</b> e o <b>escore de cor</b> e não use IR para decidir.</p>
+${F_IR}
+<h4>Mito 4: "o mioma antigo vira sarcoma"</h4>
+<p><b>Falso na prática.</b> A transformação maligna de um mioma é raríssima: o leiomiossarcoma surge, quase sempre, como tumor <b>novo</b>. Por isso, um mioma estável e típico <b>não</b> precisa ser retirado "para prevenir câncer". O que muda a conduta é um nódulo novo ou que cresce na pós-menopausa, ou com aspecto suspeito.</p>
+<h4>Mito 5: "heterogêneo e com cistos = sarcoma"</h4>
+<p><b>Falso isoladamente.</b> As <b>degenerações</b> do mioma (hialina, cística, vermelha, edema) deixam o nódulo heterogêneo e com áreas líquidas. A diferença está nos detalhes: na degeneração, os espaços costumam ter <b>contorno regular</b>, o nódulo mantém <b>borda nítida e sombras</b> e o fluxo segue periférico. Na necrose do sarcoma, os espaços são <b>irregulares</b>, sem sombras, com vasos centrais.</p>
+<table><tr><th>Afirmação</th><th>Veredito</th><th>O que de fato pesa</th></tr>
+<tr><td>Cresceu rápido no menacme</td><td>não define</td><td>crescer <b>após a menopausa</b>, sem hormônio</td></tr>
+<tr><td>Muito vascularizado</td><td>não define</td><td>vasos <b>centrais e caóticos</b></td></tr>
+<tr><td>IR baixo</td><td>não define</td><td>padrão vascular e escore de cor</td></tr>
+<tr><td>Mioma antigo "virou" sarcoma</td><td>raríssimo</td><td>nódulo <b>novo</b> ou que muda de aspecto</td></tr>
+<tr><td>Heterogêneo, com cistos</td><td>não define</td><td>cistos <b>irregulares</b>, sem sombras, contorno irregular</td></tr></table>
+${pense("Mulher de 34 anos, gestante de 12 semanas, com mioma que passou de 4 para 6 cm desde antes da gravidez e ficou mais vascularizado, com borda nítida e sombras. Há motivo para suspeitar de sarcoma?", "Não. Crescimento e aumento de vasos na gestação são esperados pelo estímulo hormonal. Borda nítida e sombras favorecem mioma. Reavalie após o parto.")}
 ${caixa("cuidado", "Atenção", "Existe uma zona cinzenta: leiomioma celular e o <b>STUMP</b> (tumor de músculo liso de potencial maligno incerto) se sobrepõem na imagem. O diagnóstico final é sempre <b>histológico</b>.")}
 
 <h3>5. Ajustar o Doppler para fluxo lento</h3>
@@ -729,7 +767,7 @@ ${pense("Um mioma muito vascularizado numa mulher de 35 anos, de borda nítida e
 ${resumo([
   "Sarcoma é raro, mais comum na peri/pós-menopausa, em lesão grande e solitária.",
   "Suspeita: contorno irregular, sem sombras/calcificações, necrose (cistos irregulares), vasos centrais caóticos, crescimento após a menopausa.",
-  "Mitos: crescimento rápido no menacme, hipervascularização isolada e IR baixo não definem malignidade.",
+  "Mitos: crescimento rápido no menacme, muitos vasos, IR baixo e aspecto heterogêneo não definem malignidade; mioma antigo raramente \"vira\" sarcoma.",
   "Doppler para fluxo lento: escala e filtro baixos.",
   "Suspeita → RM/avaliação especializada; evitar morcelamento. Diagnóstico final é histológico."
 ])}
