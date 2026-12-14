@@ -116,6 +116,10 @@ ${F_CICLO}
 ${caixa("cuidado", "A consequência prática", "Na mulher que menstrua <b>não existe um corte único</b> de espessura: 14 mm é normal no 23º dia e suspeito no 6º. Por isso o laudo deve trazer a <b>DUM</b> (data da última menstruação) ou o dia do ciclo.")}
 ${exemplo("Exemplo", "Mulher de 30 anos, ciclos regulares, DUM há 22 dias. Endométrio de 13 mm, hiperecogênico e homogêneo. Leitura: <b>endométrio secretor, normal para a fase</b>. A mesma imagem no 7º dia do ciclo já mereceria atenção.")}
 
+<h4>Quando o hormônio vem de fora</h4>
+<p>Tudo o que dá <b>progestagênio contínuo</b> impede o crescimento e deixa o endométrio <b>fino e homogêneo</b> (em geral 2–5 mm), sem o padrão trilaminar: contraceptivo combinado, pílula só de progestagênio, implante, injetável trimestral e DIU com levonorgestrel. Ou seja, “endométrio fino” numa usuária de DIU hormonal é o esperado, não atrofia patológica.</p>
+<p>Na <b>gestação inicial</b> a progesterona do corpo lúteo transforma o endométrio em <b>decídua</b>: espesso, muito ecogênico, às vezes com pequeno líquido central. Antes de chamar de “espessado”, confira a DUM e, na dúvida, o β-hCG.</p>
+${caixa("dica", "Técnica que melhora a imagem", "Bexiga <b>vazia</b> · transdutor transvaginal de alta frequência · <b>zoom</b> até o útero ocupar 2/3 da tela · foco na altura do endométrio · ganho que não “queime” a linha média · sagital <b>e</b> transversal (no transversal você confere se a lesão é central ou de uma parede). Paciente sem atividade sexual: via abdominal com bexiga cheia ou via transretal.")}
 <h3>3. Qual fase é melhor para procurar pólipo?</h3>
 <p>O pólipo é <b>ecogênico</b>. Na fase proliferativa ele aparece como uma <b>mancha clara sobre um fundo escuro</b> (trilaminar): contraste alto. Na fase secretora o endométrio inteiro fica claro e o pólipo "some" no meio dele — é como procurar uma bola branca na neve.</p>
 ${caixa("prova", "Na prova (2022)", "“O pólipo é melhor identificado na segunda fase do ciclo” foi alternativa <b>errada</b>. A melhor fase é a <b>proliferativa (primeira fase)</b>, logo após o fim da menstruação.")}
@@ -266,6 +270,15 @@ ${F_HSN_TERMOS}
 <li>Medir <b>cada parede</b> sem o soro.</li>
 </ul>
 
+<h3>Termo IETA e o que costuma sugerir</h3>
+<table><tr><th>Achado</th><th>Costuma sugerir</th></tr>
+<tr><td>Focal, hiperecoico, borda brilhante, vaso único, junção regular</td><td>pólipo</td></tr>
+<tr><td>Difuso, uniforme, cistos regulares, junção regular</td><td>hiperplasia sem atipia, endométrio do tamoxifeno, atrofia cística</td></tr>
+<tr><td>Heterogêneo, linha média não definida, junção interrompida, vasos multifocais</td><td>câncer</td></tr>
+<tr><td>Hipoecoico, sombras, fluxo circular, coberto pelo endométrio</td><td>mioma submucoso</td></tr>
+<tr><td>Líquido em vidro fosco distendendo a cavidade</td><td>hematometra</td></tr></table>
+<p>São <b>associações</b>, não diagnósticos: o objetivo do laudo é descrever bem e dizer quando a histologia é necessária.</p>
+${caixa("cuidado", "Erros comuns", "<b>1.</b> Confundir o halo (zona juncional) com junção “irregular”. <b>2.</b> Chamar o endométrio secretor normal de “heterogêneo”: ele é hiperecogênico <b>uniforme</b>. <b>3.</b> Doppler com escala alta, que apaga os vasos lentos e faz um câncer parecer “sem fluxo”. <b>4.</b> Esquecer de dizer o dia do ciclo, o uso de hormônio ou de tamoxifeno.")}
 <h3>9. Montando o laudo com a IETA</h3>
 ${exemplo("Exemplo de descrição", "“Endométrio com 12 mm (camada dupla), ecogenicidade não uniforme por imagem focal hiperecogênica de 10 × 7 mm na parede posterior, com cistos regulares; linha média ondulada; junção endométrio-miométrio regular. Ao Doppler, escore de cor 2 com vaso dominante único. Aspecto sugestivo de pólipo endometrial.”")}
 ${pense("Endométrio espesso, heterogêneo, linha média não definida, junção interrompida e vasos multifocais. O que sugere?", "Câncer de endométrio, com possível invasão miometrial. Indica amostragem histológica.")}
@@ -356,6 +369,7 @@ ${F_FLUXO}
 <li><b>Exame normal</b> → causas COEIN: coagulograma, TSH, prolactina, avaliação da ovulação, revisão das medicações.</li>
 </ol>
 
+${caixa("dica", "Checklist do transvaginal no SUA", "<b>Útero:</b> medidas e contorno · <b>miomas</b> com localização FIGO (0–8; os tipos 0–2 = L-SM são os que mais sangram) · <b>adenomiose</b> pelos termos MUSA · <b>endométrio</b> pela IETA, com dia do ciclo · <b>cavidade</b> (lesão focal? líquido?) · <b>DIU</b> (posição) · <b>nicho</b> de cesárea · <b>ovários</b>: aspecto policístico (anovulação) e massas — um tumor produtor de estrogênio (células da granulosa) pode espessar o endométrio e causar sangramento.")}
 <h3>4. O que muda com a idade</h3>
 <table><tr><th>Fase</th><th>Causas mais comuns</th><th>O que o ultrassom procura</th></tr>
 <tr><td>Adolescente</td><td>anovulação (eixo imaturo), coagulopatia</td><td>geralmente normal; excluir malformação obstrutiva</td></tr>
@@ -442,6 +456,9 @@ ${exemplo("Caso", "Mulher de 62 anos com sangramento; endométrio de 7 mm. → &
 </ul>
 ${exemplo("Caso (formato da prova de 2019)", "Mulher de 60 anos, assintomática, endométrio de 12 mm com interface endométrio-miométrio bem definida. Hipótese mais provável: <b>pólipo</b>. Conduta: controle ou prosseguir com histerossonografia/histeroscopia.")}
 
+${caixa("prova", "4 mm ou 5 mm?", "O ACOG (2018) usa <b>≤ 4 mm</b>; alguns estudos e consensos antigos usaram ≤ 5 mm. Na prova brasileira, o número esperado é quase sempre <b>4 mm</b>. Em qualquer um deles, a condição é a mesma: endométrio <b>bem visto</b>, camada dupla, sem lesão focal.")}
+${exemplo("Como escrever no laudo", "“Endométrio com 3 mm (camada dupla), linear e homogêneo, bem visualizado em toda a extensão, sem lesões focais. Aspecto compatível com atrofia.” Se não deu para ver bem, escreva isso: “endométrio parcialmente visualizado devido a miomas; medida não confiável”. Essa frase muda a conduta.")}
+<p>Endométrio espesso na pós-menopausa sem uso de hormônio? Olhe os <b>ovários</b>: um tumor de células da granulosa (ou da teca) produz estrogênio e pode ser a causa do espessamento e do sangramento.</p>
 <h3>4. Fatores de risco: a lógica do “estrogênio sem oposição”</h3>
 <p>O estrogênio manda o endométrio crescer; a progesterona manda parar e amadurecer. Tudo que deixa o endométrio exposto a estrogênio <b>sem progesterona</b> aumenta o risco de hiperplasia e câncer:</p>
 <ul>
@@ -496,9 +513,9 @@ ${resumo([
     "Pólipo endometrial: lesão focal ecogênica sobre o fundo trilaminar, com vaso nutridor único.");
 
   const F_POL_MIO = par(
-    fig(270, 210, tela(10, 10, 250, 160, A.setor(125, 6, 150, .62) + elip(125, 90, 100, 46, "#6f6f6f") + lente(125, 90, 80, 8, "#c4c4c4") +
-      elip(125, 86, 26, 14, "#d6d6d6", `stroke="#f2f2f2" stroke-width="2"`) + vasoV(125, 106, 125, 92, 2.6), "pólipo") +
-      t(135, 190, "hiperecoico · vaso único · sem sombra", { ali: "middle", tam: 11 })),
+    fig(270, 210, tela(10, 10, 250, 160, A.setor(125, 6, 150, .62) + elip(125, 90, 100, 46, "#6f6f6f") + lente(125, 90, 80, 7, "#9c9c9c") + `<line x1="50" y1="90" x2="200" y2="90" stroke="#d8d8d8" stroke-width="1.6"/>` +
+      elip(125, 88, 28, 16, "#e2e2e2", `stroke="#ffffff" stroke-width="2.4"`) + circ(116, 86, 3, "#1a1a1a") + circ(134, 91, 2.4, "#1a1a1a") + vasoV(125, 108, 125, 92, 2.6) + vasoV(125, 96, 118, 82, 1.4) + vasoV(125, 96, 133, 82, 1.4), "pólipo") +
+      t(135, 190, "hiperecoico, borda brilhante · vaso único", { ali: "middle", tam: 11 })),
     fig(270, 210, tela(10, 10, 250, 160, A.setor(125, 6, 150, .62) + elip(125, 90, 100, 46, "#6f6f6f") + lente(125, 90, 80, 8, "#c4c4c4") +
       circ(125, 92, 22, "#4f4f4f") + `<path d="M110 112 L104 160 L114 160 L117 113Z M140 112 L146 160 L136 160 L133 113Z" fill="#000" opacity=".7"/>` +
       `<circle cx="125" cy="92" r="24" fill="none" stroke="#e0362c" stroke-width="2.4" stroke-dasharray="8 5"/>`, "mioma submucoso") +
@@ -522,7 +539,7 @@ ${resumo([
   const F_RESTOS = par(
     fig(270, 200, tela(10, 10, 250, 150, utUS(250, 150, "fino") + `<path d="M85 84 Q110 70 140 76 Q168 82 170 90 Q150 102 118 100 Q94 98 85 84Z" fill="#c4c4c4"/>` + vasoV(130, 112, 128, 94, 2.6) + vasoV(146, 110, 142, 94, 2), "restos ovulares") +
       t(135, 182, "material ecogênico COM fluxo junto ao miométrio", { ali: "middle", tam: 10.5, cor: K.alerta, neg: true })),
-    fig(270, 200, tela(10, 10, 250, 150, utUS(250, 150, "fino") + `<path d="M90 84 Q114 72 140 78 Q160 84 160 88 Q144 98 118 96 Q98 94 90 84Z" fill="#9a9a9a"/>`, "coágulo") +
+    fig(270, 200, tela(10, 10, 250, 150, utUS(250, 150, "liq", { E: 12 }) + `<path d="M98 84 Q114 76 134 80 Q150 84 148 90 Q138 98 116 96 Q100 94 98 84Z" fill="#a8a8a8"/>` + circ(112, 86, 3, "#d4d4d4") + circ(130, 89, 2.5, "#6a6a6a") + `<path d="M100 92 Q124 100 146 92" stroke="#cfcfcf" stroke-width="1.4" fill="none"/>`, "coágulo") +
       t(135, 182, "sem fluxo; muda de forma/posição", { ali: "middle", tam: 10.5, cor: K.verde, neg: true }))
   );
 
@@ -549,6 +566,7 @@ ${F_POL_MIO}
 <tr><td>Endométrio</td><td>a lesão <b>é</b> endométrio</td><td>o endométrio passa <b>por cima</b> da lesão</td></tr>
 <tr><td>Doppler</td><td>vaso único (pedículo)</td><td>fluxo circular (pseudocápsula)</td></tr></table>
 
+${caixa("cuidado", "Quando o pólipo preocupa mais", "O risco de malignidade é baixo no geral, mas maior em: <b>pós-menopausa</b>, <b>sangramento</b>, pólipos <b>maiores</b> e uso de tamoxifeno. Nessas situações a indicação de retirada é mais forte. Na jovem assintomática com pólipo pequeno, conduta expectante é aceitável (muitos regridem).")}
 <h3>2. Hiperplasia endometrial</h3>
 <p><b>O que é:</b> proliferação excessiva das glândulas do endométrio, quase sempre por <b>estrogênio sem oposição</b> (anovulação, obesidade, estrogênio isolado, tamoxifeno).</p>
 <ul>
@@ -579,6 +597,7 @@ ${F_INVASAO}
 ${exemplo("Conta", "A parede mede 15 mm no ponto de maior invasão; sobram 6 mm de miométrio livre até a serosa. Invadido = 9 mm. 9 ÷ 15 = <b>60% → ≥ 50% (IB)</b>.")}
 ${caixa("prova", "Na prova", "2018: “fluxo ao Doppler e interface preservada são as principais características da hiperplasia” — <b>errado</b> (são achados de pólipo). 2019: “interface definida e pedículo vascular = pólipo” — <b>correto</b>. 2022: “pólipo melhor identificado na 2ª fase” — <b>errado</b>.")}
 
+${caixa("dica", "Roteiro do laudo na suspeita de câncer", "Espessura e aspecto (IETA) · <b>invasão miometrial</b> &lt; ou ≥ 50% (indicar onde é maior) · <b>estroma cervical</b> invadido ou não · <b>serosa</b> íntegra? · <b>anexos</b> (metástase ou tumor sincrônico) · <b>líquido livre</b> · linfonodos ilíacos aumentados, se vistos. O ultrassom não faz o diagnóstico, mas ajuda a planejar a cirurgia.")}
 <h3>4. Outros achados da cavidade</h3>
 ${F_RESTOS}
 <ul>
@@ -611,9 +630,9 @@ ${resumo([
       t(135, 190, "pólipo pediculado contornado pelo soro", { ali: "middle", tam: 11, cor: K.verde, neg: true }))
   );
   const F_TECNICA = fig(540, 230,
-    `<path d="M120 40 C120 14 300 14 330 40 C360 66 360 150 330 176 C300 202 120 202 120 176Z" fill="${K.mio}"/>` +
-    `<path d="M160 70 C200 56 270 56 310 70 C324 90 324 128 310 146 C270 160 200 160 160 146 C146 128 146 90 160 70Z" fill="${K.agua}" stroke="${K.mio2}" stroke-width="2"/>` +
-    `<path d="M40 92 L122 92 L122 124 L40 124Z" fill="${K.colo}"/>` + `<path d="M0 84 L40 92 L40 124 L0 132Z" fill="${K.endo}"/>` +
+    `<path d="M116 86 C128 40 220 18 300 30 C356 40 370 96 356 142 C342 190 262 200 200 186 C148 174 120 146 116 128Z" fill="${K.mio}"/>` +
+    `<path d="M150 108 C168 78 232 62 294 72 C328 80 336 110 326 134 C306 156 232 154 182 138 C160 130 150 118 150 108Z" fill="${K.agua}" stroke="${K.mio2}" stroke-width="2"/>` +
+    `<path d="M40 94 L124 88 L124 128 L40 122Z" fill="${K.colo}"/>` + `<path d="M0 84 L40 92 L40 124 L0 132Z" fill="${K.endo}"/>` +
     `<line x1="0" y1="108" x2="170" y2="108" stroke="${K.txt}" stroke-width="3"/>` + elip(128, 108, 10, 7, "#f2b8b0", `stroke="${K.alerta}" stroke-width="1.5"`) +
     seta(186, 108, 230, 108, "#2f8fd8") + seta(186, 108, 224, 86, "#2f8fd8") + seta(186, 108, 224, 130, "#2f8fd8") +
     rot(30, 30, 128, 102, "balão (1–2 mL) no istmo/colo", { tam: 11.5 }) + rot(30, 200, 60, 110, "cateter fino", { tam: 11.5 }) +
@@ -672,6 +691,7 @@ ${caixa("dica", "Medida", "Com soro na cavidade, mede-se <b>cada parede separada
 <li><b>Espessamento difuso</b> que continua difuso com o soro → amostragem endometrial.</li>
 </ul>
 
+${caixa("cuidado", "Armadilhas da histerossonografia", "<b>Bolhas de ar</b>: pontos muito brilhantes, com reverberação, que se movem e sobem para a parede anterior — não são pólipo (retire o ar do equipo antes de injetar). <b>Balão no corpo uterino</b>: esconde lesões baixas e distorce a cavidade — posicione no colo/istmo. <b>Distensão insuficiente</b>: paredes ainda encostadas simulam espessamento. <b>Coágulo</b>: móvel, sem fluxo, muda com a injeção.")}
 <h3>4. Ultrassonografia 3D</h3>
 <p>O transdutor 3D adquire um <b>volume</b> (um bloco de imagens) e o aparelho reconstrói qualquer plano. O mais útil em ginecologia é o <b>plano coronal</b>, que no 2D é impossível de obter porque exigiria o transdutor “olhando” o útero de cima.</p>
 ${F_3D}
@@ -729,6 +749,9 @@ ${F_MAPA}
 <tr><td>Assintomática</td><td>não rastrear com ultrassom; incidental: 4 mm não se aplica</td></tr>
 <tr><td>Tamoxifeno</td><td>↑ pólipo, hiperplasia e câncer; cistos subendometriais; sangrou = investigar</td></tr>
 <tr><td>Hiperplasia (OMS 2020)</td><td>sem atipia × atípica/EIN</td></tr>
+<tr><td>Hormônio externo</td><td>contraceptivo, implante, DIU-LNG → endométrio fino; gestação → decídua espessa (β-hCG)</td></tr>
+<tr><td>Pós-menopausa espessa sem TH</td><td>olhar os ovários (tumor produtor de estrogênio)</td></tr>
+<tr><td>Armadilha da HSN</td><td>bolha de ar: brilhante, reverbera, móvel, sobe para a parede anterior</td></tr>
 <tr><td>Câncer</td><td>endometrioide é o mais comum; invasão &lt; 50% = IA, ≥ 50% = IB, estroma cervical = II</td></tr>
 <tr><td>Restos × coágulo</td><td>restos têm fluxo; coágulo não</td></tr>
 <tr><td>Histerossonografia</td><td>fase folicular; contraindicada na gestação e infecção ativa; esvaziar o balão no fim</td></tr>
@@ -744,6 +767,9 @@ ${pense("Usuária de tamoxifeno, assintomática, “espessamento” de 10 mm com
 ${pense("Endométrio espesso e heterogêneo, junção interrompida em grande extensão, vasos multifocais; o tumor ocupa 70% da parede.", "Suspeita de câncer de endométrio com invasão ≥ 50% (IB, se restrito ao corpo). Confirmação histológica.")}
 ${pense("Bandas ecogênicas cruzando a cavidade distendida por soro em mulher com curetagens prévias.", "Sinéquias (síndrome de Asherman).")}
 
+${pense("Na histerossonografia aparece um ponto muito brilhante, com reverberação atrás, que se desloca para a parede anterior quando se injeta mais soro. Pólipo?", "Não: <b>bolha de ar</b>. Pólipo é fixo à parede, tem vaso e não reverbera.")}
+${pense("Mulher de 63 anos, sem terapia hormonal, endométrio de 11 mm e massa sólida no ovário direito. Qual a ligação?", "Tumor ovariano <b>produtor de estrogênio</b> (células da granulosa) estimulando o endométrio. Investigar as duas coisas.")}
+${pense("Usuária de DIU com levonorgestrel há 2 anos, endométrio de 3 mm sem padrão trilaminar. É atrofia patológica?", "Não. O progestagênio contínuo deixa o endométrio <b>fino</b> — é o efeito esperado do DIU. Confira a posição do DIU.")}
 ${caixa("dica", "Prova prática — roteiro em voz alta", "<b>Medir:</b> “sagital mediano, maior espessura, perpendicular à linha média, camada dupla, sem o halo”. <b>Descrever (IETA):</b> espessura, ecogenicidade, linha média, junção, líquido, Doppler. <b>Concluir:</b> fisiológico para a fase? lesão focal? espessamento difuso? sinais de alerta?")}
 ${resumo([
   "Fisiologia primeiro: muita “alteração” é só a fase do ciclo.",
