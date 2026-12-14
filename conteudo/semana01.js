@@ -17,8 +17,8 @@
     `<path d="M20 ${(150 - 30 * Math.cos(2 * Math.PI * (-64) / 128)).toFixed(1)} ${Array.from({ length: 101 }, (_, i) => `L${20 + i * 5} ${(150 - 30 * Math.cos(2 * Math.PI * (i * 5 - 64) / 128)).toFixed(1)}`).join(" ")}" stroke="${AZ}" stroke-width="2.5" fill="none"/>` +
     `<line x1="20" y1="150" x2="525" y2="150" stroke="${K.linha}" stroke-dasharray="3 3"/>` +
     cota(84, 192, 212, 192, "") + t(148, 206, "comprimento de onda (λ)", { tam: 11, cor: K.verde, ali: "middle", neg: true }) +
-    cota(340, 150, 340, 120, "") + t(346, 134, "amplitude", { tam: 11, cor: K.verde, neg: true }) +
-    t(520, 118, "pressão", { tam: 11, cor: K.fraco, ali: "end" }),
+    cota(340, 150, 340, 120, "") + t(340, 113, "amplitude", { tam: 11, cor: K.verde, neg: true, ali: "middle" }) +
+    t(14, 113, "pressão:", { tam: 11, cor: K.fraco }),
     "O mesmo fenômeno visto de dois jeitos: as partículas se juntam (compressão) e se afastam (rarefação); o gráfico mostra a pressão subindo e descendo.");
   const F_ESPECTRO = fig(540, 140,
     `<rect x="20" y="50" width="120" height="30" fill="#e6e1d4"/><rect x="140" y="50" width="160" height="30" fill="#f2d9a7"/><rect x="300" y="50" width="220" height="30" fill="#cfe7f5"/><rect x="400" y="50" width="100" height="30" fill="${AZ}" opacity=".55"/>` +
@@ -48,8 +48,8 @@
     barra(40, "gordura ↔ músculo", .9, K.verde) + barra(72, "partes moles ↔ osso", 40, K.ouro) + barra(104, "partes moles ↔ ar", 99, K.alerta) +
     t(20, 150, "Pequenas diferenças de impedância formam a imagem; diferenças enormes bloqueiam o som.", { tam: 11, cor: K.fraco }),
     "Por isso usamos gel (tira o ar entre transdutor e pele) e por isso o gás intestinal apaga o que está atrás.");
-  const F_ATEN = fig(540, 200,
-    `<line x1="60" y1="20" x2="60" y2="170" stroke="${K.linha}"/><line x1="60" y1="170" x2="520" y2="170" stroke="${K.linha}"/>` + t(20, 30, "força", { tam: 11, cor: K.fraco }) + t(20, 44, "do eco", { tam: 11, cor: K.fraco }) + t(520, 160, "profundidade (cm)", { ali: "end", tam: 11, cor: K.fraco }) +
+  const F_ATEN = fig(540, 212,
+    `<line x1="60" y1="20" x2="60" y2="170" stroke="${K.linha}"/><line x1="60" y1="170" x2="520" y2="170" stroke="${K.linha}"/>` + t(14, 30, "força", { tam: 11, cor: K.fraco }) + t(14, 44, "do eco", { tam: 11, cor: K.fraco }) + t(290, 206, "profundidade (cm) →", { ali: "middle", tam: 11, cor: K.fraco }) +
     [0, 5, 10, 15, 20].map((d, i) => t(60 + i * 110, 186, d, { ali: "middle", tam: 11, cor: K.fraco })).join("") +
     `<path d="M60 30 ${Array.from({ length: 41 }, (_, i) => `L${60 + i * 11} ${(30 + 140 * (1 - Math.pow(10, -0.5 * 3.5 * 2 * (i / 2) / 10 / 6))).toFixed(1)}`).join(" ")}" stroke="${AZ}" stroke-width="3" fill="none"/>` +
     `<path d="M60 30 ${Array.from({ length: 41 }, (_, i) => `L${60 + i * 11} ${(30 + 140 * (1 - Math.pow(10, -0.5 * 9 * 2 * (i / 2) / 10 / 6))).toFixed(1)}`).join(" ")}" stroke="${K.alerta}" stroke-width="3" fill="none"/>` +
@@ -169,13 +169,16 @@ ${resumo([
     elip(150, 96, 44, 30, "#9cc6e4", `stroke="${K.vei}"`) + t(150, 100, "cisto", { ali: "middle", tam: 12 }) + `<path d="M196 70 Q226 96 196 124" stroke="${K.mio2}" stroke-width="18" fill="none"/>` + t(232, 100, "tecido vizinho", { tam: 11 }) +
     tela(330, 20, 190, 140, ret(0, 0, 190, 140, "#2a2a2a") + elip(95, 72, 54, 40, "#050505", `stroke="#bbb"`) + `<path d="M50 90 Q95 104 140 90 L136 104 Q95 118 54 104Z" fill="#7a7a7a"/>`, "na tela") + rot(320, 168, 420, 112, "falso sedimento"),
     "Artefato de espessura de corte: ecos do tecido ao lado 'entram' no cisto e imitam debris.");
+  const anel = (cx, cy, r1, r2, g) => { const a = g * Math.PI / 180, P = (r, s) => [(cx + s * r * Math.sin(a)).toFixed(1), (cy + r * Math.cos(a)).toFixed(1)];
+    const [x1, y1] = P(r1, -1), [x2, y2] = P(r2, -1), [x3, y3] = P(r2, 1), [x4, y4] = P(r1, 1);
+    return `M${x1} ${y1} L${x2} ${y2} A${r2} ${r2} 0 0 0 ${x3} ${y3} L${x4} ${y4} A${r1} ${r1} 0 0 1 ${x1} ${y1}Z`; };
   const F_TRANSD = fig(540, 200,
-    [["linear", 10, `<rect x="20" y="40" width="90" height="90" fill="#2a2a2a"/>`, "alta frequência · mama, vasos"],
-     ["convexo", 140, `<path d="M65 36 L20 130 A100 100 0 0 0 110 130Z" fill="#2a2a2a"/><path d="M45 40 A30 30 0 0 1 85 40" stroke="#2a2a2a" stroke-width="6" fill="none"/>`, "baixa · abdome, pelve, obstetrícia"],
-     ["endocavitário", 270, `<path d="M65 30 L18 130 A110 110 0 0 0 112 130Z" fill="#2a2a2a"/>`, "alta · transvaginal"],
-     ["setorial", 400, `<path d="M65 34 L22 130 A90 90 0 0 0 108 130Z" fill="#2a2a2a"/>`, "baixa · janela pequena (coração)"]].map(([n, x, inner, uso]) =>
+    [["linear", 10, `<rect x="25" y="14" width="80" height="12" rx="3" fill="${K.verde}"/><rect x="25" y="28" width="80" height="104" fill="#2a2a2a"/>`, "alta frequência · mama, vasos"],
+     ["convexo", 140, `<path d="${anel(65, -16, 44, 146, 23)}" fill="#2a2a2a"/><path d="M${(65 - 44 * Math.sin(.4)).toFixed(1)} ${(-16 + 44 * Math.cos(.4) - 4).toFixed(1)} A44 44 0 0 0 ${(65 + 44 * Math.sin(.4)).toFixed(1)} ${(-16 + 44 * Math.cos(.4) - 4).toFixed(1)}" stroke="${K.verde}" stroke-width="8" fill="none"/>`, "baixa · abdome, pelve, obstetrícia"],
+     ["endocavitário", 270, `<path d="${anel(65, 22, 12, 84, 46)}" fill="#2a2a2a"/><circle cx="65" cy="22" r="10" fill="${K.verde}"/>`, "alta · transvaginal"],
+     ["setorial", 400, `<path d="${anel(65, 22, 0.1, 110, 28)}" fill="#2a2a2a"/><rect x="55" y="10" width="20" height="12" rx="3" fill="${K.verde}"/>`, "baixa · janela pequena (coração)"]].map(([n, x, inner, uso]) =>
       `<g transform="translate(${x} 0)">${inner}</g>` + t(x + 65, 156, n, { ali: "middle", neg: true }) + t(x + 65, 174, uso.split(" · ")[0], { ali: "middle", tam: 10.5, cor: K.fraco }) + t(x + 65, 188, uso.split(" · ")[1], { ali: "middle", tam: 10.5, cor: K.fraco })).join(""),
-    "Formato da imagem de cada tipo de transdutor.");
+    "Formato da imagem de cada transdutor (em verde, a face que encosta no paciente): retângulo no linear, leque de topo curvo no convexo, leque bem aberto no endocavitário, leque que nasce de um ponto no setorial.");
   const F_CAMADAS = fig(540, 150,
     ret(60, 40, 60, 70, "#bdb7aa") + ret(120, 40, 40, 70, K.ouro) + ret(160, 40, 14, 70, "#9cc6e4") + `<path d="M174 40 Q196 75 174 110Z" fill="#cfe7f5" stroke="${AZ}"/>` +
     rot(40, 24, 90, 60, "amortecimento (backing)") + rot(150, 134, 140, 100, "cristal piezoelétrico") + rot(250, 30, 167, 52, "camada de acoplamento") + rot(250, 120, 184, 90, "lente") +
@@ -364,16 +367,19 @@ ${resumo([
     `<line x1="180" y1="112" x2="250" y2="190" stroke="${AZ}" stroke-width="1.4" stroke-dasharray="5 4"/>` + circ(240, 180, 16, K.mioma, 'opacity=".45"') + t(262, 184, "cópia (no lugar errado)", { tam: 11, cor: K.alerta }) +
     t(20, 206, "O aparelho supõe que o som andou em linha reta: o eco que voltou", { tam: 11.5 }) + t(20, 222, "pela 'tabela' é desenhado além do espelho.", { tam: 11.5 }),
     "Imagem em espelho: uma cópia da estrutura aparece do outro lado de um refletor forte e curvo.");
-  const F_LOBO = fig(540, 200,
-    ret(240, 14, 60, 18, K.verde, 'rx="4"') + `<path d="M260 32 L240 190 L300 190 L280 32Z" fill="#cfe7f5" stroke="${AZ}"/>` + t(270, 198, "feixe principal", { ali: "middle", tam: 11, cor: AZ }) +
+  const F_LOBO = fig(540, 214,
+    ret(240, 14, 60, 18, K.verde, 'rx="4"') + `<path d="M260 32 L240 190 L300 190 L280 32Z" fill="#cfe7f5" stroke="${AZ}"/>` + t(270, 208, "feixe principal", { ali: "middle", tam: 11, cor: AZ }) +
     `<path d="M252 32 L150 150" stroke="${AZ}" stroke-width="2" stroke-dasharray="4 4"/>` + t(120, 100, "lobo lateral", { tam: 11, cor: AZ }) +
     `<rect x="120" y="150" width="60" height="10" fill="${K.txt}"/>` + t(100, 178, "refletor forte ao lado", { tam: 11 }) +
     elip(270, 120, 44, 30, "#9cc6e4", `stroke="${K.vei}"`) + circ(270, 126, 4, K.alerta) + rot(380, 120, 274, 126, "eco falso dentro do cisto", { cor: K.alerta }),
     "Lobos laterais: pequenas porções de energia fora do feixe principal batem num refletor forte e o eco é colocado no centro do feixe.");
-  const F_VELOC = fig(540, 200,
-    ret(20, 40, 500, 20, "#f3ece4") + elip(200, 100, 70, 30, "#e8e2c8", `stroke="#b9ae80"`) + t(200, 104, "silicone (≈ 1.000 m/s)", { ali: "middle", tam: 11.5 }) +
-    `<line x1="20" y1="160" x2="130" y2="160" stroke="${K.txt}" stroke-width="5"/><line x1="130" y1="174" x2="270" y2="174" stroke="${K.alerta}" stroke-width="5"/><line x1="270" y1="160" x2="520" y2="160" stroke="${K.txt}" stroke-width="5"/>` +
-    t(300, 150, "parede torácica: reta na realidade", { tam: 11.5 }) + rot(290, 194, 220, 176, "parece mais funda (o eco demorou)", { cor: K.alerta }),
+  const F_VELOC = fig(540, 208,
+    ret(20, 30, 500, 14, "#f3ece4") + t(524, 41, "pele", { ali: "end", tam: 10, cor: K.fraco }) + ret(20, 44, 500, 104, "#fbf3ea") +
+    [70, 200, 470].map(x => ret(x - 22, 14, 44, 14, K.verde, 'rx="3"') + seta(x, 30, x, 150, AZ, 1.4)).join("") +
+    elip(200, 96, 74, 32, "#e8e2c8", `stroke="#b9ae80"`) + t(200, 92, "silicone", { ali: "middle", tam: 11.5, neg: true }) + t(200, 106, "≈ 1.000 m/s (lento)", { ali: "middle", tam: 10.5 }) +
+    t(370, 96, "tecido ≈ 1.540 m/s", { ali: "middle", tam: 10.5, cor: K.fraco }) +
+    `<line x1="20" y1="160" x2="126" y2="160" stroke="${K.txt}" stroke-width="5"/><line x1="126" y1="160" x2="274" y2="160" stroke="${K.txt}" stroke-width="2" stroke-dasharray="5 4" opacity=".6"/><line x1="126" y1="176" x2="274" y2="176" stroke="${K.alerta}" stroke-width="5"/><line x1="274" y1="160" x2="520" y2="160" stroke="${K.txt}" stroke-width="5"/>` +
+    t(284, 152, "parede (reta na realidade)", { tam: 11 }) + rot(286, 196, 240, 178, "na tela: degrau, parece mais funda", { cor: K.alerta }),
     "Velocidade de propagação: atrás de meio mais lento, as estruturas parecem mais profundas (degrau).");
   const F_EXPO = fig(540, 180,
     t(20, 24, "Exposição crescente:", { neg: true, tam: 12 }) +
@@ -444,17 +450,17 @@ ${resumo([
   /* ======================================================================
      04/12 — O efeito Doppler, modos e aliasing
      ====================================================================== */
-  const F_SIRENE = fig(540, 180,
-    [0, 1, 2, 3, 4].map(i => `<circle cx="${210 - i * 22}" cy="90" r="${20 + i * 26}" fill="none" stroke="${AZ}" stroke-width="1.6" opacity="${1 - i * .15}"/>`).join("") +
-    `<rect x="196" y="80" width="40" height="22" rx="5" fill="${K.alerta}"/>` + seta(240, 70, 290, 70, K.txt, 2) + t(264, 62, "movimento", { ali: "middle", tam: 11 }) +
-    t(420, 70, "na frente: ondas mais juntas", { ali: "middle", tam: 12, neg: true, cor: AZ }) + t(420, 88, "→ frequência MAIOR (agudo)", { ali: "middle", tam: 12 }) +
-    t(60, 170, "atrás: ondas mais espaçadas → frequência MENOR (grave)", { tam: 12 }),
+  const F_SIRENE = fig(540, 222,
+    [0, 1, 2, 3, 4].map(i => `<circle cx="${236 - i * 16}" cy="94" r="${14 + i * 19}" fill="none" stroke="${AZ}" stroke-width="1.6" opacity="${1 - i * .15}"/>`).join("") +
+    `<rect x="222" y="84" width="34" height="20" rx="5" fill="${K.alerta}"/>` + seta(270, 60, 320, 60, K.txt, 2) + t(295, 52, "movimento", { ali: "middle", tam: 11 }) +
+    t(420, 90, "na frente: ondas mais juntas", { ali: "middle", tam: 12, neg: true, cor: AZ }) + t(420, 108, "→ frequência MAIOR (agudo)", { ali: "middle", tam: 12 }) +
+    t(110, 196, "atrás: ondas mais espaçadas", { ali: "middle", tam: 12, neg: true, cor: AZ }) + t(110, 213, "→ frequência MENOR (grave)", { ali: "middle", tam: 12 }),
     "Efeito Doppler: a sirene que se aproxima soa mais aguda; a que se afasta, mais grave. Com o sangue acontece o mesmo.");
   const F_ANG = fig(540, 220,
     `<rect x="20" y="150" width="500" height="30" rx="15" fill="#f2c2bd"/>` + seta(60, 165, 480, 165, K.alerta, 2.5) + t(270, 200, "vaso (fluxo →)", { ali: "middle", tam: 12 }) +
     [[0, 90, "0°", "cos = 1,00"], [30, 200, "30°", "0,87"], [60, 320, "60°", "0,50"], [90, 450, "90°", "0"]].map(([a, x, n, c]) => {
       const r = a * Math.PI / 180, L = 110, x0 = x - L * Math.cos(r) * (a === 0 ? 0 : 1), y0 = 150 - L * Math.sin(r);
-      return a === 0 ? `<line x1="30" y1="140" x2="${x}" y2="140" stroke="${AZ}" stroke-width="3"/>` + t(30, 132, "0° (feixe paralelo)", { tam: 11, cor: AZ, neg: true }) + t(30, 120, "cos = 1,00", { tam: 11 }) :
+      return a === 0 ? `<line x1="24" y1="143" x2="120" y2="143" stroke="${AZ}" stroke-width="3"/>` + t(28, 104, "0° (paralelo)", { tam: 12, cor: AZ, neg: true }) + t(28, 120, "cos = 1,00", { tam: 11 }) :
         `<line x1="${x0.toFixed(0)}" y1="${y0.toFixed(0)}" x2="${x}" y2="150" stroke="${AZ}" stroke-width="3"/>` + t(x + 6, 120, n, { tam: 12, neg: true, cor: AZ }) + t(x + 6, 136, "cos = " + c, { tam: 11 });
     }).join(""),
     "O desvio Doppler é proporcional ao cosseno do ângulo entre o feixe e o fluxo.");
