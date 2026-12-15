@@ -120,7 +120,7 @@
     ["P (pólipo)", "C (coagulopatia)", "O (disfunção ovulatória)", "E (endometrial)", "N (não classificado)"],
     2,
     ["Sem lesão estrutural.",
-     "Sem história de sangramentos ou anticoagulante.",
+     "Sem história de sangramentos nem doença da coagulação.",
      "Correta: SOP leva à anovulação → disfunção ovulatória.",
      "E é distúrbio primário do endométrio, com ciclos ovulatórios.",
      "N reúne causas raras (MAV, nicho, endometrite crônica)."],
@@ -135,18 +135,18 @@
      "I = iatrogênico (medicações, DIU).",
      "Correta: N (não classificado) inclui nicho, MAV, endometrite crônica e hipertrofia miometrial.",
      "E = endometrial primário."],
-    "Na revisão de 2018, anticoagulantes passaram de I para C; nicho e MAV ficam no N.",
+    "Na revisão de 2018, anticoagulantes passaram de C para I; nicho e MAV ficam no N.",
     R_FIGO);
 
   q(D3, SUA, "Mulher de 48 anos em uso de rivaroxabana com aumento do fluxo menstrual e ultrassonografia normal. Pela PALM-COEIN de 2018, a causa é classificada como:",
     ["I (iatrogênica)", "C (coagulopatia)", "O (ovulatória)", "E (endometrial)", "N (não classificada)"],
-    1,
-    ["Era assim em 2011; a revisão de 2018 mudou.",
-     "Correta: anticoagulantes passaram a ser classificados como coagulopatia (C).",
+    0,
+    ["Correta: na revisão de 2018, o sangramento por anticoagulante passou de C para I, junto com os demais medicamentos e o DIU.",
+     "Era assim em 2011. Hoje o C fica para as doenças da coagulação, como a de von Willebrand.",
      "Não há anovulação descrita.",
      "Não há distúrbio endometrial primário.",
      "A causa é conhecida."],
-    "Pegadinha de prova: anticoagulante = C na versão de 2018.",
+    "Pegadinha de prova: anticoagulante = I desde 2018 (em 2011 era C).",
     R_FIGO);
 
   q(D3, SUA, "Mulher de 64 anos com sangramento pós-menopausa e endométrio de 9 mm, sem terapia hormonal. Ao fazer o exame, o que mais deve ser avaliado além do útero?",
