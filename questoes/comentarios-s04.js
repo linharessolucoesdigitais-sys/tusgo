@@ -358,10 +358,10 @@
   "s04-050": [[
     "Errada: massa sólida nunca é 2.",
     "Errada: seria 3 com escore de cor 1.",
-    "Errada: seria 4 com escore 2–3.",
+    "Errada: seria 4 com escore 2–3 (3, se tivesse sombra acústica).",
     "Correta: sólido de contorno liso com escore 4 = O-RADS 5.",
     "Errada: não é fisiológico."],
-    "Entenda: sólido liso segue o Doppler — escore 1 → 3; 2–3 → 4; 4 → 5. Sólido irregular é 5 sempre."],
+    "Entenda: sólido liso segue o Doppler — escore 1 → 3; 2–3 → 4 (ou 3, se tiver sombra acústica, pela versão de 2022); 4 → 5. Sólido irregular é 5 sempre."],
 
   /* ===== 26/12 — neoplasias e torção ===== */
   "s04-051": [[

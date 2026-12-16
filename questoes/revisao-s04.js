@@ -86,10 +86,10 @@
     2,
     ["Seria adequado para caso típico na menacme.",
      "O-RADS 1 é ovário normal.",
-     "Correta: o cisto hemorrágico vem de folículo ou corpo lúteo; na pós-menopausa esse padrão não deve ser aceito como funcional.",
+     "Correta: o cisto hemorrágico vem de folículo ou corpo lúteo; depois de 5 anos de menopausa esse padrão não deve ser aceito como funcional, e a lesão é reclassificada pelos outros descritores.",
      "Sem ovulação não se forma corpo lúteo.",
      "Punção não é recomendada: tem baixa acurácia e risco de disseminação."],
-    "O cisto hemorrágico típico só é O-RADS 2 na pré-menopausa.",
+    "O cisto hemorrágico típico < 10 cm é O-RADS 2 na pré-menopausa e, com confirmação, até 5 anos após a menopausa. Depois disso, não é esperado.",
     R_ORADS);
 
   q(D2, CLA, "Na tuba dilatada, os sinais das “contas de rosário” e da “roda dentada” correspondem, respectivamente, a:",
@@ -197,10 +197,10 @@
   q(D5, ORA, "Cisto com um único septo completo, liso, de 6 cm, sem componente sólido e com escore de cor 2. Pelo O-RADS US v2022, a categoria é:",
     ["2", "1", "3", "4", "5"],
     0,
-    ["Correta: a versão de 2022 separou o cisto bilocular liso < 10 cm, sem componente sólido e com escore < 4, e o colocou na categoria 2.",
+    ["Correta: a versão de 2022 separou o cisto bilocular liso < 10 cm, sem componente sólido, e o colocou na categoria 2, qualquer que seja o escore de cor.",
      "Categoria 1 é ovário normal.",
      "É a categoria do multilocular liso (3 lóculos ou mais) < 10 cm; na versão de 2020 o bilocular também ficava aqui.",
-     "Exigiria, por exemplo, parede irregular, ≥ 10 cm ou escore 4.",
+     "Exigiria parede ou septo irregular, ou componente sólido. Se fosse liso com ≥ 10 cm, seria 3.",
      "Não há achado de alto risco."],
     "Bilocular é um termo do O-RADS 2022. Na IOTA, um septo completo já faz a lesão ser multilocular.",
     R_ORADS);
