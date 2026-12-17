@@ -58,12 +58,28 @@
     ["Parte do mioma está na cavidade.", "Correta — 100% intramural, em contato com o endométrio.", "Sem contato com endométrio nem serosa.", "Subseroso ≥ 50% intramural.", "Subseroso < 50% intramural."],
     "", "FIGO 2011/2018");
 
-  q("2026-12-13", "gine", TG, setor(elip(140, 120, 90, 56, "#6f6f6f") + `<path d="M70 120 Q140 110 210 120" stroke="#c4c4c4" stroke-width="4" fill="none"/>` + circ(310, 180, 46, "#4a4a4a") + vaso("M220 130 Q260 150 284 166") + vaso("M218 118 Q270 132 296 140", "#2f6fdb") + seta(270, 80, 258, 136) + txt(24, 22, "'massa anexial' sólida à direita")),
-    "Massa sólida ao lado do útero; ao color, vasos saem do miométrio e entram na massa (seta). Este sinal indica:",
+  // útero em corte transversal, mioma pediculado ao lado, pedículo com artéria e veia, ovário normal separado
+  const V13 = (d, w, cor = "#e0362c") => `<path d="${d}" stroke="${cor}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  q("2026-12-13", "gine", TG, preto(`<path d="M118 14 Q210 34 302 14 L412 240 Q210 296 8 240Z" fill="#2c2c2c"/>` +
+      // miométrio + pedículo num só contorno
+      `<path d="M72 128 C72 92 108 74 150 75 C188 76 216 92 226 112 C238 120 250 121 264 124 L266 152 C250 148 238 146 226 148 C212 172 186 184 150 183 C106 182 72 164 72 128Z" fill="#7a7a7a"/>` +
+      elip(146, 128, 40, 13, "#3c3c3c") + elip(146, 128, 35, 8.5, "#c9c9c9") +
+      // mioma: hipoecoico, cápsula, estrias em redemoinho e sombras
+      `<path d="M276 184 L268 262 L286 264 L290 188Z M330 182 L352 250 L366 247 L342 172Z" fill="#101010"/>` +
+      circ(306, 146, 47, "#b0b0b0") + circ(306, 146, 44.5, "#565656") +
+      `<path d="M282 130 Q304 108 330 128 M276 152 Q296 128 322 142 M284 170 Q312 150 336 158 M296 182 Q318 172 336 174" stroke="#7c7c7c" stroke-width="4" fill="none" stroke-linecap="round"/>` +
+      // ovário do mesmo lado, normal e separado
+      elip(222, 230, 38, 21, "#8a8a8a") + [[202, 226, 6], [220, 238, 5], [224, 221, 5], [242, 230, 6]].map(([x, y, r]) => circ(x, y, r, "#040404")).join("") +
+      // caixa de cor e vasos: saem do miométrio, atravessam o pedículo e se abrem na massa
+      `<path d="M186 86 L360 86 L372 200 L190 200Z" fill="none" stroke="#6fcf7f" stroke-width="1" stroke-dasharray="4 3"/>` +
+      V13("M194 112 Q212 126 234 128 Q252 130 266 134", 4.5) + V13("M266 134 Q278 116 302 108", 3.2) + V13("M302 108 Q322 104 336 118", 2.2) + V13("M266 134 Q286 136 304 130", 2.6) +
+      V13("M196 152 Q214 142 234 139 Q252 139 265 144", 4.5, "#2f6fdb") + V13("M265 144 Q270 168 290 182", 3.2, "#2f6fdb") + V13("M290 182 Q310 190 328 180", 2.2, "#2f6fdb") + V13("M265 144 Q288 152 306 152", 2.6, "#2f6fdb") +
+      seta(244, 46, 246, 117) + txt(24, 22, "corte transversal") + txt(150, 106, "útero", "middle") + txt(222, 268, "ovário", "middle")),
+    "Massa sólida ao lado do útero. Ao color, vasos saem do miométrio e entram na massa (seta); o ovário do mesmo lado é visto separado. Este sinal indica:",
     ["Fibroma ovariano", "Mioma pediculado subseroso (sinal da ponte vascular)", "Carcinoma ovariano", "Torção ovariana", "Hidrossalpinge"],
     1,
-    ["O ovário seria visto separado e a irrigação viria do pedículo ovariano.", "Correta — procurar também o ovário ipsilateral normal.", "Não.", "Não.", "Não."],
-    "", "Rumack — massas pélvicas");
+    ["Errada: no fibroma a massa nasce do ovário, que não aparece normal e separado, e os vasos vêm do lado do ovário.", "Correta: a ponte vascular mostra que a massa nasce do útero. O ovário do mesmo lado, normal e separado, confirma.", "Errada: no carcinoma os vasos não vêm do miométrio, e o ovário normal não seria visto ao lado.", "Errada: na torção é o ovário que está aumentado, com folículos periféricos e pedículo em redemoinho. Aqui o ovário é normal.", "Errada: hidrossalpinge é tubular e cheia de líquido; esta massa é sólida."],
+    "Massa sólida ao lado do útero: siga os vasos e procure o ovário. Vasos do útero + ovário separado = mioma pediculado (FIGO 7).", "Rumack — massas pélvicas");
 
   /* 14/12 — ciclo */
   q("2026-12-14", "gine", TG, setor(UT + `<path d="M85 142 Q200 136 315 142 Q200 148 85 142Z" fill="#c4c4c4"/>` + elip(180, 142, 30, 4, "#050505") + elip(240, 142, 14, 3, "#9a9a9a") + txt(24, 22, "2º dia do ciclo · endométrio de 3 mm")),
