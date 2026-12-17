@@ -95,7 +95,7 @@
 
   q("2027-02-14", "obst", TO, setor(circ(210, 110, 56, "#4a4a4a", `stroke="#d6d6d6" stroke-width="4"`) + `<path d="M150 210 L270 210" stroke="#cfcfcf" stroke-width="3"/>` + `<path d="M170 186 q20 -14 40 0 q20 14 40 0" stroke="#e0362c" stroke-width="7" fill="none"/><path d="M174 196 q20 -12 36 0 q20 12 36 0" stroke="#2f6fdb" stroke-width="6" fill="none"/>` + seta(340, 250, 254, 196) + txt(24, 22, "transvaginal · 39 semanas · bolsa íntegra")),
     "Com 39 semanas e bolsa íntegra, o color mostra alças de cordão entre a cabeça fetal e o orifício interno (seta). Diagnóstico e implicação:",
-    ["Vasa prévia", "Procidência (apresentação funicular) de cordão — risco de prolapso com a rotura da bolsa", "Circular de cordão", "Inserção velamentosa", "Normal"],
+    ["Vasa prévia", "Apresentação funicular (procúbito de cordão) — risco de prolapso com a rotura da bolsa", "Circular de cordão", "Inserção velamentosa", "Normal"],
     1,
     ["Vasos fetais nas membranas, sem geleia; não é alça livre de cordão.", "Correta — discutir via de parto.", "Ao redor do pescoço.", "Inserção nas membranas.", "Não."],
     "", "Callen — cordão umbilical");
