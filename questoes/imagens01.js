@@ -6,17 +6,14 @@
   /* ---------- desenho ---------- */
   const DEF = `<defs><marker id="sa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9z" fill="#ffd400"/></marker></defs>`;
   const abre = `<svg viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="13">${DEF}<rect width="420" height="280" fill="#000"/>`;
-  const setor = i => `${abre}<path d="M210 6 L22 266 A290 290 0 0 0 398 266 Z" fill="#1e1e1e"/>${i}</svg>`;
+  const { setor, txt, vasos, UT } = window.USG;   // base comum (svg-us.js)
   const linear = i => `${abre}<rect x="18" y="6" width="384" height="268" fill="#1e1e1e"/>${i}</svg>`;
   const preto = i => `${abre}${i}</svg>`;
   const seta = (x1, y1, x2, y2) => { const a = Math.atan2(y2 - y1, x2 - x1), L = 11, W = 0.42, p = g => (x2 - L * Math.cos(g)).toFixed(1) + " " + (y2 - L * Math.sin(g)).toFixed(1); return `<line x1="${x1}" y1="${y1}" x2="${(x2 - 8 * Math.cos(a)).toFixed(1)}" y2="${(y2 - 8 * Math.sin(a)).toFixed(1)}" stroke="#ffd400" stroke-width="2.5"/><path d="M${x2} ${y2} L${p(a - W)} L${p(a + W)}Z" fill="#ffd400"/>`; };
   const num = (x, y, n) => `<circle cx="${x}" cy="${y}" r="10" fill="#ffd400"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#000">${n}</text>`;
-  const txt = (x, y, t, a = "start") => `<text x="${x}" y="${y}" fill="#e8e8e8" font-size="12" text-anchor="${a}">${t}</text>`;
   const mais = (x, y) => `<path d="M${x - 5} ${y}h10M${x} ${y - 5}v10" stroke="#7fd3ff" stroke-width="2"/>`;
   const cal = (x1, y1, x2, y2, rot) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#7fd3ff" stroke-width="1.5" stroke-dasharray="3 3"/>${mais(x1, y1)}${mais(x2, y2)}${rot ? txt((x1 + x2) / 2 + 8, (y1 + y2) / 2 - 6, rot) : ""}`;
-  const vasos = (pts, cor = "#e0362c") => pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r || 4}" fill="${cor}"/>`).join("");
   // útero sagital (TV) e ovário
-  const UT = `<ellipse cx="200" cy="140" rx="135" ry="72" fill="#6f6f6f"/>`;
   const ENDO = `<path d="M85 142 Q200 124 315 142 Q200 158 85 142Z" fill="#c4c4c4"/>`;
   // mama (transdutor linear)
   const MAMA = `<rect x="18" y="12" width="384" height="5" fill="#d8d8d8"/><rect x="18" y="17" width="384" height="55" fill="#3a3a3a"/><path d="M18 72 Q120 62 210 72 T402 70 V200 H18Z" fill="#8a8a8a"/><rect x="18" y="200" width="384" height="22" fill="#3a3a3a"/><rect x="18" y="222" width="384" height="52" fill="#565656"/><g stroke="#6a6a6a" stroke-width="2"><line x1="18" y1="240" x2="402" y2="236"/><line x1="18" y1="256" x2="402" y2="252"/></g><g stroke="#bdbdbd" stroke-width="1.5"><path d="M60 20 Q70 45 66 72"/><path d="M180 20 Q190 45 186 70"/><path d="M330 20 Q320 45 326 72"/></g>`;

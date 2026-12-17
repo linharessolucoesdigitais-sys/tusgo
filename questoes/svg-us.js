@@ -4,7 +4,13 @@
   const DEF = `<defs><marker id="sa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9z" fill="#ffd400"/></marker></defs>`;
   const abre = `<svg viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="13">${DEF}<rect width="420" height="280" fill="#000"/>`;
   const U = {};
-  U.setor = i => `${abre}<path d="M210 6 L22 266 A290 290 0 0 0 398 266 Z" fill="#1e1e1e"/>${i}</svg>`;
+  // leque largo (transvaginal/convexo): os órgãos ficam dentro do campo, e não "vazando" para o preto
+  U.SETOR = "M132 3 Q210 20 288 3 L417 118 L417 226 Q210 306 3 226 L3 118Z";
+  U.setor = i => {   // bloco de tecido desenhado como retângulo grande vira o próprio leque
+    let f = "#272727";
+    i = i.replace(/^<rect x="\d+" y="\d+" width="(\d+)" height="(\d+)" fill="(#[0-9a-f]{3,6})"\/>/i, (m, w, h, c) => +w >= 300 && +h >= 150 && !/^#0/.test(c) ? (f = c, "") : m);
+    return `${abre}<path d="${U.SETOR}" fill="${f}"/>${i}</svg>`;
+  };
   U.linear = i => `${abre}<rect x="18" y="6" width="384" height="268" fill="#1e1e1e"/>${i}</svg>`;
   U.preto = i => `${abre}${i}</svg>`;
   // seta com ponta desenhada (não depende de <marker>, que some quando outra figura da página está oculta)
@@ -14,10 +20,11 @@
     return `<line x1="${x1}" y1="${y1}" x2="${(x2 - 8 * Math.cos(a)).toFixed(1)}" y2="${(y2 - 8 * Math.sin(a)).toFixed(1)}" stroke="#ffd400" stroke-width="2.5"/><path d="M${x2} ${y2} L${p(a - W)} L${p(a + W)}Z" fill="#ffd400"/>`;
   };
   U.num = (x, y, n) => `<circle cx="${x}" cy="${y}" r="10" fill="#ffd400"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#000">${n}</text>`;
-  U.txt = (x, y, t, a = "start") => `<text x="${x}" y="${y}" fill="#e8e8e8" font-size="12" text-anchor="${a}">${t}</text>`;
+  U.txt = (x, y, t, a = "start") => `<text x="${x}" y="${y}" fill="#fff" font-size="12" text-anchor="${a}" stroke="#000" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
   const mais = (x, y) => `<path d="M${x - 5} ${y}h10M${x} ${y - 5}v10" stroke="#7fd3ff" stroke-width="2"/>`;
   U.cal = (x1, y1, x2, y2, rot) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#7fd3ff" stroke-width="1.5" stroke-dasharray="3 3"/>${mais(x1, y1)}${mais(x2, y2)}${rot ? U.txt((x1 + x2) / 2 + 8, (y1 + y2) / 2 - 6, rot) : ""}`;
-  U.vasos = (pts, cor = "#e0362c") => pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r || 4}" fill="${cor}"/>`).join("");
+  // vasos ao color: trechos curtos e curvos, em direções diferentes
+  U.vasos = (pts, cor = "#e0362c") => pts.map(([x, y, r], i) => { const k = (r || 4) / 4; return `<path d="M-8 2 Q-4 -5 0 0 T8 -2" transform="translate(${x} ${y}) rotate(${(i * 67 + x) % 180}) scale(${k.toFixed(2)})" stroke="${cor}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`; }).join("");
   U.circ = (x, y, r, cor, extra = "") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${cor}" ${extra}/>`;
   U.elip = (x, y, rx, ry, cor, extra = "") => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${cor}" ${extra}/>`;
   // anel de pontos (folículos, alças etc.)
@@ -25,7 +32,7 @@
   // pontos espalhados determinísticos (debris, sludge, ecos)
   U.pontos = (x, y, w, h, n, r = 2.4, cor = "#e6e6e6") => Array.from({ length: n }, (_, k) => `<circle cx="${(x + (k * 37.7) % w).toFixed(0)}" cy="${(y + (k * 23.3) % h).toFixed(0)}" r="${r}" fill="${cor}"/>`).join("");
   // útero sagital (TV), ovário, mama, axila, crânio fetal
-  U.UT = `<ellipse cx="200" cy="140" rx="135" ry="72" fill="#6f6f6f"/>`;
+  U.UT = `<path d="M335 140 C335 180 275 212 200 212 C158 212 128 200 104 184 C84 172 58 172 26 170 Q16 141 26 112 C58 110 84 108 104 96 C128 80 158 68 200 68 C275 68 335 100 335 140Z" fill="#6f6f6f"/><path d="M92 142 Q60 139 24 141" stroke="#a6a6a6" stroke-width="2.5" fill="none"/>`;
   U.ENDO = `<path d="M85 142 Q200 124 315 142 Q200 158 85 142Z" fill="#c4c4c4"/>`;
   U.MAMA = `<rect x="18" y="12" width="384" height="5" fill="#d8d8d8"/><rect x="18" y="17" width="384" height="55" fill="#3a3a3a"/><path d="M18 72 Q120 62 210 72 T402 70 V200 H18Z" fill="#8a8a8a"/><rect x="18" y="200" width="384" height="22" fill="#3a3a3a"/><rect x="18" y="222" width="384" height="52" fill="#565656"/><g stroke="#6a6a6a" stroke-width="2"><line x1="18" y1="240" x2="402" y2="236"/><line x1="18" y1="256" x2="402" y2="252"/></g><g stroke="#bdbdbd" stroke-width="1.5"><path d="M60 20 Q70 45 66 72"/><path d="M180 20 Q190 45 186 70"/><path d="M330 20 Q320 45 326 72"/></g>`;
   U.AXILA = `<rect x="18" y="12" width="384" height="5" fill="#d8d8d8"/><rect x="18" y="17" width="384" height="200" fill="#4a4a4a"/><rect x="18" y="217" width="384" height="57" fill="#585858"/>`;

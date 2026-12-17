@@ -32,8 +32,10 @@
       [...el.childNodes].forEach(k => { const [a, b] = separar(k, f, s); if (a) g.appendChild(a); if (b) c.appendChild(b); });
       return [g.childNodes.length ? g : null, c.childNodes.length ? c : null];
     }
-    const colorido = cinza(f) === false || cinza(s) === false;
-    return colorido ? [null, el] : [el, null];
+    const cf = cinza(f) === false, cs = cinza(s) === false;
+    // miolo cinza com contorno colorido (hiperemia): o miolo recebe o grão, o contorno fica nítido por cima
+    if (cs && !cf && f && f !== "none" && tag !== "line") { const m = el.cloneNode(true), c = el.cloneNode(true); m.setAttribute("stroke", "none"); c.setAttribute("fill", "none"); return [m, c]; }
+    return cf || cs ? [null, el] : [el, null];
   }
   function defsDe(svg) { let d = svg.querySelector(":scope > defs"); if (!d) { d = document.createElementNS(NS, "defs"); svg.insertBefore(d, svg.firstChild); } return d; }
   function filtro(id, desfoque, freq) {
