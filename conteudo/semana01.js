@@ -387,7 +387,12 @@ ${resumo([
     t(20, 166, "Aumentam o risco térmico: osso no foco · febre materna · transdutor parado · Doppler pulsado longo.", { tam: 11.5 }),
     "O Doppler pulsado concentra a energia num ponto: é o modo de maior exposição.");
 
-  C("2026-12-03", "40 min", `
+  const F_TELA_TI = U ? figUS(U.setor('<ellipse cx="210" cy="165" rx="120" ry="82" fill="#2a2a2a" stroke="#e6e6e6" stroke-width="7"/><path d="M94 165 H326" stroke="#bdbdbd" stroke-width="2"/><path d="M210 10 L178 150" stroke="#ffd400" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M172 146 h14 M172 156 h14" stroke="#ffd400" stroke-width="2"/>' +
+    U.txt(12, 22, "Obstétrico") + U.txt(12, 38, "4 MHz · 14 cm") + U.txt(12, 54, "Ganho 45%") + U.txt(12, 70, "Potência 60%") +
+    '<rect x="318" y="8" width="94" height="44" rx="5" fill="none" stroke="#ffd400" stroke-width="2"/>' + U.txt(328, 26, "TIB 0,8") + U.txt(328, 44, "MI 0,9")),
+    "Exemplo de tela (esquema), 2º trimestre. No quadro amarelo, os índices: TIB (calor, com osso no trajeto) e MI (mecânico). À esquerda, a potência — é ela que se reduz para baixar o índice.") : "";
+
+  C("2026-12-03", "45 min", `
 ${lead("Hoje fechamos os artefatos do modo B — espelho, lobo lateral, velocidade de propagação e espessura de corte — e entramos num tema que cai sempre: <b>segurança</b>. O ultrassom é muito seguro, mas transfere energia ao corpo. Saber o que significam os índices que aparecem na tela e aplicar o princípio ALARA é obrigação, sobretudo na gestação.")}
 
 <h3>1. Imagem em espelho</h3>
@@ -427,9 +432,29 @@ ${F_VELOC}
 <tr><td>· <b>TIB</b> (bone)</td><td>osso no foco</td><td><b>após 10 semanas</b> (2º e 3º trimestres)</td></tr>
 <tr><td>· TIC (cranial)</td><td>osso craniano adulto</td><td>transcraniano</td></tr>
 <tr><td><b>MI</b> (mecânico)</td><td>risco de cavitação</td><td>contraste, tecidos com gás</td></tr></table>
-${caixa("conta", "Números da ISUOG", "No exame obstétrico de rotina, manter <b>TI ≤ 1,0</b>. Doppler pulsado no 1º trimestre <b>não é de rotina</b>; quando indicado (ducto venoso, tricúspide), com TI ≤ 1,0 e pelo menor tempo possível.")}
+${caixa("conta", "Números da ISUOG", "No exame obstétrico de rotina, manter <b>TI ≤ 1,0</b>. Doppler pulsado no 1º trimestre <b>não é de rotina</b>; quando indicado (ducto venoso, tricúspide), com TI ≤ 1,0 e pelo menor tempo possível, em geral até 5 a 10 minutos. Antes de 11 semanas, o Doppler não é de rotina: registre os batimentos no <b>modo M</b>.")}
 
-<h3>7. ALARA</h3>
+<h3>7. Como ver o índice térmico no aparelho</h3>
+${F_TELA_TI}
+<p>O valor aparece <b>escrito na tela, com a imagem ao vivo</b>, em geral no canto superior ou na lateral, perto da frequência, da profundidade e do ganho. Procure <b>TIS, TIB ou TIC</b> (em alguns aparelhos, ITp, ITo e ITc). Ao lado costuma estar o <b>MI</b> (ou IM), que não mede calor.</p>
+<p><b>Não está aparecendo?</b></p>
+<ol><li><b>Descongele</b> a imagem: o valor muda conforme o modo e os ajustes.</li>
+<li>Ligue o <b>Doppler pulsado</b>: é quando o índice mais sobe. No modo B ele costuma ser baixo, e há aparelhos que só mostram a partir de 0,4.</li>
+<li>Procure no menu de tela ou de exame algo como <i>TI display</i>, <i>Thermal index</i> ou <i>Acoustic output</i>. Ali se escolhe entre TIS, TIB e TIC.</li>
+<li>Confira se o preset é o <b>obstétrico</b>: ele limita a potência.</li></ol>
+<p><b>Como baixar o valor:</b> reduza a <b>potência</b> (<i>Power</i>, <i>Output</i> ou <i>AO %</i>) e compense com o <b>ganho</b>, que não aumenta a exposição. Desligue o Doppler assim que terminar a medida e congele a imagem enquanto mede ou conversa: congelado, o aparelho não emite.</p>
+<table><tr><th>Índice térmico na tela</th><th>Tempo máximo em obstetrícia</th></tr>
+<tr><td>até 0,7</td><td>sem limite (mesmo assim, o menor necessário)</td></tr>
+<tr><td>acima de 0,7 até 1,0</td><td>menos de 60 min</td></tr>
+<tr><td>acima de 1,0 até 1,5</td><td>menos de 30 min</td></tr>
+<tr><td>acima de 1,5 até 2,0</td><td>menos de 15 min</td></tr>
+<tr><td>acima de 2,0 até 2,5</td><td>menos de 4 min</td></tr>
+<tr><td>acima de 2,5 até 3,0</td><td>menos de 1 min</td></tr>
+<tr><td><b>acima de 3,0</b></td><td><b>não recomendado</b></td></tr></table>
+<p class="small muted">Tempos do AIUM (revisão de novembro de 2026). No Doppler pulsado com osso perto do foco, reduza esses tempos em um terço. Com febre materna, adie o exame até a temperatura normalizar, se for possível.</p>
+${pense("Com 8 semanas, a tela mostra TIB. O que fazer?", "Trocar para <b>TIS</b> no menu do aparelho: até 10 semanas (CCN de cerca de 32 mm) ainda se acompanha o índice de partes moles.")}
+
+<h3>8. ALARA</h3>
 <p><b>As Low As Reasonably Achievable</b>: usar a <b>menor exposição</b> (potência × tempo) que ainda responda à pergunta clínica.</p>
 ${F_EXPO}
 <ol><li>Ganho antes de potência.</li><li>Congelar a imagem quando não estiver olhando.</li><li>Doppler pulsado só quando indicado, por pouco tempo.</li><li>Cuidado redobrado com febre materna.</li><li>Nada de exames "de lembrança" longos, com Doppler.</li></ol>
@@ -443,9 +468,10 @@ ${resumo([
   "Twinkling: mosaico de cor atrás de cálculo/calcificação.",
   "TI = térmico (TIS até 10 semanas; TIB depois); MI = mecânico (cavitação).",
   "TI ≤ 1,0 no exame obstétrico; Doppler pulsado no 1º trimestre só quando indicado.",
+  "O índice fica escrito na tela ao vivo; para baixá-lo, reduza a potência e compense com o ganho. Acima de 3,0, não fazer.",
   "ALARA: ganho antes de potência; Doppler pulsado é o modo de maior exposição."
 ])}
-<p class="ref muted small">Leitura: ISUOG Safety Statement; WFUMB/ISUOG sobre Doppler no 1º trimestre; Rumack, cap. 2 (bioefeitos).</p>`);
+<p class="ref muted small">Leitura: ISUOG Safety Statement; WFUMB/ISUOG sobre Doppler no 1º trimestre; AIUM, Recommended Maximum Scanning Times for Displayed Thermal Index Values (rev. 11/2026); Rumack, cap. 2 (bioefeitos).</p>`);
 
   /* ======================================================================
      04/12 — O efeito Doppler, modos e aliasing
