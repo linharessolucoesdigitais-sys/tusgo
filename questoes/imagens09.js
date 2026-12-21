@@ -44,7 +44,7 @@
     "ALARA: menor potência e menor tempo; ganho primeiro.", "ISUOG — segurança (2022)");
 
   /* ===================== GINECOLOGIA ===================== */
-  q("2026-12-16", "gine", TG, setor(UT + ENDO + `<path d="M108 168 L132 142 L150 176 Z" fill="#050505"/>` + cal(132, 178, 132, 192, "") + txt(140, 206, "miométrio residual 2,1 mm") + seta(60, 230, 126, 172) + txt(24, 22, "sagital · 2 cesáreas · escape menstrual por 8 dias")),
+  q("2026-12-16", "gine", TG, setor(UT + ENDO + `<path d="M94 142 Q110 141 128 142 L114 104 Q111 101 108 104 Z" fill="#050505"/>` + cal(111, 102, 111, 93, "") + txt(126, 50, "miométrio residual 2,1 mm") + `<line x1="150" y1="55" x2="116" y2="94" stroke="#ffffff" stroke-width="1" opacity=".7"/>` + seta(40, 236, 104, 134) + txt(24, 22, "sagital · 2 cesáreas · escape menstrual por 8 dias")),
     "Mulher com duas cesáreas e sangramento em borra de café após a menstruação. Falha triangular anecoica na parede anterior do istmo (seta), com miométrio residual fino. Diagnóstico:",
     ["Cisto de Naboth", "Istmocele (nicho de cesárea)", "Adenomiose focal", "Pólipo ístmico", "Gestação em cicatriz"],
     1,
